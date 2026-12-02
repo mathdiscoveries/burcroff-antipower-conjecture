@@ -1,0 +1,2558 @@
+{
+  "status": "PASS",
+  "mode": "full_kernel_build",
+  "pure_init_fast_path": false,
+  "verify_file": "BurcroffAntipower/Verify.lean",
+  "declarations_verified": 189,
+  "axioms_stdout_sha256": "d58ed3a751e7603cfcda9a337b8e955082eda6457519a19fb308c74e090916f4",
+  "kernel_bound": true,
+  "spec_footguns": [
+    {
+      "file": "Challenge.lean",
+      "line": 57,
+      "kind": "nat_truncating_sub",
+      "declaration": "BurcroffAntipower.IsExactThreshold",
+      "snippet": "1 ≤ M ∧ ExistsAvoiding α (M - 1) k r ∧ ¬ ExistsAvoiding α M k r",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 61,
+      "kind": "nat_truncating_sub",
+      "declaration": "BurcroffAntipower.IsExactThresholdAny",
+      "snippet": "1 ≤ M ∧ ExistsAvoidingAny (M - 1) k r ∧ ¬ ExistsAvoidingAny M k r",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 162,
+      "kind": "division_operator",
+      "declaration": "BurcroffAntipower.antipowerClauses",
+      "snippet": "(List.range (n / r)).flatMap fun m0 =>",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 164,
+      "kind": "nat_truncating_sub",
+      "declaration": "BurcroffAntipower.antipowerClauses",
+      "snippet": "(List.range (n - r * m + 1)).flatMap fun s =>",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 65,
+      "kind": "junk_value_api",
+      "declaration": "BurcroffAntipower.burcroffN",
+      "api": "sInf",
+      "snippet": "sInf {n : ℕ | ¬ ExistsAvoiding α n k r}",
+      "details": [
+        "sInf",
+        "InfSet.sInf"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 69,
+      "kind": "junk_value_api",
+      "declaration": "BurcroffAntipower.burcroffNAny",
+      "api": "sInf",
+      "snippet": "sInf {n : ℕ | ¬ ExistsAvoidingAny n k r}",
+      "details": [
+        "sInf",
+        "InfSet.sInf"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 224,
+      "kind": "nat_truncating_sub",
+      "declaration": "BurcroffAntipower.burcroff_threshold_sandwich_from",
+      "snippet": "(hlow : ExistsAvoiding α₀ (M - 1) k r)",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 139,
+      "kind": "division_operator",
+      "declaration": "BurcroffAntipower.powerClauses",
+      "snippet": "(List.range (n / k)).flatMap fun m0 =>",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 141,
+      "kind": "nat_truncating_sub",
+      "declaration": "BurcroffAntipower.powerClauses",
+      "snippet": "(List.range (n - k * m + 1)).map fun s =>",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    }
+  ],
+  "fidelity": {
+    "ok": true,
+    "file": "fidelity.json",
+    "schema_version": 2,
+    "strict": true,
+    "kernel_bound": true,
+    "total_claims": 21,
+    "exact_lean_claims": 19,
+    "lean_coverage_pct": 90.5,
+    "counts_by_fidelity": {
+      "exact": 19,
+      "weaker": 0,
+      "different": 0,
+      "unformalized": 2
+    },
+    "g11_summary": "19 of 21 claims exact in Lean",
+    "auditors_count": 1,
+    "errors": [],
+    "unformalized_claims": [
+      {
+        "claim_id": "thm_k6",
+        "fidelity": "unformalized",
+        "outside_lean_class": "external_compute_scale",
+        "outside_lean_barrier": "Paper Theorem 4. The binary upper bound not ExistsAvoiding 2 92 6 6 and the uniqueness of P up to swapping letters rest on an exhaustive binary restricted growth string search whose tree has 960,927,037 nonempty nodes (677.6 s in parallel C); a direct SAT encoding at length 92 gave no compact certificate (BurcroffAntipower/BARRIERS.md, Section 2). Replaying almost one billion search nodes is beyond pure-kernel Lean 4 reduction without native_decide. The lower-bound half is proved in Lean: witness_6_6_P (the length-91 palindrome avoids (6, 6)) and cor_lower_unconditional (92 <= burcroffN alpha 6 6 for alpha >= 2 and 92 <= burcroffNAny 6 6)."
+      },
+      {
+        "claim_id": "prop_k65_upper",
+        "fidelity": "unformalized",
+        "outside_lean_class": "external_compute_scale",
+        "outside_lean_barrier": "The alphabet-free upper bound not ExistsAvoidingAny 56 6 5 and the uniqueness of the 3 binary length-55 words up to letter renaming rest on an exhaustive alphabet-free restricted growth string search whose tree has 716,759,060 nonempty nodes (228.3 s in parallel C) (BurcroffAntipower/BARRIERS.md, Section 3); this is beyond pure-kernel Lean 4 evaluation without native_decide. The lower-bound half is proved in Lean by witness_6_5_lower (three pairwise distinct binary RGF witnesses of length 55, ExistsAvoiding alpha 55 6 5 and 56 <= burcroffN alpha 6 5 for alpha >= 2, and 56 <= burcroffNAny 6 5)."
+      }
+    ]
+  },
+  "fidelity_evidence_sha256": "19141cc30e71b894abfe332c0e3235e868de26c6b25cda3d909139be7868cf56",
+  "kernel_audit": {
+    "ok": true,
+    "theorem_types": {
+      "BurcroffAntipower.existsAvoidingAny_of_existsAvoiding": "∀ {α n k r : Nat}, BurcroffAntipower.ExistsAvoiding α n k r → BurcroffAntipower.ExistsAvoidingAny n k r",
+      "BurcroffAntipower.Lit.negate_negate": "∀ {V : Type} (l : BurcroffAntipower.Lit V), Eq l.negate.negate l",
+      "BurcroffAntipower.evalLit_mapVar": "∀ {V₁ V₂ : Type} (φ : V₁ → V₂) (σ : BurcroffAntipower.Eval V₂) (l : BurcroffAntipower.Lit V₁),   Eq (BurcroffAntipower.evalLit σ (BurcroffAntipower.Lit.mapVar φ l)) (BurcroffAntipower.evalLit (Function.comp σ φ) l)",
+      "BurcroffAntipower.witness_5_5_bin_nonvacuous": "Exists fun α => Exists fun x => True",
+      "BurcroffAntipower.exists_not_existsAvoidingAny_nonvacuous": "Exists fun k => Exists fun r => Exists fun x => Exists fun x => True",
+      "BurcroffAntipower.existsAvoiding_iff_rgf_nonvacuous": "Exists fun x => Exists fun x => Exists fun x => Exists fun x => True",
+      "BurcroffAntipower.existsAvoidingAny_iff_rgf_nonvacuous": "Exists fun x => Exists fun x => Exists fun x => True",
+      "BurcroffAntipower.sanity_block_pos": "Eq   (BurcroffAntipower.block (BurcroffAntipower.wordOfList (List.cons 0 (List.cons 1 List.nil))) 0 1     BurcroffAntipower.sanity_block_pos._proof_1 ⟨0, BurcroffAntipower.sanity_block_pos._proof_2⟩     ⟨0, BurcroffAntipower.sanity_block_pos._proof_2⟩)   0",
+      "BurcroffAntipower.sanity_block_neg": "Ne   (BurcroffAntipower.block (BurcroffAntipower.wordOfList (List.cons 0 (List.cons 1 List.nil))) 0 1     BurcroffAntipower.sanity_block_neg._proof_1 ⟨0, BurcroffAntipower.sanity_block_neg._proof_2⟩)   (BurcroffAntipower.block (BurcroffAntipower.wordOfList (List.cons 0 (List.cons 1 List.nil))) 0 1     BurcroffAntipower.sanity_block_neg._proof_1 ⟨1, BurcroffAntipower.sanity_block_neg._proof_3⟩)",
+      "BurcroffAntipower.sanity_isRGF_neg": "Not (BurcroffAntipower.IsRGF (BurcroffAntipower.wordOfList (List.cons 1 List.nil)))",
+      "BurcroffAntipower.sanity_wordOfList_pos": "Eq   (BurcroffAntipower.wordOfList (List.cons 0 (List.cons 1 List.nil))     ⟨0, BurcroffAntipower.sanity_wordOfList_pos._proof_1⟩)   0",
+      "BurcroffAntipower.sanity_wordOfList_neg": "Ne   (BurcroffAntipower.wordOfList (List.cons 0 (List.cons 1 List.nil))     ⟨0, BurcroffAntipower.sanity_wordOfList_pos._proof_1⟩)   1",
+      "BurcroffAntipower.sanity_wit_6_6_bin_91_pos": "Eq BurcroffAntipower.wit_6_6_bin_91.length 91",
+      "BurcroffAntipower.sanity_wit_6_6_bin_91_neg": "Ne BurcroffAntipower.wit_6_6_bin_91.length 92",
+      "BurcroffAntipower.sanity_lit_pos": "Eq (BurcroffAntipower.Lit.pos 0) (BurcroffAntipower.Lit.pos 0)",
+      "BurcroffAntipower.sanity_lit_neg": "Ne (BurcroffAntipower.Lit.pos 0) (BurcroffAntipower.Lit.neg 0)",
+      "BurcroffAntipower.sanity_cnf_pos": "Eq List.nil List.nil",
+      "BurcroffAntipower.sanity_cnf_neg": "Not (Eq List.nil (List.cons (List.cons (BurcroffAntipower.Lit.pos 0) List.nil) List.nil))",
+      "BurcroffAntipower.sanity_eval_pos": "Eq (fun x => Bool.true) fun x => Bool.true",
+      "BurcroffAntipower.sanity_eval_neg": "Not (Eq (fun x => Bool.true) fun x => Bool.false)",
+      "BurcroffAntipower.sanity_evalLit_pos": "Eq (BurcroffAntipower.evalLit (fun x => Bool.true) (BurcroffAntipower.Lit.pos 0)) Bool.true",
+      "BurcroffAntipower.sanity_evalLit_neg": "Ne (BurcroffAntipower.evalLit (fun x => Bool.true) (BurcroffAntipower.Lit.neg 0)) Bool.true",
+      "BurcroffAntipower.sanity_satisfiesClause_neg": "Not (BurcroffAntipower.SatisfiesClause (fun x => Bool.true) List.nil)",
+      "BurcroffAntipower.sanity_satisfies_pos": "BurcroffAntipower.Satisfies (fun x => Bool.true) List.nil",
+      "BurcroffAntipower.sanity_unsat_neg": "Not (BurcroffAntipower.Unsat List.nil)",
+      "BurcroffAntipower.sanity_burcroffVar_pos": "Eq (BurcroffAntipower.BurcroffVar.eq 0 1) (BurcroffAntipower.BurcroffVar.eq 0 1)",
+      "BurcroffAntipower.sanity_burcroffVar_neg": "Ne (BurcroffAntipower.BurcroffVar.eq 0 1) (BurcroffAntipower.BurcroffVar.beq 0 1 0 1)",
+      "BurcroffAntipower.sanity_transClauses_pos": "Eq (List.length (BurcroffAntipower.transClauses 3)) 3",
+      "BurcroffAntipower.sanity_transClauses_neg": "Ne (List.length (BurcroffAntipower.transClauses 3)) 0",
+      "BurcroffAntipower.sanity_powerClauses_pos": "Eq (List.length (BurcroffAntipower.powerClauses 2 2)) 1",
+      "BurcroffAntipower.sanity_powerClauses_neg": "Ne (List.length (BurcroffAntipower.powerClauses 2 2)) 0",
+      "BurcroffAntipower.sanity_antipowerClausesAt_pos": "Eq (List.length (BurcroffAntipower.antipowerClausesAt 2 0 1)) 2",
+      "BurcroffAntipower.sanity_antipowerClausesAt_neg": "Ne (List.length (BurcroffAntipower.antipowerClausesAt 2 0 1)) 0",
+      "BurcroffAntipower.sanity_antipowerClauses_pos": "Eq (List.length (BurcroffAntipower.antipowerClauses 2 2)) 2",
+      "BurcroffAntipower.sanity_antipowerClauses_neg": "Ne (List.length (BurcroffAntipower.antipowerClauses 2 2)) 0",
+      "BurcroffAntipower.sanity_burcroffCNF_pos": "Eq (List.length (BurcroffAntipower.burcroffCNF 2 2 2)) 3",
+      "BurcroffAntipower.sanity_burcroffCNF_neg": "Ne (List.length (BurcroffAntipower.burcroffCNF 2 2 2)) 0",
+      "BurcroffAntipower.block_eq_iff": "∀ {n : Nat} {A : Type u_1} (w : Fin n → A) (i m : Nat) {t : Nat}   (h : instLENat.le (instHAdd.hAdd i (instHMul.hMul t m)) n) (a b : Fin t),   Iff (Eq (BurcroffAntipower.block w i m h a) (BurcroffAntipower.block w i m h b))     (∀ (p : Fin m), Eq (BurcroffAntipower.block w i m h a p) (BurcroffAntipower.block w i m h b p))",
+      "BurcroffAntipower.hasPower_iff_adj": "∀ {n k : Nat} {A : Type u_1} (hk : instLENat.le 1 k) (w : Fin n → A),   Iff (BurcroffAntipower.HasPower k w)     (Exists fun i =>       Exists fun m =>         Exists fun h =>           And (instLENat.le 1 m)             (∀ (t : Nat) (ht : instLTNat.lt t (instHMul.hMul (instHSub.hSub k 1) m)),               Eq (w ⟨instHAdd.hAdd i t, ⋯⟩) (w ⟨instHAdd.hAdd (instHAdd.hAdd i t) m, ⋯⟩)))",
+      "BurcroffAntipower.hasPower_iff_of_eq_iff": "∀ {n k : Nat} {A₁ : Type u_1} {A₂ : Type u_2} (w₁ : Fin n → A₁) (w₂ : Fin n → A₂),   (∀ (x y : Fin n), Iff (Eq (w₁ x) (w₁ y)) (Eq (w₂ x) (w₂ y))) →     Iff (BurcroffAntipower.HasPower k w₁) (BurcroffAntipower.HasPower k w₂)",
+      "BurcroffAntipower.hasAntipower_iff_of_eq_iff": "∀ {n r : Nat} {A₁ : Type u_1} {A₂ : Type u_2} (w₁ : Fin n → A₁) (w₂ : Fin n → A₂),   (∀ (x y : Fin n), Iff (Eq (w₁ x) (w₁ y)) (Eq (w₂ x) (w₂ y))) →     Iff (BurcroffAntipower.HasAntipower r w₁) (BurcroffAntipower.HasAntipower r w₂)",
+      "BurcroffAntipower.avoids_iff_of_eq_iff": "∀ {n k r : Nat} {A₁ : Type u_1} {A₂ : Type u_2} (w₁ : Fin n → A₁) (w₂ : Fin n → A₂),   (∀ (x y : Fin n), Iff (Eq (w₁ x) (w₁ y)) (Eq (w₂ x) (w₂ y))) →     Iff (BurcroffAntipower.Avoids k r w₁) (BurcroffAntipower.Avoids k r w₂)",
+      "BurcroffAntipower.avoids_comp_injective": "∀ {n k r : Nat} {A₁ : Type u_1} {A₂ : Type u_2} (w : Fin n → A₁) {g : A₁ → A₂},   Function.Injective g → Iff (BurcroffAntipower.Avoids k r (Function.comp g w)) (BurcroffAntipower.Avoids k r w)",
+      "BurcroffAntipower.avoids_subword": "∀ {n m k r : Nat} {A : Type u_1} (w : Fin n → A) (a : Nat) (ham : instLENat.le (instHAdd.hAdd a m) n),   BurcroffAntipower.Avoids k r w → BurcroffAntipower.Avoids k r fun j => w ⟨instHAdd.hAdd a j.val, ⋯⟩",
+      "BurcroffAntipower.avoids_prefix": "∀ {n m k r : Nat} {A : Type u_1} (w : Fin n → A) (hmn : instLENat.le m n),   BurcroffAntipower.Avoids k r w → BurcroffAntipower.Avoids k r fun j => w ⟨j.val, ⋯⟩",
+      "BurcroffAntipower.existsAvoiding_of_le": "∀ {α m n k r : Nat},   instLENat.le m n → BurcroffAntipower.ExistsAvoiding α n k r → BurcroffAntipower.ExistsAvoiding α m k r",
+      "BurcroffAntipower.existsAvoidingAny_of_le": "∀ {m n k r : Nat},   instLENat.le m n → BurcroffAntipower.ExistsAvoidingAny n k r → BurcroffAntipower.ExistsAvoidingAny m k r",
+      "BurcroffAntipower.existsAvoiding_mono_alpha": "∀ {α β n k r : Nat},   instLENat.le α β → BurcroffAntipower.ExistsAvoiding α n k r → BurcroffAntipower.ExistsAvoiding β n k r",
+      "BurcroffAntipower.isExactThreshold_iff_forall": "∀ {α k r M : Nat},   Iff (BurcroffAntipower.IsExactThreshold α k r M)     (And (instLENat.le 1 M) (∀ (n : Nat), Iff (BurcroffAntipower.ExistsAvoiding α n k r) (instLTNat.lt n M)))",
+      "BurcroffAntipower.isExactThresholdAny_iff_forall": "∀ {k r M : Nat},   Iff (BurcroffAntipower.IsExactThresholdAny k r M)     (And (instLENat.le 1 M) (∀ (n : Nat), Iff (BurcroffAntipower.ExistsAvoidingAny n k r) (instLTNat.lt n M)))",
+      "BurcroffAntipower.isExactThreshold_unique": "∀ {α k r M₁ M₂ : Nat},   BurcroffAntipower.IsExactThreshold α k r M₁ → BurcroffAntipower.IsExactThreshold α k r M₂ → Eq M₁ M₂",
+      "BurcroffAntipower.isExactThresholdAny_unique": "∀ {k r M₁ M₂ : Nat},   BurcroffAntipower.IsExactThresholdAny k r M₁ → BurcroffAntipower.IsExactThresholdAny k r M₂ → Eq M₁ M₂",
+      "BurcroffAntipower.burcroffN_eq_of_isExactThreshold": "∀ {α k r M : Nat}, BurcroffAntipower.IsExactThreshold α k r M → Eq (BurcroffAntipower.burcroffN α k r) M",
+      "BurcroffAntipower.burcroffNAny_eq_of_isExactThresholdAny": "∀ {k r M : Nat}, BurcroffAntipower.IsExactThresholdAny k r M → Eq (BurcroffAntipower.burcroffNAny k r) M",
+      "BurcroffAntipower.le_burcroffN_of_existsAvoiding": "∀ {α n k r : Nat},   (Exists fun N => Not (BurcroffAntipower.ExistsAvoiding α N k r)) →     BurcroffAntipower.ExistsAvoiding α n k r → instLENat.le (instHAdd.hAdd n 1) (BurcroffAntipower.burcroffN α k r)",
+      "BurcroffAntipower.burcroffN_le_of_not_existsAvoiding": "∀ {α n k r : Nat}, Not (BurcroffAntipower.ExistsAvoiding α n k r) → instLENat.le (BurcroffAntipower.burcroffN α k r) n",
+      "BurcroffAntipower.isExactThreshold_one": "∀ {k r : Nat}, instLENat.le 1 k → instLENat.le 2 r → BurcroffAntipower.IsExactThreshold 1 k r k",
+      "BurcroffAntipower.exists_word_of_equivRel": "∀ {n : Nat} (R : Fin n → Fin n → Prop), Equivalence R → Exists fun w => ∀ (x y : Fin n), Iff (Eq (w x) (w y)) (R x y)",
+      "BurcroffAntipower.avoidsRel_iff_avoids": "∀ {n k r : Nat} {A : Type u_1} (w : Fin n → A) (R : Fin n → Fin n → Prop),   (∀ (x y : Fin n), Iff (Eq (w x) (w y)) (R x y)) →     Iff (BurcroffAntipower.AvoidsRel k r R) (BurcroffAntipower.Avoids k r w)",
+      "BurcroffAntipower.avoids_implies_existsAvoiding_self": "∀ {n k r : Nat} {A : Type u_1} (w : Fin n → A),   BurcroffAntipower.Avoids k r w → BurcroffAntipower.ExistsAvoiding n n k r",
+      "BurcroffAntipower.existsAvoidingAny_iff_equivRel": "∀ {n k r : Nat},   Iff (BurcroffAntipower.ExistsAvoidingAny n k r)     (Exists fun R => And (Equivalence R) (BurcroffAntipower.AvoidsRel k r R))",
+      "BurcroffAntipower.existsAvoidingAny_iff_fin_n": "∀ {n k r : Nat}, Iff (BurcroffAntipower.ExistsAvoidingAny n k r) (BurcroffAntipower.ExistsAvoiding n n k r)",
+      "BurcroffAntipower.exists_rgf_eq_iff": "∀ {n : Nat} {A : Type u_1} (w : Fin n → A),   Exists fun f => And (BurcroffAntipower.IsRGF f) (∀ (x y : Fin n), Iff (Eq (f x) (f y)) (Eq (w x) (w y)))",
+      "BurcroffAntipower.rgf_lt_alpha_of_fin": "∀ {α n : Nat} (w : Fin n → Fin α) (f : Fin n → Nat),   BurcroffAntipower.IsRGF f →     (∀ (x y : Fin n), Iff (Eq (f x) (f y)) (Eq (w x) (w y))) → ∀ (i : Fin n), instLTNat.lt (f i) α",
+      "BurcroffAntipower.existsAvoidingAny_iff_rgf": "∀ {n k r : Nat},   Iff (BurcroffAntipower.ExistsAvoidingAny n k r)     (Exists fun f => And (BurcroffAntipower.IsRGF f) (BurcroffAntipower.Avoids k r f))",
+      "BurcroffAntipower.existsAvoiding_iff_rgf": "∀ {α n k r : Nat},   Iff (BurcroffAntipower.ExistsAvoiding α n k r)     (Exists fun f =>       And (BurcroffAntipower.IsRGF f) (And (∀ (i : Fin n), instLTNat.lt (f i) α) (BurcroffAntipower.Avoids k r f)))",
+      "BurcroffAntipower.burcroff_threshold_sandwich_from": "∀ {α₀ k r M : Nat},   instLENat.le 1 M →     BurcroffAntipower.ExistsAvoiding α₀ (instHSub.hSub M 1) k r →       Not (BurcroffAntipower.ExistsAvoidingAny M k r) →         And (∀ (α : Nat), instLENat.le α₀ α → BurcroffAntipower.IsExactThreshold α k r M)           (BurcroffAntipower.IsExactThresholdAny k r M)",
+      "BurcroffAntipower.burcroff_independence_sandwich": "∀ {k r M : Nat},   instLENat.le 1 M →     BurcroffAntipower.ExistsAvoiding 2 (instHSub.hSub M 1) k r →       Not (BurcroffAntipower.ExistsAvoidingAny M k r) →         And (∀ (α : Nat), instLENat.le 2 α → BurcroffAntipower.IsExactThreshold α k r M)           (BurcroffAntipower.IsExactThresholdAny k r M)",
+      "BurcroffAntipower.exists_not_existsAvoidingAny": "∀ {k r : Nat}, instLENat.le 2 k → instLENat.le 2 r → Exists fun N => Not (BurcroffAntipower.ExistsAvoidingAny N k r)",
+      "BurcroffAntipower.exists_not_existsAvoiding": "∀ {α k r : Nat}, instLENat.le 2 k → instLENat.le 2 r → Exists fun N => Not (BurcroffAntipower.ExistsAvoiding α N k r)",
+      "BurcroffAntipower.le_burcroffN_of_existsAvoiding_ge2": "∀ {α n k r : Nat},   instLENat.le 2 k →     instLENat.le 2 r →       BurcroffAntipower.ExistsAvoiding α n k r → instLENat.le (instHAdd.hAdd n 1) (BurcroffAntipower.burcroffN α k r)",
+      "BurcroffAntipower.le_burcroffNAny_of_existsAvoidingAny_ge2": "∀ {n k r : Nat},   instLENat.le 2 k →     instLENat.le 2 r →       BurcroffAntipower.ExistsAvoidingAny n k r → instLENat.le (instHAdd.hAdd n 1) (BurcroffAntipower.burcroffNAny k r)",
+      "BurcroffAntipower.takeEq_eq_true_iff": "∀ (m : Nat) (u v : List Nat),   Iff (Eq (BurcroffAntipower.takeEq m u v) Bool.true)     (Exists fun hu =>       Exists fun hv =>         ∀ (p : Fin m),           Eq (List.instGetElemNatLtLength.getElem u p.val ⋯) (List.instGetElemNatLtLength.getElem v p.val ⋯))",
+      "BurcroffAntipower.takeEq_drop_iff": "∀ (l : List Nat) (a b m : Nat) (ha : instLENat.le (instHAdd.hAdd a m) l.length)   (hb : instLENat.le (instHAdd.hAdd b m) l.length),   Iff (Eq (BurcroffAntipower.takeEq m (List.drop a l) (List.drop b l)) Bool.true)     (∀ (p : Fin m),       Eq (List.instGetElemNatLtLength.getElem l (instHAdd.hAdd a p.val) ⋯)         (List.instGetElemNatLtLength.getElem l (instHAdd.hAdd b p.val) ⋯))",
+      "BurcroffAntipower.hasPowerAt_drop_iff": "∀ (l : List Nat) (i k m : Nat),   instLENat.le 1 k →     instLENat.le 1 m →       ∀ (h : instLENat.le (instHAdd.hAdd i (instHMul.hMul k m)) l.length),         Iff (Eq (BurcroffAntipower.hasPowerAt k m (List.drop i l)) Bool.true)           (∀ (a b : Fin k),             Eq (BurcroffAntipower.block (BurcroffAntipower.wordOfList l) i m h a)               (BurcroffAntipower.block (BurcroffAntipower.wordOfList l) i m h b))",
+      "BurcroffAntipower.blockDistinctFromLater_drop_iff": "∀ (l : List Nat) (x y m rem : Nat) (hx : instLENat.le (instHAdd.hAdd x m) l.length)   (hy : instLENat.le (instHAdd.hAdd y (instHMul.hMul rem m)) l.length),   Iff (Eq (BurcroffAntipower.blockDistinctFromLater m (List.drop x l) rem (List.drop y l)) Bool.true)     (∀ (d : Nat) (hd : instLTNat.lt d rem),       Not         (∀ (p : Fin m),           Eq (List.instGetElemNatLtLength.getElem l (instHAdd.hAdd x p.val) ⋯)             (List.instGetElemNatLtLength.getElem l (instHAdd.hAdd (instHAdd.hAdd y (instHMul.hMul d m)) p.val) ⋯)))",
+      "BurcroffAntipower.allBlocksDistinct_drop_lt_iff": "∀ (l : List Nat) (i m r : Nat) (h : instLENat.le (instHAdd.hAdd i (instHMul.hMul r m)) l.length),   Iff (Eq (BurcroffAntipower.allBlocksDistinct m r (List.drop i l)) Bool.true)     (∀ (a b : Nat) (hab : instLTNat.lt a b) (hb : instLTNat.lt b r),       Not         (∀ (p : Fin m),           Eq (List.instGetElemNatLtLength.getElem l (instHAdd.hAdd (instHAdd.hAdd i (instHMul.hMul a m)) p.val) ⋯)             (List.instGetElemNatLtLength.getElem l (instHAdd.hAdd (instHAdd.hAdd i (instHMul.hMul b m)) p.val) ⋯)))",
+      "BurcroffAntipower.allBlocksDistinct_drop_iff": "∀ (l : List Nat) (i m r : Nat) (h : instLENat.le (instHAdd.hAdd i (instHMul.hMul r m)) l.length),   Iff (Eq (BurcroffAntipower.allBlocksDistinct m r (List.drop i l)) Bool.true)     (∀ (a b : Fin r),       Ne a b →         Ne (BurcroffAntipower.block (BurcroffAntipower.wordOfList l) i m h a)           (BurcroffAntipower.block (BurcroffAntipower.wordOfList l) i m h b))",
+      "BurcroffAntipower.avoidsListGo_eq_true_iff": "∀ (k r : Nat) (l : List Nat),   Iff (Eq (BurcroffAntipower.avoidsListGo k r l l.length) Bool.true)     (∀ (i : Nat),       instLTNat.lt i l.length →         And (Eq (BurcroffAntipower.noPowerAtStart k (List.drop i l) (instHSub.hSub l.length i)) Bool.true)           (Eq (BurcroffAntipower.noAntipowerAtStart r (List.drop i l) (instHSub.hSub l.length i)) Bool.true))",
+      "BurcroffAntipower.avoidsListBool_eq_true_iff": "∀ (k r : Nat),   instLENat.le 1 k →     instLENat.le 1 r →       ∀ (l : List Nat),         Iff (Eq (BurcroffAntipower.avoidsListBool k r l) Bool.true)           (BurcroffAntipower.Avoids k r (BurcroffAntipower.wordOfList l))",
+      "BurcroffAntipower.existsAvoiding_of_avoidsListBool": "∀ {α k r : Nat},   instLENat.le 1 k →     instLENat.le 1 r →       ∀ (l : List Nat),         Eq (BurcroffAntipower.avoidsListBool k r l) Bool.true →           Eq (l.all fun x => (x.decLt α).decide (instLTNat.lt x α)) Bool.true →             ∀ (β : Nat), instLENat.le α β → BurcroffAntipower.ExistsAvoiding β l.length k r",
+      "BurcroffAntipower.witness_2_2_bin": "∀ (α : Nat), instLENat.le 2 α → BurcroffAntipower.ExistsAvoiding α 1 2 2",
+      "BurcroffAntipower.witness_3_3_bin": "∀ (α : Nat), instLENat.le 2 α → BurcroffAntipower.ExistsAvoiding α 8 3 3",
+      "BurcroffAntipower.witness_4_4_bin": "∀ (α : Nat), instLENat.le 2 α → BurcroffAntipower.ExistsAvoiding α 23 4 4",
+      "BurcroffAntipower.witness_5_5_bin": "∀ (α : Nat), instLENat.le 2 α → BurcroffAntipower.ExistsAvoiding α 54 5 5",
+      "BurcroffAntipower.witness_5_5_tern": "And (∀ (α : Nat), instLENat.le 3 α → BurcroffAntipower.ExistsAvoiding α 54 5 5)   (And (List.instMembership.mem BurcroffAntipower.wit_5_5_tern 0)     (And (List.instMembership.mem BurcroffAntipower.wit_5_5_tern 1)       (List.instMembership.mem BurcroffAntipower.wit_5_5_tern 2)))",
+      "BurcroffAntipower.witness_6_6_bin_91": "And (∀ (α : Nat), instLENat.le 2 α → BurcroffAntipower.ExistsAvoiding α 91 6 6)   (Eq BurcroffAntipower.wit_6_6_bin_91.reverse BurcroffAntipower.wit_6_6_bin_91)",
+      "BurcroffAntipower.witness_6_6_bin": "∀ (α : Nat), instLENat.le 2 α → BurcroffAntipower.ExistsAvoiding α 90 6 6",
+      "BurcroffAntipower.witness_2_3_bin": "∀ (α : Nat), instLENat.le 2 α → BurcroffAntipower.ExistsAvoiding α 3 2 3",
+      "BurcroffAntipower.witness_2_4_bin": "∀ (α : Nat), instLENat.le 2 α → BurcroffAntipower.ExistsAvoiding α 3 2 4",
+      "BurcroffAntipower.witness_2_4_tern": "∀ (α : Nat), instLENat.le 3 α → BurcroffAntipower.ExistsAvoiding α 15 2 4",
+      "BurcroffAntipower.witness_4_3_bin": "∀ (α : Nat), instLENat.le 2 α → BurcroffAntipower.ExistsAvoiding α 11 4 3",
+      "BurcroffAntipower.witness_5_3_bin": "∀ (α : Nat), instLENat.le 2 α → BurcroffAntipower.ExistsAvoiding α 11 5 3",
+      "BurcroffAntipower.witness_3_4_bin": "∀ (α : Nat), instLENat.le 2 α → BurcroffAntipower.ExistsAvoiding α 18 3 4",
+      "BurcroffAntipower.witness_3_4_tern": "∀ (α : Nat), instLENat.le 3 α → BurcroffAntipower.ExistsAvoiding α 20 3 4",
+      "BurcroffAntipower.witness_3_5_bin": "∀ (α : Nat), instLENat.le 2 α → BurcroffAntipower.ExistsAvoiding α 40 3 5",
+      "BurcroffAntipower.witness_3_5_tern": "∀ (α : Nat), instLENat.le 3 α → BurcroffAntipower.ExistsAvoiding α 43 3 5",
+      "BurcroffAntipower.isRGF_wordOfList_binary": "∀ (l : List Nat) (hlen : instLTNat.lt 0 l.length),   Eq (List.instGetElemNatLtLength.getElem l 0 hlen) 0 →     (∀ (i : Fin l.length), instLTNat.lt (List.instGetElemNatLtLength.getElem l i.val ⋯) 2) →       BurcroffAntipower.IsRGF (BurcroffAntipower.wordOfList l)",
+      "BurcroffAntipower.witness_6_5_bin_1": "∀ (α : Nat), instLENat.le 2 α → BurcroffAntipower.ExistsAvoiding α 55 6 5",
+      "BurcroffAntipower.witness_6_5_bin_2": "∀ (α : Nat), instLENat.le 2 α → BurcroffAntipower.ExistsAvoiding α 55 6 5",
+      "BurcroffAntipower.witness_6_5_bin_3": "∀ (α : Nat), instLENat.le 2 α → BurcroffAntipower.ExistsAvoiding α 55 6 5",
+      "BurcroffAntipower.witness_6_5_lower": "And   (Exists fun w₁ =>     Exists fun w₂ =>       Exists fun w₃ =>         And (BurcroffAntipower.IsRGF w₁)           (And (BurcroffAntipower.IsRGF w₂)             (And (BurcroffAntipower.IsRGF w₃)               (And (∀ (i : Fin 55), instLTNat.lt (w₁ i) 2)                 (And (∀ (i : Fin 55), instLTNat.lt (w₂ i) 2)                   (And (∀ (i : Fin 55), instLTNat.lt (w₃ i) 2)                     (And (Ne w₁ w₂)                       (And (Ne w₁ w₃)                         (And (Ne w₂ w₃)                           (And (BurcroffAntipower.Avoids 6 5 w₁)                             (And (BurcroffAntipower.Avoids 6 5 w₂) (BurcroffAntipower.Avoids 6 5 w₃))))))))))))   (And     (∀ (α : Nat),       instLENat.le 2 α →         And (BurcroffAntipower.ExistsAvoiding α 55 6 5) (instLENat.le 56 (BurcroffAntipower.burcroffN α 6 5)))     (instLENat.le 56 (BurcroffAntipower.burcroffNAny 6 5)))",
+      "BurcroffAntipower.hasPower_of_matchesRev": "∀ {n k m : Nat},   instLENat.le 1 k →     instLENat.le 1 m →       ∀ {f : Fin n → Nat} {rev : List Nat},         BurcroffAntipower.MatchesRev f rev →           instLENat.le (instHMul.hMul k m) rev.length →             Eq (BurcroffAntipower.hasPowerAt k m rev) Bool.true → BurcroffAntipower.HasPower k f",
+      "BurcroffAntipower.hasAntipower_of_matchesRev": "∀ {n r m : Nat},   instLENat.le 1 m →     ∀ {f : Fin n → Nat} {rev : List Nat},       BurcroffAntipower.MatchesRev f rev →         instLENat.le (instHMul.hMul r m) rev.length →           Eq (BurcroffAntipower.allBlocksDistinct m r rev) Bool.true → BurcroffAntipower.HasAntipower r f",
+      "BurcroffAntipower.not_avoids_of_hasBadSuffixRev": "∀ {n k r : Nat},   instLENat.le 1 k →     instLENat.le 1 r →       ∀ {f : Fin n → Nat} {rev : List Nat},         BurcroffAntipower.MatchesRev f rev →           Eq (BurcroffAntipower.hasBadSuffixRev k r rev rev.length) Bool.true → Not (BurcroffAntipower.Avoids k r f)",
+      "BurcroffAntipower.checkChoices_eq_true_iff": "∀ (go : Nat → Bool) (lim : Nat),   Iff (Eq (BurcroffAntipower.checkChoices go lim) Bool.true) (∀ (c : Nat), instLTNat.lt c lim → Eq (go c) Bool.true)",
+      "BurcroffAntipower.lt_branchLim": "∀ {alphaOpt : Option Nat} {used c : Nat},   instLENat.le c used →     (∀ (α : Nat), Eq alphaOpt (Option.some α) → instLTNat.lt c α) →       instLTNat.lt c (BurcroffAntipower.branchLim alphaOpt used)",
+      "BurcroffAntipower.refuteFrom_sound": "∀ {k r : Nat},   instLENat.le 1 k →     instLENat.le 1 r →       ∀ (alphaOpt : Option Nat) (rem : Nat) (rev : List Nat) (len used : Nat),         Eq rev.length len →           ∀ (f : Fin (instHAdd.hAdd len rem) → Nat),             Eq (BurcroffAntipower.refuteFrom k r alphaOpt rem rev len used) Bool.true →               BurcroffAntipower.IsRGF f →                 BurcroffAntipower.AlphaBound alphaOpt f →                   BurcroffAntipower.MatchesRev f rev →                     BurcroffAntipower.UsedBound f len used → Not (BurcroffAntipower.Avoids k r f)",
+      "BurcroffAntipower.refuteAny_sound": "∀ {n k r : Nat},   instLENat.le 1 k →     instLENat.le 1 r →       Eq (BurcroffAntipower.refuteFrom k r Option.none n List.nil 0 0) Bool.true →         Not (BurcroffAntipower.ExistsAvoidingAny n k r)",
+      "BurcroffAntipower.refuteAlpha_sound": "∀ {α n k r : Nat},   instLENat.le 1 k →     instLENat.le 1 r →       Eq (BurcroffAntipower.refuteFrom k r (Option.some α) n List.nil 0 0) Bool.true →         Not (BurcroffAntipower.ExistsAvoiding α n k r)",
+      "BurcroffAntipower.not_existsAvoidingAny_2_2": "Not (BurcroffAntipower.ExistsAvoidingAny 2 2 2)",
+      "BurcroffAntipower.not_existsAvoidingAny_3_3": "Not (BurcroffAntipower.ExistsAvoidingAny 9 3 3)",
+      "BurcroffAntipower.not_existsAvoidingAny_2_3": "Not (BurcroffAntipower.ExistsAvoidingAny 4 2 3)",
+      "BurcroffAntipower.not_existsAvoiding_2_4_bin": "Not (BurcroffAntipower.ExistsAvoiding 2 4 2 4)",
+      "BurcroffAntipower.not_existsAvoidingAny_2_4": "Not (BurcroffAntipower.ExistsAvoidingAny 16 2 4)",
+      "BurcroffAntipower.not_existsAvoidingAny_4_3": "Not (BurcroffAntipower.ExistsAvoidingAny 12 4 3)",
+      "BurcroffAntipower.not_existsAvoidingAny_5_3": "Not (BurcroffAntipower.ExistsAvoidingAny 12 5 3)",
+      "BurcroffAntipower.not_existsAvoiding_3_4_bin": "Not (BurcroffAntipower.ExistsAvoiding 2 19 3 4)",
+      "BurcroffAntipower.exact_2_2": "And (∀ (α : Nat), instLENat.le 2 α → BurcroffAntipower.IsExactThreshold α 2 2 2)   (BurcroffAntipower.IsExactThresholdAny 2 2 2)",
+      "BurcroffAntipower.exact_3_3": "And (∀ (α : Nat), instLENat.le 2 α → BurcroffAntipower.IsExactThreshold α 3 3 9)   (BurcroffAntipower.IsExactThresholdAny 3 3 9)",
+      "BurcroffAntipower.exact_2_3": "And (∀ (α : Nat), instLENat.le 2 α → BurcroffAntipower.IsExactThreshold α 2 3 4)   (BurcroffAntipower.IsExactThresholdAny 2 3 4)",
+      "BurcroffAntipower.exact_2_4_bin": "BurcroffAntipower.IsExactThreshold 2 2 4 4",
+      "BurcroffAntipower.exact_2_4_ge3": "And (∀ (α : Nat), instLENat.le 3 α → BurcroffAntipower.IsExactThreshold α 2 4 16)   (BurcroffAntipower.IsExactThresholdAny 2 4 16)",
+      "BurcroffAntipower.off_diagonal_2_4_refutes_conj": "And (BurcroffAntipower.IsExactThreshold 2 2 4 4)   (And (∀ (α : Nat), instLENat.le 3 α → BurcroffAntipower.IsExactThreshold α 2 4 16)     (∀ (α : Nat),       instLENat.le 3 α → instLTNat.lt (BurcroffAntipower.burcroffN 2 2 4) (BurcroffAntipower.burcroffN α 2 4)))",
+      "BurcroffAntipower.exact_4_3": "And (∀ (α : Nat), instLENat.le 2 α → BurcroffAntipower.IsExactThreshold α 4 3 12)   (BurcroffAntipower.IsExactThresholdAny 4 3 12)",
+      "BurcroffAntipower.exact_5_3": "And (∀ (α : Nat), instLENat.le 2 α → BurcroffAntipower.IsExactThreshold α 5 3 12)   (BurcroffAntipower.IsExactThresholdAny 5 3 12)",
+      "BurcroffAntipower.exact_3_4_bin": "BurcroffAntipower.IsExactThreshold 2 3 4 19",
+      "BurcroffAntipower.off_diagonal_3_4_refutes_conj": "And (BurcroffAntipower.IsExactThreshold 2 3 4 19)   (And (∀ (α : Nat), instLENat.le 3 α → BurcroffAntipower.ExistsAvoiding α 20 3 4)     (∀ (α : Nat), instLENat.le 3 α → Not (BurcroffAntipower.IsExactThreshold α 3 4 19)))",
+      "BurcroffAntipower.evalLit_negate": "∀ {V : Type} (σ : BurcroffAntipower.Eval V) (l : BurcroffAntipower.Lit V),   Eq (BurcroffAntipower.evalLit σ l.negate) (BurcroffAntipower.evalLit σ l).not",
+      "BurcroffAntipower.satisfies_mapCNF_of_comp": "∀ {V₁ V₂ : Type} (φ : V₁ → V₂) (σ : BurcroffAntipower.Eval V₂) (F : BurcroffAntipower.CNF V₁),   Iff (BurcroffAntipower.Satisfies σ (BurcroffAntipower.mapCNF φ F)) (BurcroffAntipower.Satisfies (Function.comp σ φ) F)",
+      "BurcroffAntipower.unsat_mapCNF_iff": "∀ {V₁ V₂ : Type} {φ : V₁ → V₂},   Function.Injective φ →     ∀ (F : BurcroffAntipower.CNF V₁),       Iff (BurcroffAntipower.Unsat (BurcroffAntipower.mapCNF φ F)) (BurcroffAntipower.Unsat F)",
+      "BurcroffAntipower.classifyClause_ne_conflict": "∀ {V : Type} [inst : DecidableEq V] {σ : BurcroffAntipower.Eval V} {assign : List (BurcroffAntipower.Lit V)}   {c : BurcroffAntipower.Clause V},   (∀ (l : BurcroffAntipower.Lit V), List.instMembership.mem assign l → Eq (BurcroffAntipower.evalLit σ l) Bool.true) →     BurcroffAntipower.SatisfiesClause σ c →       Ne (BurcroffAntipower.classifyClause assign c) BurcroffAntipower.ClauseStatus.conflict",
+      "BurcroffAntipower.classifyClause_unit_sound": "∀ {V : Type} [inst : DecidableEq V] {σ : BurcroffAntipower.Eval V} {assign : List (BurcroffAntipower.Lit V)}   {c : BurcroffAntipower.Clause V} {u : BurcroffAntipower.Lit V},   (∀ (l : BurcroffAntipower.Lit V), List.instMembership.mem assign l → Eq (BurcroffAntipower.evalLit σ l) Bool.true) →     BurcroffAntipower.SatisfiesClause σ c →       Eq (BurcroffAntipower.classifyClause assign c) (BurcroffAntipower.ClauseStatus.unit u) →         Eq (BurcroffAntipower.evalLit σ u) Bool.true",
+      "BurcroffAntipower.rupPassGo_sound": "∀ {V : Type} [inst : DecidableEq V] {σ : BurcroffAntipower.Eval V} (db : BurcroffAntipower.CNF V)   (assign : List (BurcroffAntipower.Lit V)) (changed : Bool),   BurcroffAntipower.Satisfies σ db →     (∀ (l : BurcroffAntipower.Lit V), List.instMembership.mem assign l → Eq (BurcroffAntipower.evalLit σ l) Bool.true) →       And (Ne (BurcroffAntipower.rupPassGo db assign changed) BurcroffAntipower.PassResult.conflict)         (∀ (assign' : List (BurcroffAntipower.Lit V)),           Eq (BurcroffAntipower.rupPassGo db assign changed) (BurcroffAntipower.PassResult.progress assign') →             ∀ (l : BurcroffAntipower.Lit V),               List.instMembership.mem assign' l → Eq (BurcroffAntipower.evalLit σ l) Bool.true)",
+      "BurcroffAntipower.rupLoop_sound": "∀ {V : Type} [inst : DecidableEq V] {σ : BurcroffAntipower.Eval V} (db : BurcroffAntipower.CNF V),   BurcroffAntipower.Satisfies σ db →     ∀ (fuel : Nat) (assign : List (BurcroffAntipower.Lit V)),       (∀ (l : BurcroffAntipower.Lit V),           List.instMembership.mem assign l → Eq (BurcroffAntipower.evalLit σ l) Bool.true) →         Eq (BurcroffAntipower.rupLoop db fuel assign) Bool.true → False",
+      "BurcroffAntipower.isRUP_sound": "∀ {V : Type} [inst : DecidableEq V] {db : BurcroffAntipower.CNF V} {c : BurcroffAntipower.Clause V},   Eq (BurcroffAntipower.isRUP db c) Bool.true →     ∀ (σ : BurcroffAntipower.Eval V), BurcroffAntipower.Satisfies σ db → BurcroffAntipower.SatisfiesClause σ c",
+      "BurcroffAntipower.checkRUPProof_sound": "∀ {V : Type} [inst : DecidableEq V] (F : BurcroffAntipower.CNF V) (proof : List (BurcroffAntipower.Clause V)),   Eq (BurcroffAntipower.checkRUPProof F proof) Bool.true → BurcroffAntipower.Unsat F",
+      "BurcroffAntipower.wordEval_eq_true_iff": "∀ {n : Nat} {A : Type u_1} (w : Fin n → A) {p q : Nat} (hp : instLTNat.lt p n) (hq : instLTNat.lt q n),   Iff (Eq (BurcroffAntipower.wordEval w (BurcroffAntipower.BurcroffVar.eq p q)) Bool.true) (Eq (w ⟨p, hp⟩) (w ⟨q, hq⟩))",
+      "BurcroffAntipower.word_satisfies_burcroffCNF": "∀ {n k r : Nat} {A : Type u_1},   instLENat.le 1 k →     instLENat.le 1 r →       ∀ (w : Fin n → A),         BurcroffAntipower.Avoids k r w →           BurcroffAntipower.Satisfies (BurcroffAntipower.wordEval w) (BurcroffAntipower.burcroffCNF n k r)",
+      "BurcroffAntipower.not_existsAvoidingAny_of_unsat": "∀ {n k r : Nat},   instLENat.le 1 k →     instLENat.le 1 r →       BurcroffAntipower.Unsat (BurcroffAntipower.burcroffCNF n k r) → Not (BurcroffAntipower.ExistsAvoidingAny n k r)",
+      "BurcroffAntipower.existsAvoidingAny_of_sat": "∀ {n k r : Nat},   instLENat.le 1 k →     instLENat.le 1 r →       (Exists fun σ => BurcroffAntipower.Satisfies σ (BurcroffAntipower.burcroffCNF n k r)) →         BurcroffAntipower.ExistsAvoidingAny n k r",
+      "BurcroffAntipower.existsAvoidingAny_iff_sat_burcroffCNF": "∀ {n k r : Nat},   instLENat.le 1 k →     instLENat.le 1 r →       Iff (BurcroffAntipower.ExistsAvoidingAny n k r)         (Exists fun σ => BurcroffAntipower.Satisfies σ (BurcroffAntipower.burcroffCNF n k r))",
+      "BurcroffAntipower.not_existsAvoidingAny_iff_unsat_burcroffCNF": "∀ {n k r : Nat},   instLENat.le 1 k →     instLENat.le 1 r →       Iff (Not (BurcroffAntipower.ExistsAvoidingAny n k r))         (BurcroffAntipower.Unsat (BurcroffAntipower.burcroffCNF n k r))",
+      "BurcroffAntipower.rup_check_2_2": "Eq (BurcroffAntipower.checkRUPProof (BurcroffAntipower.burcroffCNF 2 2 2) BurcroffAntipower.rup_proof_2_2) Bool.true",
+      "BurcroffAntipower.not_existsAvoidingAny_2_2_via_rup": "Not (BurcroffAntipower.ExistsAvoidingAny 2 2 2)",
+      "BurcroffAntipower.rup_check_4_2_3": "Eq (BurcroffAntipower.checkRUPProof (BurcroffAntipower.burcroffCNF 4 2 3) BurcroffAntipower.rup_proof_4_2_3) Bool.true",
+      "BurcroffAntipower.not_existsAvoidingAny_2_3_via_rup": "Not (BurcroffAntipower.ExistsAvoidingAny 4 2 3)",
+      "BurcroffAntipower.burcroff_k5_exact_of_unsat": "BurcroffAntipower.Unsat (BurcroffAntipower.burcroffCNF 55 5 5) →   And (∀ (α : Nat), instLENat.le 2 α → BurcroffAntipower.IsExactThreshold α 5 5 55)     (BurcroffAntipower.IsExactThresholdAny 5 5 55)",
+      "BurcroffAntipower.burcroff_k5_exact": "(Exists fun proof => Eq (BurcroffAntipower.checkRUPProof (BurcroffAntipower.burcroffCNF 55 5 5) proof) Bool.true) →   And (∀ (α : Nat), instLENat.le 2 α → BurcroffAntipower.IsExactThreshold α 5 5 55)     (BurcroffAntipower.IsExactThresholdAny 5 5 55)",
+      "BurcroffAntipower.burcroff_k5_burcroffN": "(Exists fun proof => Eq (BurcroffAntipower.checkRUPProof (BurcroffAntipower.burcroffCNF 55 5 5) proof) Bool.true) →   And (∀ (α : Nat), instLENat.le 2 α → Eq (BurcroffAntipower.burcroffN α 5 5) 55)     (Eq (BurcroffAntipower.burcroffNAny 5 5) 55)",
+      "BurcroffAntipower.burcroff_6_5_exact_of_unsat": "BurcroffAntipower.Unsat (BurcroffAntipower.burcroffCNF 56 6 5) →   And (∀ (α : Nat), instLENat.le 2 α → BurcroffAntipower.IsExactThreshold α 6 5 56)     (BurcroffAntipower.IsExactThresholdAny 6 5 56)",
+      "BurcroffAntipower.burcroff_k4_exact_of_rup": "(Exists fun proof => Eq (BurcroffAntipower.checkRUPProof (BurcroffAntipower.burcroffCNF 24 4 4) proof) Bool.true) →   And (∀ (α : Nat), instLENat.le 2 α → BurcroffAntipower.IsExactThreshold α 4 4 24)     (BurcroffAntipower.IsExactThresholdAny 4 4 24)",
+      "BurcroffAntipower.burcroff_3_4_ge3_exact_of_rup": "(Exists fun proof => Eq (BurcroffAntipower.checkRUPProof (BurcroffAntipower.burcroffCNF 21 3 4) proof) Bool.true) →   And (∀ (α : Nat), instLENat.le 3 α → BurcroffAntipower.IsExactThreshold α 3 4 21)     (BurcroffAntipower.IsExactThresholdAny 3 4 21)",
+      "BurcroffAntipower.burcroff_3_5_ge3_exact_of_rup": "(Exists fun proof => Eq (BurcroffAntipower.checkRUPProof (BurcroffAntipower.burcroffCNF 44 3 5) proof) Bool.true) →   And (∀ (α : Nat), instLENat.le 3 α → BurcroffAntipower.IsExactThreshold α 3 5 44)     (BurcroffAntipower.IsExactThresholdAny 3 5 44)",
+      "BurcroffAntipower.witness_6_6_P": "And (Eq BurcroffAntipower.wit_6_6_bin_91.length 91)   (And (∀ (x : Nat), List.instMembership.mem BurcroffAntipower.wit_6_6_bin_91 x → instLTNat.lt x 2)     (And (Eq BurcroffAntipower.wit_6_6_bin_91.reverse BurcroffAntipower.wit_6_6_bin_91)       (And (BurcroffAntipower.Avoids 6 6 (BurcroffAntipower.wordOfList BurcroffAntipower.wit_6_6_bin_91))         (∀ (α : Nat), instLENat.le 2 α → BurcroffAntipower.ExistsAvoiding α 91 6 6))))",
+      "BurcroffAntipower.lt_of_isExactThreshold_of_existsAvoiding": "∀ {α n k r M : Nat},   BurcroffAntipower.IsExactThreshold α k r M → BurcroffAntipower.ExistsAvoiding α n k r → instLTNat.lt n M",
+      "BurcroffAntipower.burcroffN_eq_zero_of_forall_existsAvoiding": "∀ {α k r : Nat}, (∀ (n : Nat), BurcroffAntipower.ExistsAvoiding α n k r) → Eq (BurcroffAntipower.burcroffN α k r) 0",
+      "BurcroffAntipower.lower_bounds_6_6_3_4": "And   (∀ (α : Nat),     instLENat.le 2 α →       And (∀ (M : Nat), BurcroffAntipower.IsExactThreshold α 6 6 M → instLENat.le 92 M)         ((Exists fun N => Not (BurcroffAntipower.ExistsAvoiding α N 6 6)) →           instLENat.le 92 (BurcroffAntipower.burcroffN α 6 6)))   (∀ (α : Nat),     instLENat.le 3 α →       And (∀ (M : Nat), BurcroffAntipower.IsExactThreshold α 3 4 M → instLENat.le 21 M)         ((Exists fun N => Not (BurcroffAntipower.ExistsAvoiding α N 3 4)) →           instLENat.le 21 (BurcroffAntipower.burcroffN α 3 4)))",
+      "BurcroffAntipower.cor_lower_unconditional": "And (∀ (α : Nat), instLENat.le 2 α → instLENat.le 92 (BurcroffAntipower.burcroffN α 6 6))   (And (instLENat.le 92 (BurcroffAntipower.burcroffNAny 6 6))     (And (∀ (α : Nat), instLENat.le 3 α → instLENat.le 21 (BurcroffAntipower.burcroffN α 3 4))       (instLENat.le 21 (BurcroffAntipower.burcroffNAny 3 4))))",
+      "BurcroffAntipower.off_diagonal_3_4_burcroffN_lt": "And (Eq (BurcroffAntipower.burcroffN 2 3 4) 19)   (And (∀ (α : Nat), instLENat.le 3 α → instLENat.le 21 (BurcroffAntipower.burcroffN α 3 4))     (∀ (α : Nat),       instLENat.le 3 α → instLTNat.lt (BurcroffAntipower.burcroffN 2 3 4) (BurcroffAntipower.burcroffN α 3 4)))",
+      "BurcroffAntipower.sanity_aababaab_avoids": "Eq   (BurcroffAntipower.avoidsListBool 3 3     (List.cons 0       (List.cons 0 (List.cons 1 (List.cons 0 (List.cons 1 (List.cons 0 (List.cons 0 (List.cons 1 List.nil)))))))))   Bool.true",
+      "BurcroffAntipower.sanity_aaa_power": "Eq (BurcroffAntipower.avoidsListBool 3 3 (List.cons 0 (List.cons 0 (List.cons 0 List.nil)))) Bool.false",
+      "BurcroffAntipower.sanity_abc_antipower": "Eq (BurcroffAntipower.avoidsListBool 3 3 (List.cons 0 (List.cons 1 (List.cons 2 List.nil)))) Bool.false",
+      "BurcroffAntipower.sanity_aababaaba_fails": "Eq   (BurcroffAntipower.avoidsListBool 3 3     (List.cons 0       (List.cons 0         (List.cons 1 (List.cons 0 (List.cons 1 (List.cons 0 (List.cons 0 (List.cons 1 (List.cons 0 List.nil))))))))))   Bool.false",
+      "BurcroffAntipower.burcroff_threshold_sandwich_from_nonvacuous": "Exists fun α₀ => Exists fun k => Exists fun r => Exists fun M => Exists fun x => Exists fun x => Exists fun x => True",
+      "BurcroffAntipower.not_existsAvoidingAny_iff_unsat_burcroffCNF_nonvacuous": "Exists fun x => Exists fun k => Exists fun r => Exists fun x => Exists fun x => True",
+      "BurcroffAntipower.isExactThreshold_one_nonvacuous": "Exists fun k => Exists fun r => Exists fun x => Exists fun x => True",
+      "BurcroffAntipower.sanity_hasPower_pos": "BurcroffAntipower.HasPower 3 (BurcroffAntipower.wordOfList (List.cons 0 (List.cons 0 (List.cons 0 List.nil))))",
+      "BurcroffAntipower.sanity_hasPower_neg": "Not   (BurcroffAntipower.HasPower 3     (BurcroffAntipower.wordOfList       (List.cons 0         (List.cons 0 (List.cons 1 (List.cons 0 (List.cons 1 (List.cons 0 (List.cons 0 (List.cons 1 List.nil))))))))))",
+      "BurcroffAntipower.sanity_hasAntipower_pos": "BurcroffAntipower.HasAntipower 3 (BurcroffAntipower.wordOfList (List.cons 0 (List.cons 1 (List.cons 2 List.nil))))",
+      "BurcroffAntipower.sanity_hasAntipower_neg": "Not   (BurcroffAntipower.HasAntipower 3     (BurcroffAntipower.wordOfList       (List.cons 0         (List.cons 0 (List.cons 1 (List.cons 0 (List.cons 1 (List.cons 0 (List.cons 0 (List.cons 1 List.nil))))))))))",
+      "BurcroffAntipower.sanity_avoids_pos": "BurcroffAntipower.Avoids 3 3   (BurcroffAntipower.wordOfList     (List.cons 0       (List.cons 0 (List.cons 1 (List.cons 0 (List.cons 1 (List.cons 0 (List.cons 0 (List.cons 1 List.nil)))))))))",
+      "BurcroffAntipower.sanity_avoids_neg": "Not (BurcroffAntipower.Avoids 3 3 (BurcroffAntipower.wordOfList (List.cons 0 (List.cons 0 (List.cons 0 List.nil)))))",
+      "BurcroffAntipower.sanity_existsAvoiding_pos": "BurcroffAntipower.ExistsAvoiding 2 1 2 2",
+      "BurcroffAntipower.sanity_existsAvoiding_neg": "Not (BurcroffAntipower.ExistsAvoiding 2 2 2 2)",
+      "BurcroffAntipower.sanity_existsAvoidingAny_pos": "BurcroffAntipower.ExistsAvoidingAny 1 2 2",
+      "BurcroffAntipower.sanity_existsAvoidingAny_neg": "Not (BurcroffAntipower.ExistsAvoidingAny 2 2 2)",
+      "BurcroffAntipower.sanity_isExactThreshold_pos": "BurcroffAntipower.IsExactThreshold 2 2 2 2",
+      "BurcroffAntipower.sanity_isExactThreshold_neg": "Not (BurcroffAntipower.IsExactThreshold 2 2 2 3)",
+      "BurcroffAntipower.sanity_isExactThresholdAny_pos": "BurcroffAntipower.IsExactThresholdAny 2 2 2",
+      "BurcroffAntipower.sanity_isExactThresholdAny_neg": "Not (BurcroffAntipower.IsExactThresholdAny 2 2 3)",
+      "BurcroffAntipower.sanity_burcroffN_pos": "Eq (BurcroffAntipower.burcroffN 2 2 2) 2",
+      "BurcroffAntipower.sanity_burcroffN_neg": "Ne (BurcroffAntipower.burcroffN 2 2 2) 3",
+      "BurcroffAntipower.sanity_burcroffNAny_pos": "Eq (BurcroffAntipower.burcroffNAny 2 2) 2",
+      "BurcroffAntipower.sanity_burcroffNAny_neg": "Ne (BurcroffAntipower.burcroffNAny 2 2) 3",
+      "BurcroffAntipower.sanity_isRGF_pos": "BurcroffAntipower.IsRGF (BurcroffAntipower.wordOfList (List.cons 0 (List.cons 1 (List.cons 0 List.nil))))",
+      "BurcroffAntipower.sanity_satisfiesClause_pos": "BurcroffAntipower.SatisfiesClause (fun x => Bool.true) (List.cons (BurcroffAntipower.Lit.pos 0) List.nil)",
+      "BurcroffAntipower.sanity_satisfies_neg": "Not (BurcroffAntipower.Satisfies (fun x => Bool.true) (List.cons List.nil List.nil))",
+      "BurcroffAntipower.sanity_unsat_pos": "BurcroffAntipower.Unsat (BurcroffAntipower.burcroffCNF 2 2 2)"
+    },
+    "trusted_definition_surface": [
+      "BurcroffAntipower.AlphaBound (BurcroffAntipower.ExactSmall)",
+      "BurcroffAntipower.Avoids (BurcroffAntipower.Defs)",
+      "BurcroffAntipower.AvoidsRel (BurcroffAntipower.Defs)",
+      "BurcroffAntipower.BlockEq (BurcroffAntipower.Defs)",
+      "BurcroffAntipower.BurcroffVar (BurcroffAntipower.SATCert)",
+      "BurcroffAntipower.BurcroffVar.beq (BurcroffAntipower.SATCert)",
+      "BurcroffAntipower.BurcroffVar.casesOn (BurcroffAntipower.SATCert)",
+      "BurcroffAntipower.BurcroffVar.eq (BurcroffAntipower.SATCert)",
+      "BurcroffAntipower.BurcroffVar.rec (BurcroffAntipower.SATCert)",
+      "BurcroffAntipower.CNF (BurcroffAntipower.SATCert)",
+      "BurcroffAntipower.Clause (BurcroffAntipower.SATCert)",
+      "BurcroffAntipower.ClauseStatus (BurcroffAntipower.SATCert)",
+      "BurcroffAntipower.ClauseStatus.casesOn (BurcroffAntipower.SATCert)",
+      "BurcroffAntipower.ClauseStatus.conflict (BurcroffAntipower.SATCert)",
+      "BurcroffAntipower.ClauseStatus.rec (BurcroffAntipower.SATCert)",
+      "BurcroffAntipower.ClauseStatus.sat (BurcroffAntipower.SATCert)",
+      "BurcroffAntipower.ClauseStatus.unit (BurcroffAntipower.SATCert)",
+      "BurcroffAntipower.ClauseStatus.unresolved (BurcroffAntipower.SATCert)",
+      "BurcroffAntipower.Eval (BurcroffAntipower.SATCert)",
+      "BurcroffAntipower.ExistsAvoiding (BurcroffAntipower.Defs)",
+      "BurcroffAntipower.ExistsAvoidingAny (BurcroffAntipower.Defs)",
+      "BurcroffAntipower.HasAntipower (BurcroffAntipower.Defs)",
+      "BurcroffAntipower.HasAntipowerRel (BurcroffAntipower.Defs)",
+      "BurcroffAntipower.HasPower (BurcroffAntipower.Defs)",
+      "BurcroffAntipower.HasPowerRel (BurcroffAntipower.Defs)",
+      "BurcroffAntipower.IsExactThreshold (BurcroffAntipower.Defs)",
+      "BurcroffAntipower.IsExactThresholdAny (BurcroffAntipower.Defs)",
+      "BurcroffAntipower.IsRGF (BurcroffAntipower.Defs)",
+      "BurcroffAntipower.Lit (BurcroffAntipower.SATCert)",
+      "BurcroffAntipower.Lit.casesOn (BurcroffAntipower.SATCert)",
+      "BurcroffAntipower.Lit.mapVar (BurcroffAntipower.SATCert)",
+      "BurcroffAntipower.Lit.neg (BurcroffAntipower.SATCert)",
+      "BurcroffAntipower.Lit.negate (BurcroffAntipower.SATCert)",
+      "BurcroffAntipower.Lit.negate.match_1 (BurcroffAntipower.SATCert)",
+      "BurcroffAntipower.Lit.pos (BurcroffAntipower.SATCert)",
+      "BurcroffAntipower.Lit.rec (BurcroffAntipower.SATCert)",
+      "BurcroffAntipower.MatchesRev (BurcroffAntipower.ExactSmall)",
+      "BurcroffAntipower.MatchesRev._proof_2 (BurcroffAntipower.ExactSmall)",
+      "BurcroffAntipower.MatchesRev._proof_4 (BurcroffAntipower.ExactSmall)",
+      "BurcroffAntipower.PassResult (BurcroffAntipower.SATCert)",
+      "BurcroffAntipower.PassResult.casesOn (BurcroffAntipower.SATCert)",
+      "BurcroffAntipower.PassResult.conflict (BurcroffAntipower.SATCert)",
+      "BurcroffAntipower.PassResult.progress (BurcroffAntipower.SATCert)",
+      "BurcroffAntipower.PassResult.rec (BurcroffAntipower.SATCert)",
+      "BurcroffAntipower.PassResult.stuck (BurcroffAntipower.SATCert)",
+      "BurcroffAntipower.Satisfies (BurcroffAntipower.SATCert)",
+      "BurcroffAntipower.SatisfiesClause (BurcroffAntipower.SATCert)",
+      "BurcroffAntipower.Unsat (BurcroffAntipower.SATCert)",
+      "BurcroffAntipower.UsedBound (BurcroffAntipower.ExactSmall)",
+      "BurcroffAntipower.allBlocksDistinct (BurcroffAntipower.Witnesses)",
+      "BurcroffAntipower.allBlocksDistinct._f (BurcroffAntipower.Witnesses)",
+      "BurcroffAntipower.allBlocksDistinct_drop_lt_iff._proof_3 (BurcroffAntipower.Witnesses)",
+      "BurcroffAntipower.allBlocksDistinct_drop_lt_iff._proof_5 (BurcroffAntipower.Witnesses)",
+      "BurcroffAntipower.antipowerClauses (BurcroffAntipower.SATCert)",
+      "BurcroffAntipower.antipowerClausesAt (BurcroffAntipower.SATCert)",
+      "BurcroffAntipower.avoidsListBool (BurcroffAntipower.Witnesses)",
+      "BurcroffAntipower.avoidsListGo (BurcroffAntipower.Witnesses)",
+      "BurcroffAntipower.avoidsListGo._f (BurcroffAntipower.Witnesses)",
+      "BurcroffAntipower.avoidsListGo.match_1 (BurcroffAntipower.Witnesses)",
+      "BurcroffAntipower.avoids_subword._proof_2 (BurcroffAntipower.Defs)",
+      "BurcroffAntipower.block (BurcroffAntipower.Defs)",
+      "BurcroffAntipower.block._proof_1 (BurcroffAntipower.Defs)",
+      "BurcroffAntipower.blockDistinctFromLater (BurcroffAntipower.Witnesses)",
+      "BurcroffAntipower.blockDistinctFromLater._f (BurcroffAntipower.Witnesses)",
+      "BurcroffAntipower.blockDistinctFromLater.match_1 (BurcroffAntipower.Witnesses)",
+      "BurcroffAntipower.blockDistinctFromLater_drop_iff._proof_2 (BurcroffAntipower.Witnesses)",
+      "BurcroffAntipower.blockDistinctFromLater_drop_iff._proof_4 (BurcroffAntipower.Witnesses)",
+      "BurcroffAntipower.branchLim (BurcroffAntipower.ExactSmall)",
+      "BurcroffAntipower.branchLim.match_1 (BurcroffAntipower.ExactSmall)",
+      "BurcroffAntipower.burcroffCNF (BurcroffAntipower.SATCert)",
+      "BurcroffAntipower.burcroffN (BurcroffAntipower.Defs)",
+      "BurcroffAntipower.burcroffNAny (BurcroffAntipower.Defs)",
+      "BurcroffAntipower.checkChoices (BurcroffAntipower.ExactSmall)",
+      "BurcroffAntipower.checkChoices._f (BurcroffAntipower.ExactSmall)",
+      "BurcroffAntipower.checkChoices.match_1 (BurcroffAntipower.ExactSmall)",
+      "BurcroffAntipower.checkRUPProof (BurcroffAntipower.SATCert)",
+      "BurcroffAntipower.checkRUPProof._f (BurcroffAntipower.SATCert)",
+      "BurcroffAntipower.checkRUPProof.match_1 (BurcroffAntipower.SATCert)",
+      "BurcroffAntipower.classifyClause (BurcroffAntipower.SATCert)",
+      "BurcroffAntipower.classifyClause._proof_1 (BurcroffAntipower.SATCert)",
+      "BurcroffAntipower.classifyClause.match_1 (BurcroffAntipower.SATCert)",
+      "BurcroffAntipower.evalLit (BurcroffAntipower.SATCert)",
+      "BurcroffAntipower.hasBadSuffixRev (BurcroffAntipower.ExactSmall)",
+      "BurcroffAntipower.hasContradiction (BurcroffAntipower.SATCert)",
+      "BurcroffAntipower.hasPowerAt (BurcroffAntipower.Witnesses)",
+      "BurcroffAntipower.hasPower_iff_adj._proof_2 (BurcroffAntipower.Defs)",
+      "BurcroffAntipower.hasPower_iff_adj._proof_5 (BurcroffAntipower.Defs)",
+      "BurcroffAntipower.instDecidableEqBurcroffVar (BurcroffAntipower.SATCert)",
+      "BurcroffAntipower.instDecidableEqBurcroffVar.decEq (BurcroffAntipower.SATCert)",
+      "BurcroffAntipower.instDecidableEqBurcroffVar.decEq._proof_1 (BurcroffAntipower.SATCert)",
+      "BurcroffAntipower.instDecidableEqBurcroffVar.decEq._proof_10 (BurcroffAntipower.SATCert)",
+      "BurcroffAntipower.instDecidableEqBurcroffVar.decEq._proof_2 (BurcroffAntipower.SATCert)",
+      "BurcroffAntipower.instDecidableEqBurcroffVar.decEq._proof_3 (BurcroffAntipower.SATCert)",
+      "BurcroffAntipower.instDecidableEqBurcroffVar.decEq._proof_4 (BurcroffAntipower.SATCert)",
+      "BurcroffAntipower.instDecidableEqBurcroffVar.decEq._proof_5 (BurcroffAntipower.SATCert)",
+      "BurcroffAntipower.instDecidableEqBurcroffVar.decEq._proof_6 (BurcroffAntipower.SATCert)",
+      "BurcroffAntipower.instDecidableEqBurcroffVar.decEq._proof_7 (BurcroffAntipower.SATCert)",
+      "BurcroffAntipower.instDecidableEqBurcroffVar.decEq._proof_8 (BurcroffAntipower.SATCert)",
+      "BurcroffAntipower.instDecidableEqBurcroffVar.decEq._proof_9 (BurcroffAntipower.SATCert)",
+      "BurcroffAntipower.instDecidableEqBurcroffVar.decEq.match_1 (BurcroffAntipower.SATCert)",
+      "BurcroffAntipower.instDecidableEqLit (BurcroffAntipower.SATCert)",
+      "BurcroffAntipower.instDecidableEqLit.decEq (BurcroffAntipower.SATCert)",
+      "BurcroffAntipower.instDecidableEqLit.decEq._proof_1 (BurcroffAntipower.SATCert)",
+      "BurcroffAntipower.instDecidableEqLit.decEq._proof_2 (BurcroffAntipower.SATCert)",
+      "BurcroffAntipower.instDecidableEqLit.decEq._proof_3 (BurcroffAntipower.SATCert)",
+      "BurcroffAntipower.instDecidableEqLit.decEq._proof_4 (BurcroffAntipower.SATCert)",
+      "BurcroffAntipower.instDecidableEqLit.decEq._proof_5 (BurcroffAntipower.SATCert)",
+      "BurcroffAntipower.instDecidableEqLit.decEq._proof_6 (BurcroffAntipower.SATCert)",
+      "BurcroffAntipower.instDecidableEqLit.decEq.match_1 (BurcroffAntipower.SATCert)",
+      "BurcroffAntipower.isRGF_wordOfList_binary._proof_2 (BurcroffAntipower.Witnesses)",
+      "BurcroffAntipower.isRUP (BurcroffAntipower.SATCert)",
+      "BurcroffAntipower.mapCNF (BurcroffAntipower.SATCert)",
+      "BurcroffAntipower.noAntipowerAtStart (BurcroffAntipower.Witnesses)",
+      "BurcroffAntipower.noPowerAtStart (BurcroffAntipower.Witnesses)",
+      "BurcroffAntipower.powerClauses (BurcroffAntipower.SATCert)",
+      "BurcroffAntipower.refuteFrom (BurcroffAntipower.ExactSmall)",
+      "BurcroffAntipower.refuteFrom._f (BurcroffAntipower.ExactSmall)",
+      "BurcroffAntipower.refuteFrom.match_1 (BurcroffAntipower.ExactSmall)",
+      "BurcroffAntipower.rupLoop (BurcroffAntipower.SATCert)",
+      "BurcroffAntipower.rupLoop._f (BurcroffAntipower.SATCert)",
+      "BurcroffAntipower.rupLoop.match_1 (BurcroffAntipower.SATCert)",
+      "BurcroffAntipower.rupLoop.match_3 (BurcroffAntipower.SATCert)",
+      "BurcroffAntipower.rupPassGo (BurcroffAntipower.SATCert)",
+      "BurcroffAntipower.rupPassGo._f (BurcroffAntipower.SATCert)",
+      "BurcroffAntipower.rupPassGo.match_1 (BurcroffAntipower.SATCert)",
+      "BurcroffAntipower.rupPassGo.match_3 (BurcroffAntipower.SATCert)",
+      "BurcroffAntipower.rup_proof_2_2 (BurcroffAntipower.SATCert)",
+      "BurcroffAntipower.rup_proof_4_2_3 (BurcroffAntipower.SATCert)",
+      "BurcroffAntipower.sanity_block_neg._proof_1 (BurcroffAntipower.Sanity)",
+      "BurcroffAntipower.sanity_block_neg._proof_2 (BurcroffAntipower.Sanity)",
+      "BurcroffAntipower.sanity_block_neg._proof_3 (BurcroffAntipower.Sanity)",
+      "BurcroffAntipower.sanity_block_pos._proof_1 (BurcroffAntipower.Sanity)",
+      "BurcroffAntipower.sanity_block_pos._proof_2 (BurcroffAntipower.Sanity)",
+      "BurcroffAntipower.sanity_wordOfList_pos._proof_1 (BurcroffAntipower.Sanity)",
+      "BurcroffAntipower.takeEq (BurcroffAntipower.Witnesses)",
+      "BurcroffAntipower.takeEq._f (BurcroffAntipower.Witnesses)",
+      "BurcroffAntipower.takeEq._sparseCasesOn_1 (BurcroffAntipower.Witnesses)",
+      "BurcroffAntipower.takeEq.match_1 (BurcroffAntipower.Witnesses)",
+      "BurcroffAntipower.takeEq_drop_iff._proof_2 (BurcroffAntipower.Witnesses)",
+      "BurcroffAntipower.takeEq_drop_iff._proof_4 (BurcroffAntipower.Witnesses)",
+      "BurcroffAntipower.transClauses (BurcroffAntipower.SATCert)",
+      "BurcroffAntipower.wit_5_5_tern (BurcroffAntipower.Witnesses)",
+      "BurcroffAntipower.wit_6_6_bin_91 (BurcroffAntipower.Witnesses)",
+      "BurcroffAntipower.wordEval (BurcroffAntipower.SATCert)",
+      "BurcroffAntipower.wordEval.match_1 (BurcroffAntipower.SATCert)",
+      "BurcroffAntipower.wordOfList (BurcroffAntipower.Witnesses)",
+      "BurcroffAntipower.wordOfList._proof_1 (BurcroffAntipower.Witnesses)"
+    ],
+    "custom_definition_count": 147,
+    "spec_comparator_checked": 54,
+    "spec_mismatches": [],
+    "stderr_tail": ""
+  },
+  "kernel_fidelity": {
+    "ok": true,
+    "errors": [],
+    "spec_module": "Challenge",
+    "statements": {
+      "BurcroffAntipower.burcroff_k5_exact_of_unsat": "BurcroffAntipower.Unsat (BurcroffAntipower.burcroffCNF 55 5 5) → (∀ (α : ℕ), 2 ≤ α → BurcroffAntipower.IsExactThreshold α 5 5 55) ∧ BurcroffAntipower.IsExactThresholdAny 5 5 55",
+      "BurcroffAntipower.witness_5_5_bin": "∀ (α : ℕ), 2 ≤ α → BurcroffAntipower.ExistsAvoiding α 54 5 5",
+      "BurcroffAntipower.witness_6_6_P": "BurcroffAntipower.wit_6_6_bin_91.length = 91 ∧ (∀ x ∈ BurcroffAntipower.wit_6_6_bin_91, x < 2) ∧ BurcroffAntipower.wit_6_6_bin_91.reverse = BurcroffAntipower.wit_6_6_bin_91 ∧ BurcroffAntipower.Avoids 6 6 (BurcroffAntipower.wordOfList BurcroffAntipower.wit_6_6_bin_91) ∧ ∀ (α : ℕ), 2 ≤ α → BurcroffAntipower.ExistsAvoiding α 91 6 6",
+      "BurcroffAntipower.off_diagonal_2_4_refutes_conj": "BurcroffAntipower.IsExactThreshold 2 2 4 4 ∧ (∀ (α : ℕ), 3 ≤ α → BurcroffAntipower.IsExactThreshold α 2 4 16) ∧ ∀ (α : ℕ), 3 ≤ α → BurcroffAntipower.burcroffN 2 2 4 < BurcroffAntipower.burcroffN α 2 4",
+      "BurcroffAntipower.off_diagonal_3_4_refutes_conj": "BurcroffAntipower.IsExactThreshold 2 3 4 19 ∧ (∀ (α : ℕ), 3 ≤ α → BurcroffAntipower.ExistsAvoiding α 20 3 4) ∧ ∀ (α : ℕ), 3 ≤ α → ¬BurcroffAntipower.IsExactThreshold α 3 4 19",
+      "BurcroffAntipower.off_diagonal_3_4_burcroffN_lt": "BurcroffAntipower.burcroffN 2 3 4 = 19 ∧ (∀ (α : ℕ), 3 ≤ α → 21 ≤ BurcroffAntipower.burcroffN α 3 4) ∧ ∀ (α : ℕ), 3 ≤ α → BurcroffAntipower.burcroffN 2 3 4 < BurcroffAntipower.burcroffN α 3 4",
+      "BurcroffAntipower.exists_not_existsAvoidingAny": "∀ {k r : ℕ}, 2 ≤ k → 2 ≤ r → ∃ (N : ℕ), ¬BurcroffAntipower.ExistsAvoidingAny N k r",
+      "BurcroffAntipower.cor_lower_unconditional": "(∀ (α : ℕ), 2 ≤ α → 92 ≤ BurcroffAntipower.burcroffN α 6 6) ∧ 92 ≤ BurcroffAntipower.burcroffNAny 6 6 ∧ (∀ (α : ℕ), 3 ≤ α → 21 ≤ BurcroffAntipower.burcroffN α 3 4) ∧ 21 ≤ BurcroffAntipower.burcroffNAny 3 4",
+      "BurcroffAntipower.burcroff_threshold_sandwich_from": "∀ {α₀ k r M : ℕ}, 1 ≤ M → BurcroffAntipower.ExistsAvoiding α₀ (M - 1) k r → ¬BurcroffAntipower.ExistsAvoidingAny M k r → (∀ (α : ℕ), α₀ ≤ α → BurcroffAntipower.IsExactThreshold α k r M) ∧ BurcroffAntipower.IsExactThresholdAny k r M",
+      "BurcroffAntipower.existsAvoiding_iff_rgf": "∀ {α n k r : ℕ}, BurcroffAntipower.ExistsAvoiding α n k r ↔ ∃ (f : Fin n → ℕ), BurcroffAntipower.IsRGF f ∧ (∀ (i : Fin n), f i < α) ∧ BurcroffAntipower.Avoids k r f",
+      "BurcroffAntipower.existsAvoidingAny_iff_rgf": "∀ {n k r : ℕ}, BurcroffAntipower.ExistsAvoidingAny n k r ↔ ∃ (f : Fin n → ℕ), BurcroffAntipower.IsRGF f ∧ BurcroffAntipower.Avoids k r f",
+      "BurcroffAntipower.not_existsAvoidingAny_iff_unsat_burcroffCNF": "∀ {n k r : ℕ}, 1 ≤ k → 1 ≤ r → (¬BurcroffAntipower.ExistsAvoidingAny n k r ↔ BurcroffAntipower.Unsat (BurcroffAntipower.burcroffCNF n k r))",
+      "BurcroffAntipower.isExactThreshold_one": "∀ {k r : ℕ}, 1 ≤ k → 2 ≤ r → BurcroffAntipower.IsExactThreshold 1 k r k",
+      "BurcroffAntipower.exact_2_2": "(∀ (α : ℕ), 2 ≤ α → BurcroffAntipower.IsExactThreshold α 2 2 2) ∧ BurcroffAntipower.IsExactThresholdAny 2 2 2",
+      "BurcroffAntipower.exact_3_3": "(∀ (α : ℕ), 2 ≤ α → BurcroffAntipower.IsExactThreshold α 3 3 9) ∧ BurcroffAntipower.IsExactThresholdAny 3 3 9",
+      "BurcroffAntipower.exact_2_3": "(∀ (α : ℕ), 2 ≤ α → BurcroffAntipower.IsExactThreshold α 2 3 4) ∧ BurcroffAntipower.IsExactThresholdAny 2 3 4",
+      "BurcroffAntipower.exact_4_3": "(∀ (α : ℕ), 2 ≤ α → BurcroffAntipower.IsExactThreshold α 4 3 12) ∧ BurcroffAntipower.IsExactThresholdAny 4 3 12",
+      "BurcroffAntipower.exact_5_3": "(∀ (α : ℕ), 2 ≤ α → BurcroffAntipower.IsExactThreshold α 5 3 12) ∧ BurcroffAntipower.IsExactThresholdAny 5 3 12",
+      "BurcroffAntipower.witness_6_5_lower": "(∃ (w₁ : Fin 55 → ℕ) (w₂ : Fin 55 → ℕ) (w₃ : Fin 55 → ℕ), BurcroffAntipower.IsRGF w₁ ∧ BurcroffAntipower.IsRGF w₂ ∧ BurcroffAntipower.IsRGF w₃ ∧ (∀ (i : Fin 55), w₁ i < 2) ∧ (∀ (i : Fin 55), w₂ i < 2) ∧ (∀ (i : Fin 55), w₃ i < 2) ∧ w₁ ≠ w₂ ∧ w₁ ≠ w₃ ∧ w₂ ≠ w₃ ∧ BurcroffAntipower.Avoids 6 5 w₁ ∧ BurcroffAntipower.Avoids 6 5 w₂ ∧ BurcroffAntipower.Avoids 6 5 w₃) ∧ (∀ (α : ℕ), 2 ≤ α → BurcroffAntipower.ExistsAvoiding α 55 6 5 ∧ 56 ≤ BurcroffAntipower.burcroffN α 6 5) ∧ 56 ≤ BurcroffAntipower.burcroffNAny 6 5"
+    },
+    "statement_sha256": {
+      "BurcroffAntipower.burcroff_k5_exact_of_unsat": "6cc1cf85e7a8c4522b8cde219cf25220b73d917d8db9a8359775d21f21f67fab",
+      "BurcroffAntipower.witness_5_5_bin": "7d3a732df79550a1c14f820e2b37762e7c71f575871a60803de80501a8881f8b",
+      "BurcroffAntipower.witness_6_6_P": "95140dff7dfb2f7c9a920825c6bcfe40d0b6b623d0cadc0b90ace5bdcc0cfed8",
+      "BurcroffAntipower.off_diagonal_2_4_refutes_conj": "b2e1ddb563f060485e5115fb1af0ea978c3f5a767091782296245190f9eebe18",
+      "BurcroffAntipower.off_diagonal_3_4_refutes_conj": "0b672576743ec7057a8bb6b74de9922d5ec15362816965947e62c160dff94def",
+      "BurcroffAntipower.off_diagonal_3_4_burcroffN_lt": "f9f7a3760e100cf765b7d3473b23c34a337c195fc2f7e1bfbff023deeb333e0c",
+      "BurcroffAntipower.exists_not_existsAvoidingAny": "0c2572f9864f1114c47261e22db6f24915bfe51f69961665470e9d4a3c0e6aa1",
+      "BurcroffAntipower.cor_lower_unconditional": "85dd47ec358ec7a7f1f5a07fb7474e8bceb76e462d9a01cdc75ec2453397c479",
+      "BurcroffAntipower.burcroff_threshold_sandwich_from": "1a2918a064bd65f07bec169e21cd5bd9d54fedd4e8937336e9285a79a55b10ee",
+      "BurcroffAntipower.existsAvoiding_iff_rgf": "31b93b3735dca6bece97d5d58e734fd31e360f47d7eab0c5a5bb09ea485fd0b3",
+      "BurcroffAntipower.existsAvoidingAny_iff_rgf": "a6c7ccfd582bd3043dcdae41de85c7ed4de8d3be5eba626a32df36f4041f6240",
+      "BurcroffAntipower.not_existsAvoidingAny_iff_unsat_burcroffCNF": "f0956aad814978feee1abdd5d6f95050d2c738d12579a89bc445c8d31a573c65",
+      "BurcroffAntipower.isExactThreshold_one": "83953717ff53e5699485206cdfa9d672f1f84d4f9bca25ba52f987aec6424559",
+      "BurcroffAntipower.exact_2_2": "b30f8340793cf0fd6f27c584b6d178957ada5fc3db77f62f50e52485ae7fe415",
+      "BurcroffAntipower.exact_3_3": "8b29a973fed6d6bca2cb1846769cdc957b50dc9ab6e04ecbcca26f4e40356eaf",
+      "BurcroffAntipower.exact_2_3": "359d3fbf107f551fdaf2d47d43baed5153ad5924eb6d97c539b42012e706f193",
+      "BurcroffAntipower.exact_4_3": "0241d587f45a0ddca5dc5c7d14cb6776f79f147da4aefe2641dc13ee6191661f",
+      "BurcroffAntipower.exact_5_3": "30cf2e7ebfd4a4ee95bc577c582a054afe4f8fe94964922b7a9e48646e2d9b71",
+      "BurcroffAntipower.witness_6_5_lower": "031a17609df059ba92cb2136752b6c3ef45f159ade66ea3767c559ed252addf4"
+    },
+    "binders": {
+      "BurcroffAntipower.burcroff_k5_exact_of_unsat": 0,
+      "BurcroffAntipower.witness_5_5_bin": 2,
+      "BurcroffAntipower.witness_6_6_P": 0,
+      "BurcroffAntipower.off_diagonal_2_4_refutes_conj": 0,
+      "BurcroffAntipower.off_diagonal_3_4_refutes_conj": 0,
+      "BurcroffAntipower.off_diagonal_3_4_burcroffN_lt": 0,
+      "BurcroffAntipower.exists_not_existsAvoidingAny": 4,
+      "BurcroffAntipower.cor_lower_unconditional": 0,
+      "BurcroffAntipower.burcroff_threshold_sandwich_from": 7,
+      "BurcroffAntipower.existsAvoiding_iff_rgf": 4,
+      "BurcroffAntipower.existsAvoidingAny_iff_rgf": 3,
+      "BurcroffAntipower.not_existsAvoidingAny_iff_unsat_burcroffCNF": 5,
+      "BurcroffAntipower.isExactThreshold_one": 4,
+      "BurcroffAntipower.exact_2_2": 0,
+      "BurcroffAntipower.exact_3_3": 0,
+      "BurcroffAntipower.exact_2_3": 0,
+      "BurcroffAntipower.exact_4_3": 0,
+      "BurcroffAntipower.exact_5_3": 0,
+      "BurcroffAntipower.witness_6_5_lower": 0
+    },
+    "nonvacuity": {
+      "BurcroffAntipower.burcroff_k5_exact_of_unsat": "True",
+      "BurcroffAntipower.witness_5_5_bin": "∃ (α : ℕ) (_ : 2 ≤ α), True",
+      "BurcroffAntipower.witness_6_6_P": "True",
+      "BurcroffAntipower.off_diagonal_2_4_refutes_conj": "True",
+      "BurcroffAntipower.off_diagonal_3_4_refutes_conj": "True",
+      "BurcroffAntipower.off_diagonal_3_4_burcroffN_lt": "True",
+      "BurcroffAntipower.exists_not_existsAvoidingAny": "∃ (k : ℕ) (r : ℕ) (_ : 2 ≤ k) (_ : 2 ≤ r), True",
+      "BurcroffAntipower.cor_lower_unconditional": "True",
+      "BurcroffAntipower.burcroff_threshold_sandwich_from": "∃ (α₀ : ℕ) (k : ℕ) (r : ℕ) (M : ℕ) (_ : 1 ≤ M) (_ : BurcroffAntipower.ExistsAvoiding α₀ (M - 1) k r) (_ : ¬BurcroffAntipower.ExistsAvoidingAny M k r), True",
+      "BurcroffAntipower.existsAvoiding_iff_rgf": "∃ (α : ℕ) (n : ℕ) (k : ℕ) (r : ℕ), True",
+      "BurcroffAntipower.existsAvoidingAny_iff_rgf": "∃ (n : ℕ) (k : ℕ) (r : ℕ), True",
+      "BurcroffAntipower.not_existsAvoidingAny_iff_unsat_burcroffCNF": "∃ (n : ℕ) (k : ℕ) (r : ℕ) (_ : 1 ≤ k) (_ : 1 ≤ r), True",
+      "BurcroffAntipower.isExactThreshold_one": "∃ (k : ℕ) (r : ℕ) (_ : 1 ≤ k) (_ : 2 ≤ r), True",
+      "BurcroffAntipower.exact_2_2": "True",
+      "BurcroffAntipower.exact_3_3": "True",
+      "BurcroffAntipower.exact_2_3": "True",
+      "BurcroffAntipower.exact_4_3": "True",
+      "BurcroffAntipower.exact_5_3": "True",
+      "BurcroffAntipower.witness_6_5_lower": "True"
+    },
+    "witnesses": {
+      "BurcroffAntipower.burcroff_k5_exact_of_unsat": [],
+      "BurcroffAntipower.burcroff_threshold_sandwich_from": [
+        "BurcroffAntipower.burcroff_threshold_sandwich_from_nonvacuous"
+      ],
+      "BurcroffAntipower.cor_lower_unconditional": [],
+      "BurcroffAntipower.exact_2_2": [],
+      "BurcroffAntipower.exact_2_3": [],
+      "BurcroffAntipower.exact_3_3": [],
+      "BurcroffAntipower.exact_4_3": [],
+      "BurcroffAntipower.exact_5_3": [],
+      "BurcroffAntipower.existsAvoidingAny_iff_rgf": [
+        "BurcroffAntipower.existsAvoidingAny_iff_rgf_nonvacuous"
+      ],
+      "BurcroffAntipower.existsAvoiding_iff_rgf": [
+        "BurcroffAntipower.existsAvoiding_iff_rgf_nonvacuous"
+      ],
+      "BurcroffAntipower.exists_not_existsAvoidingAny": [
+        "BurcroffAntipower.exists_not_existsAvoidingAny_nonvacuous"
+      ],
+      "BurcroffAntipower.isExactThreshold_one": [
+        "BurcroffAntipower.isExactThreshold_one_nonvacuous"
+      ],
+      "BurcroffAntipower.not_existsAvoidingAny_iff_unsat_burcroffCNF": [
+        "BurcroffAntipower.not_existsAvoidingAny_iff_unsat_burcroffCNF_nonvacuous"
+      ],
+      "BurcroffAntipower.off_diagonal_2_4_refutes_conj": [],
+      "BurcroffAntipower.off_diagonal_3_4_burcroffN_lt": [],
+      "BurcroffAntipower.off_diagonal_3_4_refutes_conj": [],
+      "BurcroffAntipower.witness_5_5_bin": [
+        "BurcroffAntipower.witness_5_5_bin_nonvacuous"
+      ],
+      "BurcroffAntipower.witness_6_5_lower": [],
+      "BurcroffAntipower.witness_6_6_P": []
+    },
+    "surface": [
+      "BurcroffAntipower.IsExactThresholdAny",
+      "BurcroffAntipower.ExistsAvoidingAny",
+      "BurcroffAntipower.Avoids",
+      "BurcroffAntipower.HasAntipower",
+      "BurcroffAntipower.block",
+      "BurcroffAntipower.HasPower",
+      "BurcroffAntipower.IsExactThreshold",
+      "BurcroffAntipower.ExistsAvoiding",
+      "BurcroffAntipower.burcroffCNF",
+      "BurcroffAntipower.antipowerClauses",
+      "BurcroffAntipower.antipowerClausesAt",
+      "BurcroffAntipower.BurcroffVar.eq",
+      "BurcroffAntipower.BurcroffVar",
+      "BurcroffAntipower.BurcroffVar.beq",
+      "BurcroffAntipower.Lit.pos",
+      "BurcroffAntipower.Lit",
+      "BurcroffAntipower.Lit.neg",
+      "BurcroffAntipower.Clause",
+      "BurcroffAntipower.CNF",
+      "BurcroffAntipower.powerClauses",
+      "BurcroffAntipower.transClauses",
+      "BurcroffAntipower.Unsat",
+      "BurcroffAntipower.Satisfies",
+      "BurcroffAntipower.SatisfiesClause",
+      "BurcroffAntipower.evalLit",
+      "BurcroffAntipower.Lit.rec",
+      "BurcroffAntipower.Eval",
+      "BurcroffAntipower.wordOfList",
+      "BurcroffAntipower.wit_6_6_bin_91",
+      "BurcroffAntipower.burcroffN",
+      "BurcroffAntipower.burcroffNAny",
+      "BurcroffAntipower.IsRGF"
+    ],
+    "footguns": [
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "nat_truncating_sub",
+        "declaration": "BurcroffAntipower.IsExactThreshold",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "nat_truncating_sub",
+        "declaration": "BurcroffAntipower.IsExactThresholdAny",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "division_operator",
+        "declaration": "BurcroffAntipower.antipowerClauses",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Nat"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "nat_truncating_sub",
+        "declaration": "BurcroffAntipower.antipowerClauses",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "junk_value_api",
+        "declaration": "BurcroffAntipower.burcroffN",
+        "details": [
+          "InfSet.sInf"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "junk_value_api",
+        "declaration": "BurcroffAntipower.burcroffNAny",
+        "details": [
+          "InfSet.sInf"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "nat_truncating_sub",
+        "declaration": "BurcroffAntipower.burcroff_threshold_sandwich_from",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "division_operator",
+        "declaration": "BurcroffAntipower.powerClauses",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Nat"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "nat_truncating_sub",
+        "declaration": "BurcroffAntipower.powerClauses",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "source": "kernel"
+      }
+    ],
+    "orphan_instances": [],
+    "sanity_theorems": [
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "BurcroffAntipower.Clause",
+          "BurcroffAntipower.BurcroffVar",
+          "BurcroffAntipower.burcroffCNF"
+        ],
+        "name": "BurcroffAntipower.sanity_burcroffCNF_neg",
+        "statement": "List.length (BurcroffAntipower.burcroffCNF 2 2 2) ≠ 0"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "BurcroffAntipower.Clause",
+          "BurcroffAntipower.BurcroffVar",
+          "BurcroffAntipower.burcroffCNF"
+        ],
+        "name": "BurcroffAntipower.sanity_burcroffCNF_pos",
+        "statement": "List.length (BurcroffAntipower.burcroffCNF 2 2 2) = 3"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "BurcroffAntipower.Eval"
+        ],
+        "name": "BurcroffAntipower.sanity_eval_pos",
+        "statement": "(fun (x : ℕ) => true) = fun (x : ℕ) => true"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "BurcroffAntipower.SatisfiesClause",
+          "BurcroffAntipower.Lit"
+        ],
+        "name": "BurcroffAntipower.sanity_satisfiesClause_neg",
+        "statement": "¬BurcroffAntipower.SatisfiesClause (fun (x : ℕ) => true) []"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "BurcroffAntipower.IsExactThresholdAny"
+        ],
+        "name": "BurcroffAntipower.sanity_isExactThresholdAny_pos",
+        "statement": "BurcroffAntipower.IsExactThresholdAny 2 2 2"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "BurcroffAntipower.ExistsAvoiding",
+          "BurcroffAntipower.ExistsAvoidingAny"
+        ],
+        "name": "BurcroffAntipower.burcroff_threshold_sandwich_from_nonvacuous",
+        "statement": "∃ (α₀ : ℕ) (k : ℕ) (r : ℕ) (M : ℕ) (_ : 1 ≤ M) (_ : BurcroffAntipower.ExistsAvoiding α₀ (M - 1) k r) (_ : ¬BurcroffAntipower.ExistsAvoidingAny M k r), True"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "BurcroffAntipower.evalLit",
+          "BurcroffAntipower.Lit.pos"
+        ],
+        "name": "BurcroffAntipower.sanity_evalLit_pos",
+        "statement": "BurcroffAntipower.evalLit (fun (x : ℕ) => true) (BurcroffAntipower.Lit.pos 0) = true"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "BurcroffAntipower.Clause",
+          "BurcroffAntipower.BurcroffVar",
+          "BurcroffAntipower.transClauses"
+        ],
+        "name": "BurcroffAntipower.sanity_transClauses_neg",
+        "statement": "List.length (BurcroffAntipower.transClauses 3) ≠ 0"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "BurcroffAntipower.not_existsAvoidingAny_iff_unsat_burcroffCNF_nonvacuous",
+        "statement": "∃ (x : ℕ) (k : ℕ) (r : ℕ) (_ : 1 ≤ k) (_ : 1 ≤ r), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "BurcroffAntipower.isExactThreshold_one_nonvacuous",
+        "statement": "∃ (k : ℕ) (r : ℕ) (_ : 1 ≤ k) (_ : 2 ≤ r), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "BurcroffAntipower.IsRGF",
+          "BurcroffAntipower.wordOfList"
+        ],
+        "name": "BurcroffAntipower.sanity_isRGF_pos",
+        "statement": "BurcroffAntipower.IsRGF (BurcroffAntipower.wordOfList [0, 1, 0])"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "BurcroffAntipower.burcroffN"
+        ],
+        "name": "BurcroffAntipower.sanity_burcroffN_pos",
+        "statement": "BurcroffAntipower.burcroffN 2 2 2 = 2"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "BurcroffAntipower.HasPower",
+          "BurcroffAntipower.wordOfList"
+        ],
+        "name": "BurcroffAntipower.sanity_hasPower_pos",
+        "statement": "BurcroffAntipower.HasPower 3 (BurcroffAntipower.wordOfList [0, 0, 0])"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "BurcroffAntipower.Avoids",
+          "BurcroffAntipower.wordOfList"
+        ],
+        "name": "BurcroffAntipower.sanity_avoids_neg",
+        "statement": "¬BurcroffAntipower.Avoids 3 3 (BurcroffAntipower.wordOfList [0, 0, 0])"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "BurcroffAntipower.block",
+          "BurcroffAntipower.wordOfList",
+          "BurcroffAntipower.sanity_block_neg._proof_1",
+          "BurcroffAntipower.sanity_block_neg._proof_2",
+          "BurcroffAntipower.sanity_block_neg._proof_3"
+        ],
+        "name": "BurcroffAntipower.sanity_block_neg",
+        "statement": "BurcroffAntipower.block (BurcroffAntipower.wordOfList [0, 1]) 0 1 BurcroffAntipower.sanity_block_neg._proof_1 ⟨0, BurcroffAntipower.sanity_block_neg._proof_2⟩ ≠ BurcroffAntipower.block (BurcroffAntipower.wordOfList [0, 1]) 0 1 BurcroffAntipower.sanity_block_neg._proof_1 ⟨1, BurcroffAntipower.sanity_block_neg._proof_3⟩"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "BurcroffAntipower.CNF",
+          "BurcroffAntipower.Clause",
+          "BurcroffAntipower.Lit",
+          "BurcroffAntipower.Lit.pos"
+        ],
+        "name": "BurcroffAntipower.sanity_cnf_neg",
+        "statement": "¬[] = [[BurcroffAntipower.Lit.pos 0]]"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "BurcroffAntipower.IsExactThreshold"
+        ],
+        "name": "BurcroffAntipower.sanity_isExactThreshold_pos",
+        "statement": "BurcroffAntipower.IsExactThreshold 2 2 2 2"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "BurcroffAntipower.IsExactThresholdAny"
+        ],
+        "name": "BurcroffAntipower.sanity_isExactThresholdAny_neg",
+        "statement": "¬BurcroffAntipower.IsExactThresholdAny 2 2 3"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "BurcroffAntipower.exists_not_existsAvoidingAny_nonvacuous",
+        "statement": "∃ (k : ℕ) (r : ℕ) (_ : 2 ≤ k) (_ : 2 ≤ r), True"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "BurcroffAntipower.Eval"
+        ],
+        "name": "BurcroffAntipower.sanity_eval_neg",
+        "statement": "¬(fun (x : ℕ) => true) = fun (x : ℕ) => false"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "BurcroffAntipower.Clause",
+          "BurcroffAntipower.BurcroffVar",
+          "BurcroffAntipower.transClauses"
+        ],
+        "name": "BurcroffAntipower.sanity_transClauses_pos",
+        "statement": "List.length (BurcroffAntipower.transClauses 3) = 3"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "BurcroffAntipower.existsAvoidingAny_iff_rgf_nonvacuous",
+        "statement": "∃ (x : ℕ) (x : ℕ) (x : ℕ), True"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "BurcroffAntipower.SatisfiesClause",
+          "BurcroffAntipower.Lit",
+          "BurcroffAntipower.Lit.pos"
+        ],
+        "name": "BurcroffAntipower.sanity_satisfiesClause_pos",
+        "statement": "BurcroffAntipower.SatisfiesClause (fun (x : ℕ) => true) [BurcroffAntipower.Lit.pos 0]"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "BurcroffAntipower.wordOfList",
+          "BurcroffAntipower.sanity_wordOfList_pos._proof_1"
+        ],
+        "name": "BurcroffAntipower.sanity_wordOfList_pos",
+        "statement": "BurcroffAntipower.wordOfList [0, 1] ⟨0, BurcroffAntipower.sanity_wordOfList_pos._proof_1⟩ = 0"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "BurcroffAntipower.HasAntipower",
+          "BurcroffAntipower.wordOfList"
+        ],
+        "name": "BurcroffAntipower.sanity_hasAntipower_pos",
+        "statement": "BurcroffAntipower.HasAntipower 3 (BurcroffAntipower.wordOfList [0, 1, 2])"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "BurcroffAntipower.ExistsAvoidingAny"
+        ],
+        "name": "BurcroffAntipower.sanity_existsAvoidingAny_pos",
+        "statement": "BurcroffAntipower.ExistsAvoidingAny 1 2 2"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "BurcroffAntipower.Satisfies",
+          "BurcroffAntipower.Clause"
+        ],
+        "name": "BurcroffAntipower.sanity_satisfies_pos",
+        "statement": "BurcroffAntipower.Satisfies (fun (x : ℕ) => true) []"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "BurcroffAntipower.existsAvoiding_iff_rgf_nonvacuous",
+        "statement": "∃ (x : ℕ) (x : ℕ) (x : ℕ) (x : ℕ), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "BurcroffAntipower.HasAntipower",
+          "BurcroffAntipower.wordOfList"
+        ],
+        "name": "BurcroffAntipower.sanity_hasAntipower_neg",
+        "statement": "¬BurcroffAntipower.HasAntipower 3 (BurcroffAntipower.wordOfList [0, 0, 1, 0, 1, 0, 0, 1])"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "BurcroffAntipower.Clause",
+          "BurcroffAntipower.BurcroffVar",
+          "BurcroffAntipower.powerClauses"
+        ],
+        "name": "BurcroffAntipower.sanity_powerClauses_pos",
+        "statement": "List.length (BurcroffAntipower.powerClauses 2 2) = 1"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "BurcroffAntipower.block",
+          "BurcroffAntipower.wordOfList",
+          "BurcroffAntipower.sanity_block_pos._proof_1",
+          "BurcroffAntipower.sanity_block_pos._proof_2"
+        ],
+        "name": "BurcroffAntipower.sanity_block_pos",
+        "statement": "BurcroffAntipower.block (BurcroffAntipower.wordOfList [0, 1]) 0 1 BurcroffAntipower.sanity_block_pos._proof_1 ⟨0, BurcroffAntipower.sanity_block_pos._proof_2⟩ ⟨0, BurcroffAntipower.sanity_block_pos._proof_2⟩ = 0"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "BurcroffAntipower.wit_6_6_bin_91"
+        ],
+        "name": "BurcroffAntipower.sanity_wit_6_6_bin_91_pos",
+        "statement": "BurcroffAntipower.wit_6_6_bin_91.length = 91"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "BurcroffAntipower.burcroffNAny"
+        ],
+        "name": "BurcroffAntipower.sanity_burcroffNAny_pos",
+        "statement": "BurcroffAntipower.burcroffNAny 2 2 = 2"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "BurcroffAntipower.HasPower",
+          "BurcroffAntipower.wordOfList"
+        ],
+        "name": "BurcroffAntipower.sanity_hasPower_neg",
+        "statement": "¬BurcroffAntipower.HasPower 3 (BurcroffAntipower.wordOfList [0, 0, 1, 0, 1, 0, 0, 1])"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "BurcroffAntipower.Avoids",
+          "BurcroffAntipower.wordOfList"
+        ],
+        "name": "BurcroffAntipower.sanity_avoids_pos",
+        "statement": "BurcroffAntipower.Avoids 3 3 (BurcroffAntipower.wordOfList [0, 0, 1, 0, 1, 0, 0, 1])"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "BurcroffAntipower.Lit",
+          "BurcroffAntipower.Lit.pos"
+        ],
+        "name": "BurcroffAntipower.sanity_lit_pos",
+        "statement": "BurcroffAntipower.Lit.pos 0 = BurcroffAntipower.Lit.pos 0"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "BurcroffAntipower.ExistsAvoiding"
+        ],
+        "name": "BurcroffAntipower.sanity_existsAvoiding_neg",
+        "statement": "¬BurcroffAntipower.ExistsAvoiding 2 2 2 2"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "BurcroffAntipower.BurcroffVar",
+          "BurcroffAntipower.BurcroffVar.eq"
+        ],
+        "name": "BurcroffAntipower.sanity_burcroffVar_pos",
+        "statement": "BurcroffAntipower.BurcroffVar.eq 0 1 = BurcroffAntipower.BurcroffVar.eq 0 1"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "BurcroffAntipower.IsRGF",
+          "BurcroffAntipower.wordOfList"
+        ],
+        "name": "BurcroffAntipower.sanity_isRGF_neg",
+        "statement": "¬BurcroffAntipower.IsRGF (BurcroffAntipower.wordOfList [1])"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "BurcroffAntipower.wordOfList",
+          "BurcroffAntipower.sanity_wordOfList_pos._proof_1"
+        ],
+        "name": "BurcroffAntipower.sanity_wordOfList_neg",
+        "statement": "BurcroffAntipower.wordOfList [0, 1] ⟨0, BurcroffAntipower.sanity_wordOfList_pos._proof_1⟩ ≠ 1"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "BurcroffAntipower.BurcroffVar",
+          "BurcroffAntipower.BurcroffVar.eq",
+          "BurcroffAntipower.BurcroffVar.beq"
+        ],
+        "name": "BurcroffAntipower.sanity_burcroffVar_neg",
+        "statement": "BurcroffAntipower.BurcroffVar.eq 0 1 ≠ BurcroffAntipower.BurcroffVar.beq 0 1 0 1"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "BurcroffAntipower.evalLit",
+          "BurcroffAntipower.Lit.neg"
+        ],
+        "name": "BurcroffAntipower.sanity_evalLit_neg",
+        "statement": "BurcroffAntipower.evalLit (fun (x : ℕ) => true) (BurcroffAntipower.Lit.neg 0) ≠ true"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "BurcroffAntipower.Clause",
+          "BurcroffAntipower.BurcroffVar",
+          "BurcroffAntipower.antipowerClauses"
+        ],
+        "name": "BurcroffAntipower.sanity_antipowerClauses_pos",
+        "statement": "List.length (BurcroffAntipower.antipowerClauses 2 2) = 2"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "BurcroffAntipower.ExistsAvoidingAny"
+        ],
+        "name": "BurcroffAntipower.sanity_existsAvoidingAny_neg",
+        "statement": "¬BurcroffAntipower.ExistsAvoidingAny 2 2 2"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "BurcroffAntipower.burcroffN"
+        ],
+        "name": "BurcroffAntipower.sanity_burcroffN_neg",
+        "statement": "BurcroffAntipower.burcroffN 2 2 2 ≠ 3"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "BurcroffAntipower.Clause",
+          "BurcroffAntipower.BurcroffVar",
+          "BurcroffAntipower.antipowerClauses"
+        ],
+        "name": "BurcroffAntipower.sanity_antipowerClauses_neg",
+        "statement": "List.length (BurcroffAntipower.antipowerClauses 2 2) ≠ 0"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "BurcroffAntipower.witness_5_5_bin_nonvacuous",
+        "statement": "∃ (α : ℕ) (_ : 2 ≤ α), True"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "BurcroffAntipower.Unsat",
+          "BurcroffAntipower.BurcroffVar",
+          "BurcroffAntipower.Clause"
+        ],
+        "name": "BurcroffAntipower.sanity_unsat_neg",
+        "statement": "¬BurcroffAntipower.Unsat []"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "BurcroffAntipower.Clause",
+          "BurcroffAntipower.BurcroffVar",
+          "BurcroffAntipower.antipowerClausesAt"
+        ],
+        "name": "BurcroffAntipower.sanity_antipowerClausesAt_neg",
+        "statement": "List.length (BurcroffAntipower.antipowerClausesAt 2 0 1) ≠ 0"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "BurcroffAntipower.Clause",
+          "BurcroffAntipower.BurcroffVar",
+          "BurcroffAntipower.powerClauses"
+        ],
+        "name": "BurcroffAntipower.sanity_powerClauses_neg",
+        "statement": "List.length (BurcroffAntipower.powerClauses 2 2) ≠ 0"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "BurcroffAntipower.Unsat",
+          "BurcroffAntipower.BurcroffVar",
+          "BurcroffAntipower.burcroffCNF"
+        ],
+        "name": "BurcroffAntipower.sanity_unsat_pos",
+        "statement": "BurcroffAntipower.Unsat (BurcroffAntipower.burcroffCNF 2 2 2)"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "BurcroffAntipower.burcroffNAny"
+        ],
+        "name": "BurcroffAntipower.sanity_burcroffNAny_neg",
+        "statement": "BurcroffAntipower.burcroffNAny 2 2 ≠ 3"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "BurcroffAntipower.Satisfies",
+          "BurcroffAntipower.Clause",
+          "BurcroffAntipower.Lit"
+        ],
+        "name": "BurcroffAntipower.sanity_satisfies_neg",
+        "statement": "¬BurcroffAntipower.Satisfies (fun (x : ℕ) => true) [[]]"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "BurcroffAntipower.Clause",
+          "BurcroffAntipower.BurcroffVar",
+          "BurcroffAntipower.antipowerClausesAt"
+        ],
+        "name": "BurcroffAntipower.sanity_antipowerClausesAt_pos",
+        "statement": "List.length (BurcroffAntipower.antipowerClausesAt 2 0 1) = 2"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "BurcroffAntipower.Lit",
+          "BurcroffAntipower.Lit.pos",
+          "BurcroffAntipower.Lit.neg"
+        ],
+        "name": "BurcroffAntipower.sanity_lit_neg",
+        "statement": "BurcroffAntipower.Lit.pos 0 ≠ BurcroffAntipower.Lit.neg 0"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "BurcroffAntipower.wit_6_6_bin_91"
+        ],
+        "name": "BurcroffAntipower.sanity_wit_6_6_bin_91_neg",
+        "statement": "BurcroffAntipower.wit_6_6_bin_91.length ≠ 92"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "BurcroffAntipower.CNF",
+          "BurcroffAntipower.Clause"
+        ],
+        "name": "BurcroffAntipower.sanity_cnf_pos",
+        "statement": "[] = []"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "BurcroffAntipower.ExistsAvoiding"
+        ],
+        "name": "BurcroffAntipower.sanity_existsAvoiding_pos",
+        "statement": "BurcroffAntipower.ExistsAvoiding 2 1 2 2"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "BurcroffAntipower.IsExactThreshold"
+        ],
+        "name": "BurcroffAntipower.sanity_isExactThreshold_neg",
+        "statement": "¬BurcroffAntipower.IsExactThreshold 2 2 2 3"
+      }
+    ],
+    "bridges": [],
+    "packet_sha256": "8e4369a409295744f8c44261438a07b94215a2ac61cd5a5c1876185ff2994d81",
+    "cited_hypotheses": [
+      "BurcroffAntipower.Unsat"
+    ],
+    "cited_binders": {
+      "BurcroffAntipower.burcroff_k5_exact_of_unsat": [
+        "h_unsat_55"
+      ]
+    }
+  },
+  "target": "BurcroffAntipower",
+  "spec_file": "Challenge.lean",
+  "blind_spec_file": null,
+  "sanity_file": "BurcroffAntipower/Sanity.lean",
+  "source_doc": "/work/build/burcroff-antipower-conjecture/lean/sources/claims.md",
+  "source_files": 8,
+  "sources_sha256": "cb98c5c72edfe9bc231056cc90ff2321ca3622028eb2ba512470f2b8f1112fff",
+  "per_file_sha256": {
+    "BurcroffAntipower.lean": "cceb9cf8a3c00ae223eb19a6bf2a967e75bdc257f5e1a861e4c162da2270bbec",
+    "BurcroffAntipower/Defs.lean": "4b67ce7b01defe4fd0a4fd5c6fb46fb3af93cab31f9da7b207d02fe6af0b4bd6",
+    "BurcroffAntipower/ExactSmall.lean": "16f622b17a841a6d03cfb5e96327b3e7e7339a2f1fce5c9fcb8384e23ba21c7c",
+    "BurcroffAntipower/PaperStatements.lean": "72c932c65863166794bf0c0cc59bc5775b477cdd7b4d4df89058b7e89d4b31cb",
+    "BurcroffAntipower/SATCert.lean": "da4e9f257d2b74dae89aa9994ebda83045cd19e24bf7c90f53efca81f1224cc0",
+    "BurcroffAntipower/Sanity.lean": "b5dd660c088fdb928f8866ddf9404ab0cd19b6fc8325092a3fb29fd9c3523a1c",
+    "BurcroffAntipower/Verify.lean": "cafe35c8ad16813e13dee331588b17ce8b07cea3d441649079cc3e3c99b1cd9c",
+    "BurcroffAntipower/Witnesses.lean": "7c5ca49c9a2074a458ac01c0ef0d84285677aad862d8a6b463114000aef07af2"
+  },
+  "inputs_sha256": {
+    "BurcroffAntipower/Verify.lean": "cafe35c8ad16813e13dee331588b17ce8b07cea3d441649079cc3e3c99b1cd9c",
+    "BurcroffAntipower.lean": "cceb9cf8a3c00ae223eb19a6bf2a967e75bdc257f5e1a861e4c162da2270bbec",
+    "BurcroffAntipower/Defs.lean": "4b67ce7b01defe4fd0a4fd5c6fb46fb3af93cab31f9da7b207d02fe6af0b4bd6",
+    "BurcroffAntipower/ExactSmall.lean": "16f622b17a841a6d03cfb5e96327b3e7e7339a2f1fce5c9fcb8384e23ba21c7c",
+    "BurcroffAntipower/PaperStatements.lean": "72c932c65863166794bf0c0cc59bc5775b477cdd7b4d4df89058b7e89d4b31cb",
+    "BurcroffAntipower/SATCert.lean": "da4e9f257d2b74dae89aa9994ebda83045cd19e24bf7c90f53efca81f1224cc0",
+    "BurcroffAntipower/Sanity.lean": "b5dd660c088fdb928f8866ddf9404ab0cd19b6fc8325092a3fb29fd9c3523a1c",
+    "BurcroffAntipower/Witnesses.lean": "7c5ca49c9a2074a458ac01c0ef0d84285677aad862d8a6b463114000aef07af2",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+    "lake-manifest.json": "132aae51f967c878edccc61716c0089a3dbbdf8e573777e57c615f7a9b9b2de8"
+  },
+  "per_file_code_signatures": {
+    "BurcroffAntipower.lean": {
+      "code_sha256": "52363c890d19623d0c3626ae3a6495cedfa62fd1d78cc75ababa17631a2eb8c1",
+      "code_lines": 7,
+      "doc_slots": [],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "BurcroffAntipower/Defs.lean": {
+      "code_sha256": "f741d9da55ef20e3b6c012d7e727a5084985e91f768b6ac32ff21acafaf3d66f",
+      "code_lines": 665,
+      "doc_slots": [
+        [
+          7,
+          false,
+          "mod_doc"
+        ],
+        [
+          10,
+          false,
+          "decl_doc"
+        ],
+        [
+          21,
+          false,
+          "decl_doc"
+        ],
+        [
+          24,
+          false,
+          "decl_doc"
+        ],
+        [
+          27,
+          false,
+          "decl_doc"
+        ],
+        [
+          34,
+          false,
+          "decl_doc"
+        ],
+        [
+          109,
+          false,
+          "decl_doc"
+        ],
+        [
+          116,
+          false,
+          "decl_doc"
+        ],
+        [
+          127,
+          false,
+          "decl_doc"
+        ],
+        [
+          133,
+          false,
+          "decl_doc"
+        ],
+        [
+          137,
+          false,
+          "decl_doc"
+        ],
+        [
+          155,
+          false,
+          "decl_doc"
+        ],
+        [
+          165,
+          false,
+          "decl_doc"
+        ],
+        [
+          167,
+          false,
+          "decl_doc"
+        ],
+        [
+          169,
+          false,
+          "decl_doc"
+        ],
+        [
+          173,
+          false,
+          "decl_doc"
+        ],
+        [
+          177,
+          false,
+          "decl_doc"
+        ],
+        [
+          182,
+          false,
+          "decl_doc"
+        ],
+        [
+          186,
+          false,
+          "decl_doc"
+        ],
+        [
+          188,
+          false,
+          "decl_doc"
+        ],
+        [
+          190,
+          false,
+          "decl_doc"
+        ],
+        [
+          199,
+          false,
+          "decl_doc"
+        ],
+        [
+          208,
+          false,
+          "decl_doc"
+        ],
+        [
+          216,
+          false,
+          "decl_doc"
+        ],
+        [
+          224,
+          false,
+          "decl_doc"
+        ],
+        [
+          226,
+          false,
+          "decl_doc"
+        ],
+        [
+          256,
+          false,
+          "decl_doc"
+        ],
+        [
+          275,
+          false,
+          "decl_doc"
+        ],
+        [
+          288,
+          false,
+          "decl_doc"
+        ],
+        [
+          291,
+          false,
+          "decl_doc"
+        ],
+        [
+          294,
+          false,
+          "decl_doc"
+        ],
+        [
+          296,
+          false,
+          "decl_doc"
+        ],
+        [
+          339,
+          false,
+          "decl_doc"
+        ],
+        [
+          345,
+          false,
+          "decl_doc"
+        ],
+        [
+          356,
+          false,
+          "decl_doc"
+        ],
+        [
+          364,
+          false,
+          "decl_doc"
+        ],
+        [
+          366,
+          false,
+          "decl_doc"
+        ],
+        [
+          455,
+          false,
+          "decl_doc"
+        ],
+        [
+          478,
+          false,
+          "decl_doc"
+        ],
+        [
+          486,
+          false,
+          "decl_doc"
+        ],
+        [
+          500,
+          false,
+          "decl_doc"
+        ],
+        [
+          508,
+          false,
+          "decl_doc"
+        ],
+        [
+          516,
+          false,
+          "decl_doc"
+        ],
+        [
+          650,
+          false,
+          "decl_doc"
+        ],
+        [
+          654,
+          false,
+          "decl_doc"
+        ],
+        [
+          657,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "BurcroffAntipower/ExactSmall.lean": {
+      "code_sha256": "21160fa4c07b5af77e8e5898a2fdb1c701d42ce0421b7d7773f514fcccefc246",
+      "code_lines": 392,
+      "doc_slots": [
+        [
+          3,
+          false,
+          "mod_doc"
+        ],
+        [
+          6,
+          false,
+          "decl_doc"
+        ],
+        [
+          9,
+          false,
+          "decl_doc"
+        ],
+        [
+          11,
+          false,
+          "decl_doc"
+        ],
+        [
+          13,
+          false,
+          "decl_doc"
+        ],
+        [
+          69,
+          false,
+          "decl_doc"
+        ],
+        [
+          121,
+          false,
+          "decl_doc"
+        ],
+        [
+          148,
+          false,
+          "decl_doc"
+        ],
+        [
+          165,
+          false,
+          "decl_doc"
+        ],
+        [
+          169,
+          false,
+          "decl_doc"
+        ],
+        [
+          180,
+          false,
+          "decl_doc"
+        ],
+        [
+          190,
+          false,
+          "decl_doc"
+        ],
+        [
+          288,
+          false,
+          "decl_doc"
+        ],
+        [
+          312,
+          false,
+          "decl_doc"
+        ],
+        [
+          338,
+          false,
+          "mod_doc"
+        ],
+        [
+          354,
+          false,
+          "mod_doc"
+        ],
+        [
+          354,
+          false,
+          "decl_doc"
+        ],
+        [
+          357,
+          false,
+          "decl_doc"
+        ],
+        [
+          360,
+          false,
+          "decl_doc"
+        ],
+        [
+          363,
+          false,
+          "decl_doc"
+        ],
+        [
+          365,
+          false,
+          "decl_doc"
+        ],
+        [
+          368,
+          false,
+          "decl_doc"
+        ],
+        [
+          376,
+          false,
+          "decl_doc"
+        ],
+        [
+          379,
+          false,
+          "decl_doc"
+        ],
+        [
+          382,
+          false,
+          "decl_doc"
+        ],
+        [
+          384,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "BurcroffAntipower/PaperStatements.lean": {
+      "code_sha256": "2085f915240e9af08d1425cf992a025ef0878f1c5e6fbc4795e3783be6f408f0",
+      "code_lines": 64,
+      "doc_slots": [
+        [
+          3,
+          false,
+          "mod_doc"
+        ],
+        [
+          6,
+          false,
+          "decl_doc"
+        ],
+        [
+          14,
+          false,
+          "decl_doc"
+        ],
+        [
+          17,
+          false,
+          "decl_doc"
+        ],
+        [
+          24,
+          false,
+          "decl_doc"
+        ],
+        [
+          41,
+          false,
+          "decl_doc"
+        ],
+        [
+          50,
+          false,
+          "decl_doc"
+        ],
+        [
+          58,
+          false,
+          "mod_doc"
+        ],
+        [
+          58,
+          false,
+          "decl_doc"
+        ],
+        [
+          59,
+          false,
+          "decl_doc"
+        ],
+        [
+          60,
+          false,
+          "decl_doc"
+        ],
+        [
+          61,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "BurcroffAntipower/SATCert.lean": {
+      "code_sha256": "985dc4dd6efdf5aa1435f6cde871d2014ab3c5a7b033229e61c1e5f7b85276f1",
+      "code_lines": 724,
+      "doc_slots": [
+        [
+          3,
+          false,
+          "mod_doc"
+        ],
+        [
+          6,
+          false,
+          "decl_doc"
+        ],
+        [
+          10,
+          false,
+          "decl_doc"
+        ],
+        [
+          15,
+          false,
+          "decl_doc"
+        ],
+        [
+          18,
+          false,
+          "decl_doc"
+        ],
+        [
+          19,
+          false,
+          "decl_doc"
+        ],
+        [
+          20,
+          false,
+          "decl_doc"
+        ],
+        [
+          21,
+          false,
+          "decl_doc"
+        ],
+        [
+          29,
+          false,
+          "decl_doc"
+        ],
+        [
+          31,
+          false,
+          "decl_doc"
+        ],
+        [
+          33,
+          false,
+          "decl_doc"
+        ],
+        [
+          35,
+          false,
+          "decl_doc"
+        ],
+        [
+          49,
+          false,
+          "decl_doc"
+        ],
+        [
+          70,
+          false,
+          "decl_doc"
+        ],
+        [
+          75,
+          false,
+          "decl_doc"
+        ],
+        [
+          136,
+          false,
+          "decl_doc"
+        ],
+        [
+          140,
+          false,
+          "decl_doc"
+        ],
+        [
+          192,
+          false,
+          "decl_doc"
+        ],
+        [
+          218,
+          false,
+          "decl_doc"
+        ],
+        [
+          220,
+          false,
+          "decl_doc"
+        ],
+        [
+          224,
+          false,
+          "decl_doc"
+        ],
+        [
+          252,
+          false,
+          "decl_doc"
+        ],
+        [
+          259,
+          false,
+          "decl_doc"
+        ],
+        [
+          287,
+          false,
+          "decl_doc"
+        ],
+        [
+          291,
+          false,
+          "decl_doc"
+        ],
+        [
+          302,
+          false,
+          "decl_doc"
+        ],
+        [
+          308,
+          false,
+          "decl_doc"
+        ],
+        [
+          321,
+          false,
+          "decl_doc"
+        ],
+        [
+          326,
+          false,
+          "decl_doc"
+        ],
+        [
+          328,
+          false,
+          "decl_doc"
+        ],
+        [
+          346,
+          false,
+          "decl_doc"
+        ],
+        [
+          486,
+          false,
+          "decl_doc"
+        ],
+        [
+          490,
+          false,
+          "decl_doc"
+        ],
+        [
+          655,
+          false,
+          "decl_doc"
+        ],
+        [
+          659,
+          false,
+          "decl_doc"
+        ],
+        [
+          667,
+          false,
+          "decl_doc"
+        ],
+        [
+          669,
+          false,
+          "decl_doc"
+        ],
+        [
+          672,
+          false,
+          "decl_doc"
+        ],
+        [
+          675,
+          false,
+          "decl_doc"
+        ],
+        [
+          680,
+          false,
+          "decl_doc"
+        ],
+        [
+          685,
+          false,
+          "decl_doc"
+        ],
+        [
+          690,
+          false,
+          "decl_doc"
+        ],
+        [
+          696,
+          false,
+          "decl_doc"
+        ],
+        [
+          701,
+          false,
+          "decl_doc"
+        ],
+        [
+          708,
+          false,
+          "decl_doc"
+        ],
+        [
+          715,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "BurcroffAntipower/Sanity.lean": {
+      "code_sha256": "c4b5049fcc021a7f771455551e744f21c78eeafd1919fa91fc0d7d813d778547",
+      "code_lines": 130,
+      "doc_slots": [
+        [
+          4,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "BurcroffAntipower/Verify.lean": {
+      "code_sha256": "74e1035789ed8843195ce2e6922fb17659f1bfda87661739c11ea7717ff57fbe",
+      "code_lines": 191,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "BurcroffAntipower/Witnesses.lean": {
+      "code_sha256": "95cf013d8c416695ae0611b31229281f2a97424b8a2da0b9ddde3337a00dde88",
+      "code_lines": 550,
+      "doc_slots": [
+        [
+          3,
+          false,
+          "mod_doc"
+        ],
+        [
+          6,
+          false,
+          "decl_doc"
+        ],
+        [
+          8,
+          false,
+          "decl_doc"
+        ],
+        [
+          65,
+          false,
+          "decl_doc"
+        ],
+        [
+          138,
+          false,
+          "decl_doc"
+        ],
+        [
+          192,
+          false,
+          "decl_doc"
+        ],
+        [
+          269,
+          false,
+          "decl_doc"
+        ],
+        [
+          271,
+          false,
+          "decl_doc"
+        ],
+        [
+          273,
+          false,
+          "decl_doc"
+        ],
+        [
+          279,
+          false,
+          "decl_doc"
+        ],
+        [
+          305,
+          false,
+          "decl_doc"
+        ],
+        [
+          365,
+          false,
+          "decl_doc"
+        ],
+        [
+          382,
+          false,
+          "mod_doc"
+        ],
+        [
+          382,
+          false,
+          "decl_doc"
+        ],
+        [
+          383,
+          false,
+          "decl_doc"
+        ],
+        [
+          384,
+          false,
+          "decl_doc"
+        ],
+        [
+          386,
+          false,
+          "decl_doc"
+        ],
+        [
+          390,
+          false,
+          "decl_doc"
+        ],
+        [
+          394,
+          false,
+          "decl_doc"
+        ],
+        [
+          400,
+          false,
+          "mod_doc"
+        ],
+        [
+          400,
+          false,
+          "decl_doc"
+        ],
+        [
+          401,
+          false,
+          "decl_doc"
+        ],
+        [
+          402,
+          false,
+          "decl_doc"
+        ],
+        [
+          403,
+          false,
+          "decl_doc"
+        ],
+        [
+          404,
+          false,
+          "decl_doc"
+        ],
+        [
+          405,
+          false,
+          "decl_doc"
+        ],
+        [
+          406,
+          false,
+          "decl_doc"
+        ],
+        [
+          409,
+          false,
+          "decl_doc"
+        ],
+        [
+          412,
+          false,
+          "mod_doc"
+        ],
+        [
+          421,
+          false,
+          "decl_doc"
+        ],
+        [
+          424,
+          false,
+          "decl_doc"
+        ],
+        [
+          429,
+          false,
+          "decl_doc"
+        ],
+        [
+          433,
+          false,
+          "decl_doc"
+        ],
+        [
+          453,
+          false,
+          "decl_doc"
+        ],
+        [
+          462,
+          false,
+          "decl_doc"
+        ],
+        [
+          466,
+          false,
+          "decl_doc"
+        ],
+        [
+          470,
+          false,
+          "decl_doc"
+        ],
+        [
+          474,
+          false,
+          "decl_doc"
+        ],
+        [
+          498,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    }
+  },
+  "config_sha256": {
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+    "lake-manifest.json": "132aae51f967c878edccc61716c0089a3dbbdf8e573777e57c615f7a9b9b2de8",
+    "lakefile.toml": "ac64fbcba7d330939b21575ef83888dcf6663e0d310df5f3e8ab5b100fa84e0d"
+  },
+  "allow_native_decide": false,
+  "fidelity_mode": true,
+  "fidelity_graded": true,
+  "audit": {
+    "ok": true,
+    "file": "audit.md"
+  },
+  "sanity": {
+    "ok": true,
+    "file": "Sanity.lean",
+    "spec_file": "Challenge.lean",
+    "theorems": [
+      "BurcroffAntipower.witness_5_5_bin_nonvacuous",
+      "BurcroffAntipower.exists_not_existsAvoidingAny_nonvacuous",
+      "BurcroffAntipower.burcroff_threshold_sandwich_from_nonvacuous",
+      "BurcroffAntipower.existsAvoiding_iff_rgf_nonvacuous",
+      "BurcroffAntipower.existsAvoidingAny_iff_rgf_nonvacuous",
+      "BurcroffAntipower.not_existsAvoidingAny_iff_unsat_burcroffCNF_nonvacuous",
+      "BurcroffAntipower.isExactThreshold_one_nonvacuous",
+      "BurcroffAntipower.sanity_block_pos",
+      "BurcroffAntipower.sanity_block_neg",
+      "BurcroffAntipower.sanity_hasPower_pos",
+      "BurcroffAntipower.sanity_hasPower_neg",
+      "BurcroffAntipower.sanity_hasAntipower_pos",
+      "BurcroffAntipower.sanity_hasAntipower_neg",
+      "BurcroffAntipower.sanity_avoids_pos",
+      "BurcroffAntipower.sanity_avoids_neg",
+      "BurcroffAntipower.sanity_existsAvoiding_pos",
+      "BurcroffAntipower.sanity_existsAvoiding_neg",
+      "BurcroffAntipower.sanity_existsAvoidingAny_pos",
+      "BurcroffAntipower.sanity_existsAvoidingAny_neg",
+      "BurcroffAntipower.sanity_isExactThreshold_pos",
+      "BurcroffAntipower.sanity_isExactThreshold_neg",
+      "BurcroffAntipower.sanity_isExactThresholdAny_pos",
+      "BurcroffAntipower.sanity_isExactThresholdAny_neg",
+      "BurcroffAntipower.sanity_burcroffN_pos",
+      "BurcroffAntipower.sanity_burcroffN_neg",
+      "BurcroffAntipower.sanity_burcroffNAny_pos",
+      "BurcroffAntipower.sanity_burcroffNAny_neg",
+      "BurcroffAntipower.sanity_isRGF_pos",
+      "BurcroffAntipower.sanity_isRGF_neg",
+      "BurcroffAntipower.sanity_wordOfList_pos",
+      "BurcroffAntipower.sanity_wordOfList_neg",
+      "BurcroffAntipower.sanity_wit_6_6_bin_91_pos",
+      "BurcroffAntipower.sanity_wit_6_6_bin_91_neg",
+      "BurcroffAntipower.sanity_lit_pos",
+      "BurcroffAntipower.sanity_lit_neg",
+      "BurcroffAntipower.sanity_cnf_pos",
+      "BurcroffAntipower.sanity_cnf_neg",
+      "BurcroffAntipower.sanity_eval_pos",
+      "BurcroffAntipower.sanity_eval_neg",
+      "BurcroffAntipower.sanity_evalLit_pos",
+      "BurcroffAntipower.sanity_evalLit_neg",
+      "BurcroffAntipower.sanity_satisfiesClause_pos",
+      "BurcroffAntipower.sanity_satisfiesClause_neg",
+      "BurcroffAntipower.sanity_satisfies_pos",
+      "BurcroffAntipower.sanity_satisfies_neg",
+      "BurcroffAntipower.sanity_unsat_pos",
+      "BurcroffAntipower.sanity_unsat_neg",
+      "BurcroffAntipower.sanity_burcroffVar_pos",
+      "BurcroffAntipower.sanity_burcroffVar_neg",
+      "BurcroffAntipower.sanity_transClauses_pos",
+      "BurcroffAntipower.sanity_transClauses_neg",
+      "BurcroffAntipower.sanity_powerClauses_pos",
+      "BurcroffAntipower.sanity_powerClauses_neg",
+      "BurcroffAntipower.sanity_antipowerClausesAt_pos",
+      "BurcroffAntipower.sanity_antipowerClausesAt_neg",
+      "BurcroffAntipower.sanity_antipowerClauses_pos",
+      "BurcroffAntipower.sanity_antipowerClauses_neg",
+      "BurcroffAntipower.sanity_burcroffCNF_pos",
+      "BurcroffAntipower.sanity_burcroffCNF_neg"
+    ],
+    "nonvacuous_witnesses": 7,
+    "positive_tests": 26,
+    "negative_tests": 26,
+    "errors": []
+  },
+  "blind_spec": null
+}

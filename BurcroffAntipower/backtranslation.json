@@ -1,0 +1,195 @@
+{
+  "schema_version": 1,
+  "packet_sha256": "8e4369a409295744f8c44261438a07b94215a2ac61cd5a5c1876185ff2994d81",
+  "model": "claude-opus-5-5",
+  "family": "anthropic",
+  "harness": "claude",
+  "definitions": [
+    {
+      "name": "BurcroffAntipower.Avoids",
+      "english": "Avoids k r w (for a word w : Fin n -> A over an arbitrary type A in universe u_1, k r : Nat) is the proposition: w has no k-power (not HasPower k w) AND w has no r-antipower (not HasAntipower r w). Edge cases: since HasPower 0 w and HasAntipower 0 w are always true (vacuous over Fin 0, witnessed by i = 0, m = 1 because 0 + 0*1 <= n), Avoids 0 r w and Avoids k 0 w are always false, even for the empty word. Since HasPower 1 w and HasAntipower 1 w hold exactly when n >= 1, Avoids 1 r w and Avoids k 1 w hold only for the empty word. For k, r >= 1 the empty word (n = 0) satisfies Avoids k r."
+    },
+    {
+      "name": "BurcroffAntipower.BurcroffVar",
+      "english": "BurcroffVar is an inductive type in Type (universe 0) with two constructors: eq p q (two natural numbers; intended as a propositional variable for 'letter at position p equals letter at position q') and beq s m a b (four natural numbers; a Tseitin auxiliary variable for 'block a equals block b of block length m in the window starting at s'). The intended meanings are not part of the type; they are only fixed by how the clause generators use them. Nothing restricts p < q, a < b, or the ranges of any argument."
+    },
+    {
+      "name": "BurcroffAntipower.CNF",
+      "english": "CNF V is by definition List (Clause V), i.e. a list of clauses over variable type V : Type. The empty CNF (empty list) is satisfied by every assignment."
+    },
+    {
+      "name": "BurcroffAntipower.Clause",
+      "english": "Clause V is by definition List (Lit V), a list of literals interpreted disjunctively. The empty clause is satisfied by no assignment."
+    },
+    {
+      "name": "BurcroffAntipower.Eval",
+      "english": "Eval V is by definition V -> Bool, a Boolean assignment of every variable of V."
+    },
+    {
+      "name": "BurcroffAntipower.ExistsAvoiding",
+      "english": "ExistsAvoiding alpha n k r (all Nat) is the proposition: there exists a word w : Fin n -> Fin alpha of length n over the alphabet {0, ..., alpha-1} with Avoids k r w. Edge cases: for n = 0 the unique empty function exists for every alpha (including alpha = 0), so ExistsAvoiding alpha 0 k r holds iff k >= 1 and r >= 1. For alpha = 0 and n >= 1 no word exists, so it is false. If k = 0 or r = 0 it is false for all alpha, n."
+    },
+    {
+      "name": "BurcroffAntipower.ExistsAvoidingAny",
+      "english": "ExistsAvoidingAny n k r is the proposition: there exist a type A : Type (universe 0, arbitrary alphabet, possibly infinite) and a word w : Fin n -> A with Avoids k r w. Note the alphabet is quantified only over Type (universe 0), although Avoids is universe-polymorphic. Edge cases: holds for n = 0 iff k, r >= 1; false whenever k = 0 or r = 0."
+    },
+    {
+      "name": "BurcroffAntipower.HasAntipower",
+      "english": "HasAntipower r w (w : Fin n -> A, r : Nat) is the proposition: there exist a start i : Nat and a block length m : Nat with proof h : i + r*m <= n, such that 1 <= m and for all a, b in Fin r with a != b, block w i m h a != block w i m h b; i.e. w contains a factor of length r*m starting at i made of r consecutive length-m blocks that are pairwise distinct (as functions Fin m -> A). Edge cases: r = 0 and r = 1 are trivially satisfied whenever some i, m >= 1 fit (r = 0: always, since i = 0, m = 1 gives 0 <= n; r = 1: iff n >= 1). For n = 0 and r >= 1 it is false."
+    },
+    {
+      "name": "BurcroffAntipower.HasPower",
+      "english": "HasPower k w (w : Fin n -> A, k : Nat) is the proposition: there exist i, m : Nat with h : i + k*m <= n such that 1 <= m and for all a, b in Fin k, block w i m h a = block w i m h b; i.e. w contains a factor starting at i that is k consecutive copies of one length-m block (a k-th power with non-empty root). Edge cases: k = 0 always true (vacuous, i = 0, m = 1); k = 1 true iff n >= 1; for n = 0 and k >= 1 false."
+    },
+    {
+      "name": "BurcroffAntipower.IsExactThreshold",
+      "english": "IsExactThreshold alpha k r M is the proposition: 1 <= M AND ExistsAvoiding alpha (M - 1) k r AND not ExistsAvoiding alpha M k r; i.e. some word of length M-1 over Fin alpha avoids k-powers and r-antipowers, and no word of length M does. The Nat subtraction M - 1 is not truncating here because 1 <= M is a conjunct. Since the set of avoiding words is closed under taking factors (prefixes), non-existence at length M implies non-existence at every length >= M, so this is equivalent to burcroffN alpha k r = M (this monotonicity is a consequence of the definitions, not a stated theorem)."
+    },
+    {
+      "name": "BurcroffAntipower.IsExactThresholdAny",
+      "english": "IsExactThresholdAny k r M is the proposition: 1 <= M AND ExistsAvoidingAny (M - 1) k r AND not ExistsAvoidingAny M k r; the same as IsExactThreshold but with the alphabet an arbitrary type A : Type. M - 1 does not truncate because 1 <= M is required. Equivalent (by factor-closure) to burcroffNAny k r = M."
+    },
+    {
+      "name": "BurcroffAntipower.IsRGF",
+      "english": "IsRGF f (f : Fin n -> Nat) is the proposition: for every position i and every value c < f i there is a strictly earlier position j (as naturals, j < i) with f j = c. This is the restricted-growth-function condition: f 0 = 0 when n >= 1, and each value is at most 1 + the maximum of earlier values; equivalently the set of values used is an initial segment {0, ..., d-1} whose first occurrences appear in increasing order. Vacuously true for n = 0."
+    },
+    {
+      "name": "BurcroffAntipower.Lit",
+      "english": "Lit V is an inductive type (Type -> Type) with constructors pos v (a positive literal of variable v : V) and neg v (a negative literal of v)."
+    },
+    {
+      "name": "BurcroffAntipower.Satisfies",
+      "english": "Satisfies sigma F (sigma : Eval V, F : CNF V) is the proposition: every clause c in the list F satisfies SatisfiesClause sigma c. The empty CNF is satisfied by every sigma."
+    },
+    {
+      "name": "BurcroffAntipower.SatisfiesClause",
+      "english": "SatisfiesClause sigma c is the proposition: there exists a literal l in the list c with evalLit sigma l = true. The empty clause is never satisfied."
+    },
+    {
+      "name": "BurcroffAntipower.Unsat",
+      "english": "Unsat F (F : CNF V) is the proposition: for every Boolean assignment sigma : V -> Bool, not Satisfies sigma F. Any CNF containing the empty clause is Unsat; the empty CNF is not Unsat (V is any type; for V empty there is still the unique assignment)."
+    },
+    {
+      "name": "BurcroffAntipower.antipowerClauses",
+      "english": "antipowerClauses n r : CNF BurcroffVar is the concatenation, over block lengths m = m0 + 1 for m0 in range (n / r) (so m = 1, ..., floor(n/r)), and over starts s in range (n - r*m + 1) (so s = 0, ..., n - r*m), of antipowerClausesAt r s m. Nat division: r = 0 gives n / 0 = 0, so no clauses at all. The truncating subtraction n - r*m never truncates because m <= n / r implies r*m <= n. For n < r there are no windows and the result is empty."
+    },
+    {
+      "name": "BurcroffAntipower.antipowerClausesAt",
+      "english": "antipowerClausesAt r s m is the list: (tseitin) for every pair a < b with a, b in range r and every t in range m, the binary clause [neg (beq s m a b), pos (eq (s + a*m + t) (s + b*m + t))], i.e. beq s m a b implies that blocks a and b of the window agree at every offset t; followed by (disj) the single clause consisting of pos (beq s m a b) for all pairs a < b < r, i.e. at least one pair of blocks is declared equal. Together: in the window of r blocks of length m starting at s, some two blocks coincide (the window is not an r-antipower). Edge cases: r = 0 or r = 1 makes disj the empty clause (unsatisfiable); only one direction of the Tseitin equivalence (beq implies equality) is encoded, which suffices for satisfiability."
+    },
+    {
+      "name": "BurcroffAntipower.block",
+      "english": "block w i m h j p (w : Fin n -> A, i m : Nat, implicit t : Nat, h : i + t*m <= n, j : Fin t, p : Fin m) is the letter w at position i + j*m + p (the index proof is elided as a term). Thus block w i m h j : Fin m -> A is the j-th of t consecutive length-m blocks starting at position i. The defining equation block.eq_1 states exactly this."
+    },
+    {
+      "name": "BurcroffAntipower.burcroffCNF",
+      "english": "burcroffCNF n k r is the concatenation transClauses n ++ powerClauses n k ++ antipowerClauses n r, a CNF over BurcroffVar intended to be satisfiable exactly when some length-n word (over some alphabet) avoids k-powers and r-antipowers."
+    },
+    {
+      "name": "BurcroffAntipower.burcroffN",
+      "english": "burcroffN alpha k r = sInf { n : Nat | not ExistsAvoiding alpha n k r }, the least length n at which no word over Fin alpha avoids k-powers and r-antipowers. Junk value: by Nat's sInf convention sInf of the empty set is 0, so if avoiding words over Fin alpha existed at every length the value would be 0, not infinity. Further edge cases: k = 0 or r = 0 gives value 0 (every n is in the set); alpha = 0 with k, r >= 1 gives 1; alpha = 1 with k >= 1, r >= 2 gives k. For k, r >= 2 the set is non-empty (see exists_not_existsAvoidingAny, transferred since Fin alpha is a Type), so the value is a genuine minimum."
+    },
+    {
+      "name": "BurcroffAntipower.burcroffNAny",
+      "english": "burcroffNAny k r = sInf { n : Nat | not ExistsAvoidingAny n k r }, the least length at which no word over any alphabet A : Type avoids k-powers and r-antipowers; sInf of the empty set is 0 (junk). k = 0 or r = 0 gives 0; k = 1 or r = 1 (with the other >= 1) gives 1. For k, r >= 2 the set is non-empty by exists_not_existsAvoidingAny."
+    },
+    {
+      "name": "BurcroffAntipower.evalLit",
+      "english": "evalLit sigma l is defined by Lit.casesOn: for l = pos v it returns sigma v; for l = neg v it returns the Boolean negation !(sigma v)."
+    },
+    {
+      "name": "BurcroffAntipower.powerClauses",
+      "english": "powerClauses n k is, for each block length m = m0 + 1 with m0 in range (n / k) (so m = 1, ..., floor(n/k)), and each start s in range (n - k*m + 1) (s = 0, ..., n - k*m), the clause consisting of neg (eq (s + t) (s + t + m)) for t in range ((k - 1)*m); i.e. the window of length k*m starting at s does not have period m, so it is not a k-th power with root length m. Edge cases: k = 0 gives n / 0 = 0 and no clauses; k = 1 gives (1 - 1)*m = 0, so every clause is empty and the CNF is unsatisfiable whenever n >= 1; n - k*m never truncates because k*m <= n; (k - 1) only truncates at k = 0, where no clauses are generated."
+    },
+    {
+      "name": "BurcroffAntipower.transClauses",
+      "english": "transClauses n is, for every triple p < q < s with p, q, s in range n, the three clauses (not eq p q or not eq q s or eq p s), (not eq p q or not eq p s or eq q s), (not eq q s or not eq p s or eq p q). These force the relation {(p,q) : p < q, eq p q true}, symmetrized and with reflexivity added, to be an equivalence relation on {0, ..., n-1}, i.e. a set partition of positions. Only variables eq p q with p < q < n are used. For n < 3 the list is empty."
+    },
+    {
+      "name": "BurcroffAntipower.wit_6_6_bin_91",
+      "english": "wit_6_6_bin_91 is an explicit List Nat given by nested 'have y := ...; a :: b :: ... :: y' bindings; unwinding them gives the 91-element binary list 0111011101110111011101101101110111011101110110110111011101110111011011011101110111011101110 (read left to right, index 0 first). It uses only the values 0 and 1, is a palindrome, starts with 0 (so it is a restricted growth word), and (by independent check in this reading) contains no 6-power and no 6-antipower."
+    },
+    {
+      "name": "BurcroffAntipower.wordOfList",
+      "english": "wordOfList l : Fin l.length -> Nat sends i to l[i] (the i-th entry, bounds-checked by the Fin type); it views a list of naturals as a word of length l.length over Nat. Equation wordOfList.eq_1 states exactly this."
+    }
+  ],
+  "renderings": [
+    {
+      "lean_theorem": "BurcroffAntipower.burcroff_k5_exact_of_unsat",
+      "english": "CONDITIONAL. If the CNF burcroffCNF 55 5 5 is unsatisfiable (hypothesis Unsat (burcroffCNF 55 5 5), which is NOT proved by this statement and is not asserted anywhere else in the packet), then (a) for every alpha >= 2, IsExactThreshold alpha 5 5 55 (some word of length 54 over Fin alpha avoids 5-powers and 5-antipowers and none of length 55 does), and (b) IsExactThresholdAny 5 5 55 (the same over arbitrary alphabets). The unconditional content is only the length-54 existence, which witness_5_5_bin states separately. The value 55 as an exact threshold is not established by the theorem without an external proof of the UNSAT hypothesis."
+    },
+    {
+      "lean_theorem": "BurcroffAntipower.burcroff_threshold_sandwich_from",
+      "english": "For all alpha0, k, r, M in Nat (implicit): if 1 <= M, and some word of length M - 1 over Fin alpha0 avoids k-powers and r-antipowers, and no word of length M over any alphabet A : Type avoids them, then for every alpha >= alpha0, IsExactThreshold alpha k r M, and also IsExactThresholdAny k r M. The subtraction M - 1 cannot truncate because 1 <= M is a hypothesis. A general transfer lemma: a lower-bound witness on a small alphabet plus an all-alphabet upper bound pins the exact threshold for all larger alphabets."
+    },
+    {
+      "lean_theorem": "BurcroffAntipower.cor_lower_unconditional",
+      "english": "Lower bounds only (no upper bounds): (1) for every alpha >= 2, 92 <= burcroffN alpha 6 6; (2) 92 <= burcroffNAny 6 6; (3) for every alpha >= 3, 21 <= burcroffN alpha 3 4; (4) 21 <= burcroffNAny 3 4. Because sInf of an empty set is 0, each inequality 92 <= ... or 21 <= ... also implies the relevant set is non-empty, so the junk value cannot make these true vacuously. Exact values of these thresholds are not stated."
+    },
+    {
+      "lean_theorem": "BurcroffAntipower.exact_2_2",
+      "english": "For every alpha >= 2, IsExactThreshold alpha 2 2 2, and IsExactThresholdAny 2 2 2: some word of length 1 avoids squares (2-powers) and 2-antipowers, while every word of length 2 over any alphabet contains one of them (two equal letters form a square, two distinct letters a 2-antipower)."
+    },
+    {
+      "lean_theorem": "BurcroffAntipower.exact_2_3",
+      "english": "For every alpha >= 2, IsExactThreshold alpha 2 3 4, and IsExactThresholdAny 2 3 4: some word of length 3 over Fin alpha avoids squares and 3-antipowers; no word of length 4 over any alphabet does."
+    },
+    {
+      "lean_theorem": "BurcroffAntipower.exact_3_3",
+      "english": "For every alpha >= 2, IsExactThreshold alpha 3 3 9, and IsExactThresholdAny 3 3 9: some word of length 8 over Fin alpha avoids cubes (3-powers) and 3-antipowers; no word of length 9 over any alphabet does."
+    },
+    {
+      "lean_theorem": "BurcroffAntipower.exact_4_3",
+      "english": "For every alpha >= 2, IsExactThreshold alpha 4 3 12, and IsExactThresholdAny 4 3 12: some word of length 11 over Fin alpha avoids 4-powers and 3-antipowers; no word of length 12 over any alphabet does."
+    },
+    {
+      "lean_theorem": "BurcroffAntipower.exact_5_3",
+      "english": "For every alpha >= 2, IsExactThreshold alpha 5 3 12, and IsExactThresholdAny 5 3 12: some word of length 11 over Fin alpha avoids 5-powers and 3-antipowers; no word of length 12 over any alphabet does (same threshold 12 as k = 4)."
+    },
+    {
+      "lean_theorem": "BurcroffAntipower.existsAvoidingAny_iff_rgf",
+      "english": "For all n, k, r: ExistsAvoidingAny n k r (some word of length n over some alphabet A : Type avoids k-powers and r-antipowers) holds if and only if there is f : Fin n -> Nat with IsRGF f (restricted growth form) and Avoids k r f. A normal-form reduction from arbitrary alphabets to restricted growth words over Nat; no hypotheses on k, r."
+    },
+    {
+      "lean_theorem": "BurcroffAntipower.existsAvoiding_iff_rgf",
+      "english": "For all alpha, n, k, r: ExistsAvoiding alpha n k r holds if and only if there is f : Fin n -> Nat with IsRGF f, every value f i < alpha, and Avoids k r f. Normal-form reduction for the alphabet Fin alpha; no hypotheses on alpha, k, r."
+    },
+    {
+      "lean_theorem": "BurcroffAntipower.exists_not_existsAvoidingAny",
+      "english": "For all k, r with 2 <= k and 2 <= r, there exists a length N such that no word of length N over any alphabet A : Type avoids k-powers and r-antipowers. A finiteness statement only: no bound on N is given. It ensures the sInf in burcroffNAny k r (and, since Fin alpha is a Type, in burcroffN alpha k r) is over a non-empty set."
+    },
+    {
+      "lean_theorem": "BurcroffAntipower.isExactThreshold_one",
+      "english": "For all k, r with 1 <= k and 2 <= r: IsExactThreshold 1 k r k, i.e. over the one-letter alphabet Fin 1 some word of length k - 1 avoids k-powers and r-antipowers and no word of length k does (the constant word of length k is a k-power with m = 1; r >= 2 distinct blocks are impossible over one letter). Since 1 <= k, k - 1 does not truncate."
+    },
+    {
+      "lean_theorem": "BurcroffAntipower.not_existsAvoidingAny_iff_unsat_burcroffCNF",
+      "english": "For all n, k, r with 1 <= k and 1 <= r: no word of length n over any alphabet A : Type avoids k-powers and r-antipowers if and only if the CNF burcroffCNF n k r is unsatisfiable (Unsat). Correctness of the SAT encoding for k, r >= 1; for k = 0 or r = 0 nothing is claimed."
+    },
+    {
+      "lean_theorem": "BurcroffAntipower.off_diagonal_2_4_refutes_conj",
+      "english": "Three conjuncts: (1) IsExactThreshold 2 2 4 4: over the binary alphabet some word of length 3 avoids squares and 4-antipowers and no word of length 4 does; (2) for every alpha >= 3, IsExactThreshold alpha 2 4 16: some length-15 word over Fin alpha avoids them and no length-16 word does; (3) for every alpha >= 3, burcroffN 2 2 4 < burcroffN alpha 2 4, i.e. the binary threshold is strictly smaller than every alphabet->=3 threshold. The name says this refutes a conjecture, but no conjecture is stated in the packet; the statement only shows the threshold for (k, r) = (2, 4) depends on the alphabet size (4 for alpha = 2 versus 16 for alpha >= 3)."
+    },
+    {
+      "lean_theorem": "BurcroffAntipower.off_diagonal_3_4_burcroffN_lt",
+      "english": "Three conjuncts: (1) burcroffN 2 3 4 = 19 (binary alphabet, cubes and 4-antipowers); (2) for every alpha >= 3, 21 <= burcroffN alpha 3 4 (lower bound only, no exact value); (3) for every alpha >= 3, burcroffN 2 3 4 < burcroffN alpha 3 4. Since the value is 19, not 0, the sInf in (1) is over a non-empty set (no junk)."
+    },
+    {
+      "lean_theorem": "BurcroffAntipower.off_diagonal_3_4_refutes_conj",
+      "english": "Three conjuncts: (1) IsExactThreshold 2 3 4 19: over the binary alphabet some length-18 word avoids cubes and 4-antipowers and no length-19 word does; (2) for every alpha >= 3, ExistsAvoiding alpha 20 3 4: some length-20 word over Fin alpha avoids them; (3) for every alpha >= 3, not IsExactThreshold alpha 3 4 19. The name refers to refuting a conjecture that is not stated in the packet; the formal content is that the (3, 4) threshold for alpha >= 3 is not 19 (indeed at least 21), differing from the binary value 19. No exact value for alpha >= 3 is given."
+    },
+    {
+      "lean_theorem": "BurcroffAntipower.witness_5_5_bin",
+      "english": "For every alpha >= 2, ExistsAvoiding alpha 54 5 5: some word of length 54 over Fin alpha contains no 5-power and no 5-antipower. Consequently burcroffN alpha 5 5 >= 55 (lower bound only). The witness word itself is not exhibited in the packet."
+    },
+    {
+      "lean_theorem": "BurcroffAntipower.witness_6_5_lower",
+      "english": "Three conjuncts: (1) there exist three pairwise distinct functions w1, w2, w3 : Fin 55 -> Nat, each a restricted growth function with all values < 2 (i.e. binary words starting with 0), each avoiding 6-powers and 5-antipowers; (2) for every alpha >= 2, ExistsAvoiding alpha 55 6 5 and 56 <= burcroffN alpha 6 5; (3) 56 <= burcroffNAny 6 5. Lower bounds only; no exact threshold for (6, 5) is stated. The witnesses are existentially quantified, not named in the packet."
+    },
+    {
+      "lean_theorem": "BurcroffAntipower.witness_6_6_P",
+      "english": "Five conjuncts about the explicit list wit_6_6_bin_91: its length is 91; every entry x is < 2 (binary); it equals its own reverse (palindrome); the word wordOfList wit_6_6_bin_91 : Fin 91 -> Nat satisfies Avoids 6 6 (no 6-power, no 6-antipower); and for every alpha >= 2, ExistsAvoiding alpha 91 6 6. Consequently burcroffN alpha 6 6 >= 92 (lower bound only). The trailing letter P in the name presumably stands for palindrome; that is an interpretive name reading only."
+    }
+  ]
+}

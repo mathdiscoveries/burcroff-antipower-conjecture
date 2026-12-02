@@ -1,0 +1,31 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "BurcroffAntipower.burcroff_k5_exact_of_unsat",
+    "BurcroffAntipower.witness_5_5_bin",
+    "BurcroffAntipower.witness_6_6_P",
+    "BurcroffAntipower.off_diagonal_2_4_refutes_conj",
+    "BurcroffAntipower.off_diagonal_3_4_refutes_conj",
+    "BurcroffAntipower.off_diagonal_3_4_burcroffN_lt",
+    "BurcroffAntipower.exists_not_existsAvoidingAny",
+    "BurcroffAntipower.cor_lower_unconditional",
+    "BurcroffAntipower.burcroff_threshold_sandwich_from",
+    "BurcroffAntipower.existsAvoiding_iff_rgf",
+    "BurcroffAntipower.existsAvoidingAny_iff_rgf",
+    "BurcroffAntipower.not_existsAvoidingAny_iff_unsat_burcroffCNF",
+    "BurcroffAntipower.isExactThreshold_one",
+    "BurcroffAntipower.exact_2_2",
+    "BurcroffAntipower.exact_3_3",
+    "BurcroffAntipower.exact_2_3",
+    "BurcroffAntipower.exact_4_3",
+    "BurcroffAntipower.exact_5_3",
+    "BurcroffAntipower.witness_6_5_lower"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

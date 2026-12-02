@@ -1,0 +1,317 @@
+{
+  "schema_version": 2,
+  "target": "BurcroffAntipower",
+  "spec_module": "Challenge",
+  "source_doc": "claims.md",
+  "sources_sha256": "cb98c5c72edfe9bc231056cc90ff2321ca3622028eb2ba512470f2b8f1112fff",
+  "packet_sha256": "8e4369a409295744f8c44261438a07b94215a2ac61cd5a5c1876185ff2994d81",
+  "first_reading_sha256": "d5c7ac1a6449af4ad618487e7020b6ba382a7dc1b188e7c8b8348eaf65d86358",
+  "spec_author": {
+    "model": "gemini-4-neon-xhigh",
+    "family": "google"
+  },
+  "auditors": [
+    {
+      "seat": "lean-auditor-blind",
+      "model": "claude-opus-5-5",
+      "family": "anthropic",
+      "harness": "claude",
+      "verdict": "PASS",
+      "blocking_reds": 0,
+      "first_reading_sha256": "d5c7ac1a6449af4ad618487e7020b6ba382a7dc1b188e7c8b8348eaf65d86358"
+    }
+  ],
+  "scope": "Challenge.lean compares 19 Lean theorems: 18 unconditional pure-kernel theorems (the k = 5 binary lower-bound witness, the length-91 binary (6, 6) palindrome, the off-diagonal alphabet separations at (2, 4) and (3, 4) including the strict burcroffN separation, the finite existence theorem for k, r >= 2, the unconditional lower bounds at (6, 6) and (3, 4), the threshold sandwich lemma, the bounded and alphabet-free restricted growth string reductions, exact CNF equisatisfiability for k, r >= 1, the unary base case, the exact thresholds (2, 2) = 2, (3, 3) = 9, (2, 3) = 4, (4, 3) = 12, (5, 3) = 12, and the (6, 5) lower bound with three binary length-55 witnesses) plus 1 conditional theorem, burcroff_k5_exact_of_unsat, taking the single cited external_compute_scale hypothesis Unsat (burcroffCNF 55 5 5). Two further claims, thm_k6 (N_2(6, 6) = 92 upper bound and uniqueness of P) and prop_k65_upper (N_alpha(6, 5) = 56 upper bound and uniqueness), are documented external_compute_scale exhaustive-search claims outside Lean whose lower-bound halves are Lean-proved.",
+  "external_hypotheses": [
+    {
+      "name": "BurcroffAntipower.Unsat",
+      "declaration": "BurcroffAntipower.Unsat",
+      "class": "external_compute_scale",
+      "used_by": [
+        "BurcroffAntipower.burcroff_k5_exact_of_unsat"
+      ],
+      "citation": "CaDiCaL 3.1.0 + DRAT-trim + lrat-check verified UNSAT certificate for burcroffCNF 55 5 5 (4,345 variables, 90,937 clauses, 240,400 core LRAT lemmas, verified in 18.98 s by lrat-check; equivalent RGF search tree has 146,833,637 nonempty nodes, 32.4 s in parallel C).",
+      "barrier": "Replaying the 240,400-lemma core LRAT/RUP refutation over 90,937 clauses (or traversing 146,833,637 RGF nodes) inside the pure Lean 4 kernel without native_decide exceeds pure-kernel reduction scale by several orders of magnitude (see BARRIERS.md)."
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "thm_k5",
+      "is_main": true,
+      "informal_statement": "Given that `burcroffCNF(55, 5, 5)` is unsatisfiable, for every alphabet size `α ≥ 2`, `N_α(5, 5) = 55` (some word of length 54 over `α` letters avoids `(5, 5)` and none of length 55 does), and the alphabet-free threshold is also 55.",
+      "lean_theorem": "BurcroffAntipower.burcroff_k5_exact_of_unsat",
+      "lean_statement_sha256": "6cc1cf85e7a8c4522b8cde219cf25220b73d917d8db9a8359775d21f21f67fab",
+      "nonvacuous_witness": "",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Conditional. Kernel: Unsat (burcroffCNF 55 5 5) -> (forall alpha, 2 <= alpha -> IsExactThreshold alpha 5 5 55) and IsExactThresholdAny 5 5 55. The blind rendering reads it as conditional on the single UNSAT hypothesis and lists both conjuncts; claims.md states the same conditional (Given ... unsatisfiable, N_alpha(5, 5) = 55 for alpha >= 2 and alphabet-free threshold 55). The hypothesis is headed by the Spec definition Unsat over the concrete formula burcroffCNF 55 5 5 (no free parameters), so it is not an ungrounded hypothesis bundle: the bridge from it to the stated result is the unconditional equisatisfiability theorem not_existsAvoidingAny_iff_unsat_burcroffCNF plus the unconditional witness_5_5_bin and sandwich lemma. Python re-count of the formula: 4,345 variables and 90,937 clauses (78,705 transitivity + 286 power + 11,946 antipower), matching the cited certificate dimensions. Independent binary search confirms the binary threshold 55 (longest binary avoider has length 54), consistent with the hypothesis but not a check of it."
+    },
+    {
+      "claim_id": "thm_k5_lower",
+      "is_main": false,
+      "informal_statement": "For every alphabet size `α ≥ 2`, there exists a word of length 54 over an `α`-letter alphabet avoiding `(5, 5)`.",
+      "lean_theorem": "BurcroffAntipower.witness_5_5_bin",
+      "lean_statement_sha256": "7d3a732df79550a1c14f820e2b37762e7c71f575871a60803de80501a8881f8b",
+      "nonvacuous_witness": "BurcroffAntipower.witness_5_5_bin_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Kernel: forall alpha, 2 <= alpha -> ExistsAvoiding alpha 54 5 5. Blind rendering and claims.md agree verbatim in quantifier (every alpha >= 2) and length (54). Independent exhaustive binary RGF search (1,424,553 nodes) finds 4 binary RGF avoiders of length 54 and none of length 55, so the statement is satisfiable as stated and alphabet transfer to alpha >= 2 is the trivial embedding Fin 2 -> Fin alpha."
+    },
+    {
+      "claim_id": "prop_k6_witness",
+      "is_main": true,
+      "informal_statement": "The binary word `P = (abbb)^5 (abb)^2 ((abbb)^4 (abb)^2)^2 (abbb)^5 a` (`wit_6_6_bin_91`, with `a = 0, b = 1`) has length 91, uses only letters `< 2`, equals its reversal, and has no 6-power and no 6-antipower; hence for every `α ≥ 2`, some word of length 91 over `α` letters avoids `(6, 6)`.",
+      "lean_theorem": "BurcroffAntipower.witness_6_6_P",
+      "lean_statement_sha256": "95140dff7dfb2f7c9a920825c6bcfe40d0b6b623d0cadc0b90ace5bdcc0cfed8",
+      "nonvacuous_witness": "",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Kernel: five conjuncts on the concrete list wit_6_6_bin_91 (length 91, entries < 2, reverse = self, Avoids 6 6 (wordOfList ...), forall alpha >= 2 ExistsAvoiding alpha 91 6 6). Blind rendering lists all five; claims.md lists the same five in the same order. Python check: the list parsed from Challenge.lean equals (abbb)^5(abb)^2((abbb)^4(abb)^2)^2(abbb)^5 a with a = 0, b = 1, has length 91, is binary and a palindrome, and contains no 6-power and no 6-antipower (both by an incremental checker and an independent direct scan). No extremality or uniqueness is asserted, matching claims.md which places uniqueness under thm_k6."
+    },
+    {
+      "claim_id": "thm_sep24",
+      "is_main": true,
+      "informal_statement": "`N_2(2, 4) = 4`, and `N_α(2, 4) = 16` for every `α ≥ 3`; in particular `burcroffN 2 2 4 < burcroffN α 2 4` for every `α ≥ 3`.",
+      "lean_theorem": "BurcroffAntipower.off_diagonal_2_4_refutes_conj",
+      "lean_statement_sha256": "b2e1ddb563f060485e5115fb1af0ea978c3f5a767091782296245190f9eebe18",
+      "nonvacuous_witness": "",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Kernel: IsExactThreshold 2 2 4 4, forall alpha >= 3 IsExactThreshold alpha 2 4 16, and forall alpha >= 3 burcroffN 2 2 4 < burcroffN alpha 2 4. Blind rendering and claims.md list the same three conjuncts with the same quantifiers. The burcroffN comparison cannot exploit sInf empty = 0: both sides are pinned by the IsExactThreshold conjuncts (via factor closure, IsExactThreshold alpha k r M forces burcroffN alpha k r = M), so the inequality is 4 < 16. The binary case is the degenerate square-free-binary regime (every binary word of length 4 contains a square, so the antipower parameter plays no role there); the ternary value 16 is the substantive content. Python exhaustive RGF search: N_2(2,4) = 4, N_3(2,4) = 16, alphabet-free threshold 16, so the claim for every alpha >= 3 follows from a ternary length-15 witness plus the alphabet-free upper bound. The name refutes_conj does not name Burcroff Conjecture 33 (which is diagonal); no prose claims this theorem refutes Conjecture 33."
+    },
+    {
+      "claim_id": "thm_sep34",
+      "is_main": true,
+      "informal_statement": "`N_2(3, 4) = 19`; for every `α ≥ 3`, some word of length 20 over `α` letters avoids `(3, 4)`, and so `N_α(3, 4) ≠ 19` (i.e., `¬ IsExactThreshold α 3 4 19`).",
+      "lean_theorem": "BurcroffAntipower.off_diagonal_3_4_refutes_conj",
+      "lean_statement_sha256": "0b672576743ec7057a8bb6b74de9922d5ec15362816965947e62c160dff94def",
+      "nonvacuous_witness": "",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Kernel: IsExactThreshold 2 3 4 19, forall alpha >= 3 ExistsAvoiding alpha 20 3 4, forall alpha >= 3 not IsExactThreshold alpha 3 4 19. Blind rendering and claims.md agree on all three conjuncts; claims.md itself glosses N_alpha(3, 4) != 19 as not IsExactThreshold alpha 3 4 19, matching the kernel exactly. This is the non-degenerate off-diagonal separation (binary value is not forced by square-freeness). Python: exhaustive binary RGF search gives N_2(3,4) = 19; a ternary length-20 (3,4)-avoider exists (01020201020201020102, re-verified)."
+    },
+    {
+      "claim_id": "thm_sep34_strict",
+      "is_main": false,
+      "informal_statement": "`burcroffN 2 3 4 = 19`, `21 ≤ burcroffN α 3 4` for every `α ≥ 3`, and hence `burcroffN 2 3 4 < burcroffN α 3 4` for every `α ≥ 3`.",
+      "lean_theorem": "BurcroffAntipower.off_diagonal_3_4_burcroffN_lt",
+      "lean_statement_sha256": "f9f7a3760e100cf765b7d3473b23c34a337c195fc2f7e1bfbff023deeb333e0c",
+      "nonvacuous_witness": "",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Kernel: burcroffN 2 3 4 = 19, forall alpha >= 3 21 <= burcroffN alpha 3 4, forall alpha >= 3 burcroffN 2 3 4 < burcroffN alpha 3 4. Blind rendering and claims.md agree. sInf empty = 0 is not exploitable: the equality conjunct is 19 (not 0), the lower bound 21 <= sInf S is false when S is empty, and the strict inequality has its left side pinned at 19. Consistent with the Python values N_2(3,4) = 19 and a ternary length-20 avoider (factor closure gives avoiders of every length <= 20)."
+    },
+    {
+      "claim_id": "thm_finite_existence",
+      "is_main": false,
+      "informal_statement": "For all `k ≥ 2` and `r ≥ 2`, there exists a natural number `N` such that no word of length `N` over any alphabet avoids `(k, r)`.",
+      "lean_theorem": "BurcroffAntipower.exists_not_existsAvoidingAny",
+      "lean_statement_sha256": "0c2572f9864f1114c47261e22db6f24915bfe51f69961665470e9d4a3c0e6aa1",
+      "nonvacuous_witness": "BurcroffAntipower.exists_not_existsAvoidingAny_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Kernel: forall k r, 2 <= k -> 2 <= r -> exists N, not ExistsAvoidingAny N k r. Blind rendering and claims.md agree (existence only, no bound). ExistsAvoidingAny quantifies alphabets A : Type (universe 0) while claims.md says any alphabet; this is harmless because existsAvoidingAny_iff_rgf reduces every avoiding word to a Nat-valued RGF, and any word over an alphabet in a higher universe has a finite image relabelled into Nat, so no avoiding word is lost. The hypotheses 2 <= k, 2 <= r are exactly the claims.md hypotheses and are non-vacuous (Sanity witness k = r = 2)."
+    },
+    {
+      "claim_id": "cor_lower",
+      "is_main": false,
+      "informal_statement": "For every `α ≥ 2`, `92 ≤ burcroffN α 6 6` (and `92 ≤ burcroffNAny 6 6`), and for every `α ≥ 3`, `21 ≤ burcroffN α 3 4` (and `21 ≤ burcroffNAny 3 4`).",
+      "lean_theorem": "BurcroffAntipower.cor_lower_unconditional",
+      "lean_statement_sha256": "85dd47ec358ec7a7f1f5a07fb7474e8bceb76e462d9a01cdc75ec2453397c479",
+      "nonvacuous_witness": "",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Kernel: four conjuncts 92 <= burcroffN alpha 6 6 (alpha >= 2), 92 <= burcroffNAny 6 6, 21 <= burcroffN alpha 3 4 (alpha >= 3), 21 <= burcroffNAny 3 4. Blind rendering and claims.md list the same four bounds with the same alphabet ranges. Every bound is a lower bound c <= sInf S with c > 0, so it is false when S is empty and the sInf empty = 0 junk value cannot make it true; it is the faithful reading of no avoiding word is forbidden below length c, i.e., avoiders exist at every length < c."
+    },
+    {
+      "claim_id": "lem_sandwich",
+      "is_main": false,
+      "informal_statement": "For all natural numbers `α₀, k, r` and `M ≥ 1`, if some word of length `M - 1` over `α₀` letters avoids `(k, r)` and no word of length `M` over any alphabet avoids `(k, r)`, then `N_α(k, r) = M` for every `α ≥ α₀` and the alphabet-free threshold is also `M`.",
+      "lean_theorem": "BurcroffAntipower.burcroff_threshold_sandwich_from",
+      "lean_statement_sha256": "1a2918a064bd65f07bec169e21cd5bd9d54fedd4e8937336e9285a79a55b10ee",
+      "nonvacuous_witness": "BurcroffAntipower.burcroff_threshold_sandwich_from_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Kernel: forall alpha0 k r M, 1 <= M -> ExistsAvoiding alpha0 (M - 1) k r -> not ExistsAvoidingAny M k r -> (forall alpha >= alpha0, IsExactThreshold alpha k r M) and IsExactThresholdAny k r M. Blind rendering and claims.md agree, including the guard M >= 1 and the alphabet-free hypothesis on the upper side. M - 1 cannot truncate under 1 <= M. Edge case alpha0 = 0 is true as stated (it forces M = 1 and k, r >= 1)."
+    },
+    {
+      "claim_id": "lem_rgf",
+      "is_main": false,
+      "informal_statement": "For all `α, n, k, r`, a word of length `n` over `α` letters avoiding `(k, r)` exists if and only if a restricted growth string of length `n` with all values strictly below `α` avoids `(k, r)`.",
+      "lean_theorem": "BurcroffAntipower.existsAvoiding_iff_rgf",
+      "lean_statement_sha256": "31b93b3735dca6bece97d5d58e734fd31e360f47d7eab0c5a5bb09ea485fd0b3",
+      "nonvacuous_witness": "BurcroffAntipower.existsAvoiding_iff_rgf_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Kernel: ExistsAvoiding alpha n k r <-> exists f : Fin n -> Nat, IsRGF f and (forall i, f i < alpha) and Avoids k r f, for all implicit alpha n k r. Blind rendering and claims.md agree with no side conditions. IsRGF is the canonical first-occurrence condition (every c < f i occurs at some earlier j). Edge cases alpha = 0 and n = 0 hold on both sides identically."
+    },
+    {
+      "claim_id": "lem_rgf_any",
+      "is_main": false,
+      "informal_statement": "For all `n, k, r`, a word of length `n` over some alphabet avoiding `(k, r)` exists if and only if a restricted growth string of length `n` avoids `(k, r)`.",
+      "lean_theorem": "BurcroffAntipower.existsAvoidingAny_iff_rgf",
+      "lean_statement_sha256": "a6c7ccfd582bd3043dcdae41de85c7ed4de8d3be5eba626a32df36f4041f6240",
+      "nonvacuous_witness": "BurcroffAntipower.existsAvoidingAny_iff_rgf_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Kernel: ExistsAvoidingAny n k r <-> exists f : Fin n -> Nat, IsRGF f and Avoids k r f. Blind rendering and claims.md agree. The left side ranges over A : Type in universe 0; this theorem itself shows the universe restriction is harmless, since the right side is universe-free and any avoiding word in any universe relabels to a Nat RGF."
+    },
+    {
+      "claim_id": "lem_cnf",
+      "is_main": false,
+      "informal_statement": "For `k ≥ 1`, `r ≥ 1`, and every `n`, no word of length `n` over any alphabet avoids `(k, r)` if and only if `burcroffCNF n k r` is unsatisfiable.",
+      "lean_theorem": "BurcroffAntipower.not_existsAvoidingAny_iff_unsat_burcroffCNF",
+      "lean_statement_sha256": "f0956aad814978feee1abdd5d6f95050d2c738d12579a89bc445c8d31a573c65",
+      "nonvacuous_witness": "BurcroffAntipower.not_existsAvoidingAny_iff_unsat_burcroffCNF_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Kernel: forall n k r, 1 <= k -> 1 <= r -> (not ExistsAvoidingAny n k r <-> Unsat (burcroffCNF n k r)). Blind rendering and claims.md agree on hypotheses and both directions. Python mirror of transClauses/powerClauses/antipowerClauses reproduces the Sanity lengths (3, 1, 2, 2, 3) and, by brute force over all assignments versus exhaustive RGF enumeration, matches the biconditional on all 45 instances with n <= 4, k, r in 1..3 and at most 18 variables (0 mismatches), including the edge cases k = 1 and r = 1 where empty clauses appear for n >= 1. Evaluation of literals goes through evalLit defined by Lit.casesOn (pos v -> sigma v, neg v -> not sigma v), which is the standard semantics."
+    },
+    {
+      "claim_id": "prop_unary",
+      "is_main": false,
+      "informal_statement": "For all `k ≥ 1` and `r ≥ 2`, `N_1(k, r) = k`.",
+      "lean_theorem": "BurcroffAntipower.isExactThreshold_one",
+      "lean_statement_sha256": "83953717ff53e5699485206cdfa9d672f1f84d4f9bca25ba52f987aec6424559",
+      "nonvacuous_witness": "BurcroffAntipower.isExactThreshold_one_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Kernel: forall k r, 1 <= k -> 2 <= r -> IsExactThreshold 1 k r k. claims.md writes N_1(k, r) = k for k >= 1, r >= 2, and its Notation section defines N_alpha(k, r) = M as IsExactThreshold alpha k r M. Blind rendering agrees. Python check over k in 1..4, r in 2..4 gives N_1 = k in every case."
+    },
+    {
+      "claim_id": "prop_k2",
+      "is_main": false,
+      "informal_statement": "For every `α ≥ 2`, `N_α(2, 2) = 2`, and the alphabet-free threshold is also 2.",
+      "lean_theorem": "BurcroffAntipower.exact_2_2",
+      "lean_statement_sha256": "b30f8340793cf0fd6f27c584b6d178957ada5fc3db77f62f50e52485ae7fe415",
+      "nonvacuous_witness": "",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Kernel: (forall alpha >= 2, IsExactThreshold alpha 2 2 2) and IsExactThresholdAny 2 2 2. Blind rendering and claims.md agree. Python: N_2 = N_any = 2."
+    },
+    {
+      "claim_id": "prop_k3",
+      "is_main": false,
+      "informal_statement": "For every `α ≥ 2`, `N_α(3, 3) = 9`, and the alphabet-free threshold is also 9.",
+      "lean_theorem": "BurcroffAntipower.exact_3_3",
+      "lean_statement_sha256": "8b29a973fed6d6bca2cb1846769cdc957b50dc9ab6e04ecbcca26f4e40356eaf",
+      "nonvacuous_witness": "",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Kernel: (forall alpha >= 2, IsExactThreshold alpha 3 3 9) and IsExactThresholdAny 3 3 9. Blind rendering and claims.md agree. Python: N_2 = N_any = 9."
+    },
+    {
+      "claim_id": "prop_23",
+      "is_main": false,
+      "informal_statement": "For every `α ≥ 2`, `N_α(2, 3) = 4`, and the alphabet-free threshold is also 4.",
+      "lean_theorem": "BurcroffAntipower.exact_2_3",
+      "lean_statement_sha256": "359d3fbf107f551fdaf2d47d43baed5153ad5924eb6d97c539b42012e706f193",
+      "nonvacuous_witness": "",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Kernel: (forall alpha >= 2, IsExactThreshold alpha 2 3 4) and IsExactThresholdAny 2 3 4. Blind rendering and claims.md agree. Python: N_2 = N_any = 4."
+    },
+    {
+      "claim_id": "prop_43",
+      "is_main": false,
+      "informal_statement": "For every `α ≥ 2`, `N_α(4, 3) = 12`, and the alphabet-free threshold is also 12.",
+      "lean_theorem": "BurcroffAntipower.exact_4_3",
+      "lean_statement_sha256": "0241d587f45a0ddca5dc5c7d14cb6776f79f147da4aefe2641dc13ee6191661f",
+      "nonvacuous_witness": "",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Kernel: (forall alpha >= 2, IsExactThreshold alpha 4 3 12) and IsExactThresholdAny 4 3 12. Blind rendering and claims.md agree. Python: N_2 = N_any = 12."
+    },
+    {
+      "claim_id": "prop_53",
+      "is_main": false,
+      "informal_statement": "For every `α ≥ 2`, `N_α(5, 3) = 12`, and the alphabet-free threshold is also 12.",
+      "lean_theorem": "BurcroffAntipower.exact_5_3",
+      "lean_statement_sha256": "30cf2e7ebfd4a4ee95bc577c582a054afe4f8fe94964922b7a9e48646e2d9b71",
+      "nonvacuous_witness": "",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Kernel: (forall alpha >= 2, IsExactThreshold alpha 5 3 12) and IsExactThresholdAny 5 3 12. Blind rendering and claims.md agree. Python: N_2 = N_any = 12."
+    },
+    {
+      "claim_id": "prop_k65_lower",
+      "is_main": false,
+      "informal_statement": "There exist three pairwise distinct binary canonical restricted growth strings of length 55 avoiding `(6, 5)`; hence for every `α ≥ 2`, `ExistsAvoiding α 55 6 5` and `56 ≤ burcroffN α 6 5`, and `56 ≤ burcroffNAny 6 5`.",
+      "lean_theorem": "BurcroffAntipower.witness_6_5_lower",
+      "lean_statement_sha256": "031a17609df059ba92cb2136752b6c3ef45f159ade66ea3767c559ed252addf4",
+      "nonvacuous_witness": "",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Kernel: exists pairwise distinct w1 w2 w3 : Fin 55 -> Nat, each IsRGF, binary (values < 2) and Avoids 6 5; and forall alpha >= 2, ExistsAvoiding alpha 55 6 5 and 56 <= burcroffN alpha 6 5; and 56 <= burcroffNAny 6 5. Blind rendering and claims.md agree. The statement asserts existence of three distinct binary RGF witnesses only, not that they are all extremal words or unique; extremality and uniqueness are kept in the unformalized prop_k65_upper, so there is no overclaim. The lower bounds 56 <= sInf S cannot be satisfied by an empty S. Python exhaustive binary RGF search (2,267,792 nodes) finds exactly 3 binary RGF avoiders of length 55 and none of length 56."
+    },
+    {
+      "claim_id": "thm_k6",
+      "is_main": false,
+      "informal_statement": "`N_2(6, 6) = 92`, and up to swapping the two letters `P` is the only binary word of length 91 avoiding `(6, 6)`.",
+      "lean_theorem": "",
+      "fidelity": "unformalized",
+      "counts_as_lean": false,
+      "outside_lean_class": "external_compute_scale",
+      "outside_lean_barrier": "Paper Theorem 4. The binary upper bound not ExistsAvoiding 2 92 6 6 and the uniqueness of P up to swapping letters rest on an exhaustive binary restricted growth string search whose tree has 960,927,037 nonempty nodes (677.6 s in parallel C); a direct SAT encoding at length 92 gave no compact certificate (BurcroffAntipower/BARRIERS.md, Section 2). Replaying almost one billion search nodes is beyond pure-kernel Lean 4 reduction without native_decide. The lower-bound half is proved in Lean: witness_6_6_P (the length-91 palindrome avoids (6, 6)) and cor_lower_unconditional (92 <= burcroffN alpha 6 6 for alpha >= 2 and 92 <= burcroffNAny 6 6).",
+      "notes": "Paper Theorem 4 (a main result of the paper) is recorded with is_main false here because check-lean -f requires is_main false on non-exact claims. Its lower bound is proved in Lean via witness_6_6_P and cor_lower_unconditional; its upper bound and the uniqueness of P remain outside Lean (external_compute_scale). claims.md states this split explicitly and does not claim N_alpha(6, 6) for alpha >= 3."
+    },
+    {
+      "claim_id": "prop_k65_upper",
+      "is_main": false,
+      "informal_statement": "For every `α ≥ 2`, `N_α(6, 5) = 56`, and up to letter renaming there are exactly 3 words of length 55 over any alphabet avoiding `(6, 5)`, all binary.",
+      "lean_theorem": "",
+      "fidelity": "unformalized",
+      "counts_as_lean": false,
+      "outside_lean_class": "external_compute_scale",
+      "outside_lean_barrier": "The alphabet-free upper bound not ExistsAvoidingAny 56 6 5 and the uniqueness of the 3 binary length-55 words up to letter renaming rest on an exhaustive alphabet-free restricted growth string search whose tree has 716,759,060 nonempty nodes (228.3 s in parallel C) (BurcroffAntipower/BARRIERS.md, Section 3); this is beyond pure-kernel Lean 4 evaluation without native_decide. The lower-bound half is proved in Lean by witness_6_5_lower (three pairwise distinct binary RGF witnesses of length 55, ExistsAvoiding alpha 55 6 5 and 56 <= burcroffN alpha 6 5 for alpha >= 2, and 56 <= burcroffNAny 6 5).",
+      "notes": "Lower bound and the three witnesses are Lean-proved in witness_6_5_lower; the exact value 56 and uniqueness remain outside Lean (external_compute_scale). An independent Python exhaustive binary search here found exactly 3 binary RGF (6, 5)-avoiders of length 55 and none of length 56, consistent with the binary part of the claim; the alphabet-free part was not re-run by this seat."
+    }
+  ],
+  "footgun_signoffs": [
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "BurcroffAntipower.IsExactThreshold",
+      "justification": "M - 1 appears only in the conjunct ExistsAvoiding alpha (M - 1) k r, which sits beside the conjunct 1 <= M in the same definition, so whenever IsExactThreshold alpha k r M holds M - 1 is the true predecessor; M = 0 makes the definition false rather than collapsing M - 1 to 0. Every use in Challenge.lean has a literal M >= 2 (55, 2, 9, 4, 12, 16, 19) or M = k with 1 <= k (isExactThreshold_one)."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "BurcroffAntipower.IsExactThresholdAny",
+      "justification": "Same guard as IsExactThreshold: the conjunct 1 <= M makes M - 1 the true predecessor and makes M = 0 false. Every Challenge.lean use has a literal M in {2, 4, 9, 12, 55} or comes from burcroff_threshold_sandwich_from under hM : 1 <= M."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "BurcroffAntipower.antipowerClauses",
+      "justification": "n / r is intended floor division: block lengths m = m0 + 1 for m0 < n / r run over exactly 1 <= m <= floor(n / r), i.e. exactly the m with r * m <= n, matching the h : i + r * m <= n window bound of HasAntipower. r = 0 gives n / 0 = 0 and no clauses, but r = 0 is excluded by 1 <= r in not_existsAvoidingAny_iff_unsat_burcroffCNF, and the only concrete instance is r = 5. Python mirror reproduces 11,946 antipower clauses for (55, 5, 5)."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "BurcroffAntipower.antipowerClauses",
+      "justification": "n - r * m is computed only for m in 1..floor(n / r), where r * m <= n, so it never truncates; s then ranges over 0..n - r * m, exactly the starts with s + r * m <= n. Brute-force equisatisfiability on 45 small instances (n <= 4, r in 1..3) shows no spurious or missing windows."
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "BurcroffAntipower.burcroffN",
+      "justification": "burcroffN alpha k r = sInf {n | not ExistsAvoiding alpha n k r} would be 0 on an empty set. No Challenge.lean theorem can exploit this: every lower bound is c <= burcroffN with c in {21, 56, 92} (false for an empty set), the only equality is burcroffN 2 3 4 = 19 (not 0), and every strict inequality burcroffN 2 k r < burcroffN alpha k r has its left side pinned by an IsExactThreshold conjunct (value 4) or by the = 19 conjunct and its right side bounded below by IsExactThreshold alpha 2 4 16 or 21 <= burcroffN alpha 3 4. exists_not_existsAvoidingAny also proves the set non-empty for k, r >= 2."
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "BurcroffAntipower.burcroffNAny",
+      "justification": "burcroffNAny k r = sInf {n | not ExistsAvoidingAny n k r} would be 0 on an empty set. It appears only in lower bounds 92 <= burcroffNAny 6 6, 21 <= burcroffNAny 3 4 and 56 <= burcroffNAny 6 5, each false for an empty set, so the junk value can only make these harder, never vacuously true; exists_not_existsAvoidingAny additionally proves non-emptiness for k, r >= 2."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "BurcroffAntipower.burcroff_threshold_sandwich_from",
+      "justification": "The binder hlow : ExistsAvoiding alpha0 (M - 1) k r is preceded by hM : 1 <= M, so M - 1 is the true predecessor of M and the stated result IsExactThreshold alpha k r M (which itself carries 1 <= M) is consistent with it. The Sanity non-vacuity witness instantiates M = 2."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "BurcroffAntipower.powerClauses",
+      "justification": "n / k is intended floor division: m = m0 + 1 for m0 < n / k ranges over exactly 1 <= m <= floor(n / k), the block lengths with k * m <= n, matching HasPower. k = 0 (n / 0 = 0, no clauses) is excluded by 1 <= k in not_existsAvoidingAny_iff_unsat_burcroffCNF; the only concrete instance is k = 5. Python mirror reproduces 286 power clauses for (55, 5, 5)."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "BurcroffAntipower.powerClauses",
+      "justification": "n - k * m is evaluated only for m <= floor(n / k), so k * m <= n and it never truncates; starts s run over 0..n - k * m. The other subtraction k - 1 in range ((k - 1) * m) truncates only at k = 0, where no clauses are generated and which the CNF theorem excludes; at k = 1 it is 0 and yields empty clauses, correctly encoding that every non-empty word contains a 1-power (brute-force check with k = 1 confirms equisatisfiability)."
+    }
+  ]
+}

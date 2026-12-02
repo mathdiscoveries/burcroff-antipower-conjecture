@@ -1,0 +1,414 @@
+{
+  "definitions": [
+    {
+      "kind": "def",
+      "name": "BurcroffAntipower.Avoids",
+      "type": "{n : ℕ} → {A : Type u_1} → ℕ → ℕ → (Fin n → A) → Prop",
+      "value": "fun {n : ℕ} {A : Type u_1} (k r : ℕ) (w : Fin n → A) =>\n  ¬BurcroffAntipower.HasPower k w ∧ ¬BurcroffAntipower.HasAntipower r w"
+    },
+    {
+      "constructors": [
+        {
+          "arguments": [
+            {
+              "binder": "explicit",
+              "name": "p",
+              "type": "ℕ"
+            },
+            {
+              "binder": "explicit",
+              "name": "q",
+              "type": "ℕ"
+            }
+          ],
+          "name": "BurcroffAntipower.BurcroffVar.eq",
+          "type": "ℕ → ℕ → BurcroffAntipower.BurcroffVar"
+        },
+        {
+          "arguments": [
+            {
+              "binder": "explicit",
+              "name": "s",
+              "type": "ℕ"
+            },
+            {
+              "binder": "explicit",
+              "name": "m",
+              "type": "ℕ"
+            },
+            {
+              "binder": "explicit",
+              "name": "a",
+              "type": "ℕ"
+            },
+            {
+              "binder": "explicit",
+              "name": "b",
+              "type": "ℕ"
+            }
+          ],
+          "name": "BurcroffAntipower.BurcroffVar.beq",
+          "type": "ℕ → ℕ → ℕ → ℕ → BurcroffAntipower.BurcroffVar"
+        }
+      ],
+      "kind": "inductive",
+      "name": "BurcroffAntipower.BurcroffVar",
+      "type": "Type"
+    },
+    {
+      "kind": "def",
+      "name": "BurcroffAntipower.CNF",
+      "type": "Type → Type",
+      "value": "fun (V : Type) => List (BurcroffAntipower.Clause V)"
+    },
+    {
+      "kind": "def",
+      "name": "BurcroffAntipower.Clause",
+      "type": "Type → Type",
+      "value": "fun (V : Type) => List (BurcroffAntipower.Lit V)"
+    },
+    {
+      "kind": "def",
+      "name": "BurcroffAntipower.Eval",
+      "type": "Type → Type",
+      "value": "fun (V : Type) => V → Bool"
+    },
+    {
+      "kind": "def",
+      "name": "BurcroffAntipower.ExistsAvoiding",
+      "type": "ℕ → ℕ → ℕ → ℕ → Prop",
+      "value": "fun (α n k r : ℕ) => ∃ (w : Fin n → Fin α), BurcroffAntipower.Avoids k r w"
+    },
+    {
+      "kind": "def",
+      "name": "BurcroffAntipower.ExistsAvoidingAny",
+      "type": "ℕ → ℕ → ℕ → Prop",
+      "value": "fun (n k r : ℕ) => ∃ (A : Type) (w : Fin n → A), BurcroffAntipower.Avoids k r w"
+    },
+    {
+      "kind": "def",
+      "name": "BurcroffAntipower.HasAntipower",
+      "type": "{n : ℕ} → {A : Type u_1} → ℕ → (Fin n → A) → Prop",
+      "value": "fun {n : ℕ} {A : Type u_1} (r : ℕ) (w : Fin n → A) =>\n  ∃ (i : ℕ) (m : ℕ) (h : i + r * m ≤ n),\n    1 ≤ m ∧ ∀ (a b : Fin r), a ≠ b → BurcroffAntipower.block w i m h a ≠ BurcroffAntipower.block w i m h b"
+    },
+    {
+      "kind": "def",
+      "name": "BurcroffAntipower.HasPower",
+      "type": "{n : ℕ} → {A : Type u_1} → ℕ → (Fin n → A) → Prop",
+      "value": "fun {n : ℕ} {A : Type u_1} (k : ℕ) (w : Fin n → A) =>\n  ∃ (i : ℕ) (m : ℕ) (h : i + k * m ≤ n),\n    1 ≤ m ∧ ∀ (a b : Fin k), BurcroffAntipower.block w i m h a = BurcroffAntipower.block w i m h b"
+    },
+    {
+      "kind": "def",
+      "name": "BurcroffAntipower.IsExactThreshold",
+      "type": "ℕ → ℕ → ℕ → ℕ → Prop",
+      "value": "fun (α k r M : ℕ) => 1 ≤ M ∧ BurcroffAntipower.ExistsAvoiding α (M - 1) k r ∧ ¬BurcroffAntipower.ExistsAvoiding α M k r"
+    },
+    {
+      "kind": "def",
+      "name": "BurcroffAntipower.IsExactThresholdAny",
+      "type": "ℕ → ℕ → ℕ → Prop",
+      "value": "fun (k r M : ℕ) => 1 ≤ M ∧ BurcroffAntipower.ExistsAvoidingAny (M - 1) k r ∧ ¬BurcroffAntipower.ExistsAvoidingAny M k r"
+    },
+    {
+      "kind": "def",
+      "name": "BurcroffAntipower.IsRGF",
+      "type": "{n : ℕ} → (Fin n → ℕ) → Prop",
+      "value": "fun {n : ℕ} (f : Fin n → ℕ) => ∀ (i : Fin n), ∀ c < f i, ∃ (j : Fin n), ↑j < ↑i ∧ f j = c",
+      "value_typed": "fun {n : ℕ} (f : Fin n → ℕ) => ∀ (i : Fin n), ∀ c < f i, ∃ (j : Fin n), (↑j : ℕ) < (↑i : ℕ) ∧ f j = c"
+    },
+    {
+      "constructors": [
+        {
+          "arguments": [
+            {
+              "binder": "explicit",
+              "name": "v",
+              "type": "V"
+            }
+          ],
+          "name": "BurcroffAntipower.Lit.pos",
+          "type": "{V : Type} → V → BurcroffAntipower.Lit V"
+        },
+        {
+          "arguments": [
+            {
+              "binder": "explicit",
+              "name": "v",
+              "type": "V"
+            }
+          ],
+          "name": "BurcroffAntipower.Lit.neg",
+          "type": "{V : Type} → V → BurcroffAntipower.Lit V"
+        }
+      ],
+      "kind": "inductive",
+      "name": "BurcroffAntipower.Lit",
+      "type": "Type → Type"
+    },
+    {
+      "kind": "def",
+      "name": "BurcroffAntipower.Satisfies",
+      "type": "{V : Type} → BurcroffAntipower.Eval V → BurcroffAntipower.CNF V → Prop",
+      "value": "fun {V : Type} (σ : BurcroffAntipower.Eval V) (F : BurcroffAntipower.CNF V) =>\n  ∀ c ∈ F, BurcroffAntipower.SatisfiesClause σ c"
+    },
+    {
+      "kind": "def",
+      "name": "BurcroffAntipower.SatisfiesClause",
+      "type": "{V : Type} → BurcroffAntipower.Eval V → BurcroffAntipower.Clause V → Prop",
+      "value": "fun {V : Type} (σ : BurcroffAntipower.Eval V) (c : BurcroffAntipower.Clause V) =>\n  ∃ l ∈ c, BurcroffAntipower.evalLit σ l = true"
+    },
+    {
+      "kind": "def",
+      "name": "BurcroffAntipower.Unsat",
+      "type": "{V : Type} → BurcroffAntipower.CNF V → Prop",
+      "value": "fun {V : Type} (F : BurcroffAntipower.CNF V) => ∀ (σ : BurcroffAntipower.Eval V), ¬BurcroffAntipower.Satisfies σ F"
+    },
+    {
+      "kind": "def",
+      "name": "BurcroffAntipower.antipowerClauses",
+      "type": "ℕ → ℕ → BurcroffAntipower.CNF BurcroffAntipower.BurcroffVar",
+      "value": "fun (n r : ℕ) =>\n  List.flatMap\n    (fun (m0 : ℕ) =>\n      have m := m0 + 1;\n      List.flatMap (fun (s : ℕ) => BurcroffAntipower.antipowerClausesAt r s m) (List.range (n - r * m + 1)))\n    (List.range (n / r))"
+    },
+    {
+      "kind": "def",
+      "name": "BurcroffAntipower.antipowerClausesAt",
+      "type": "ℕ → ℕ → ℕ → BurcroffAntipower.CNF BurcroffAntipower.BurcroffVar",
+      "value": "fun (r s m : ℕ) =>\n  have tseitin :=\n    List.flatMap\n      (fun (a : ℕ) =>\n        List.flatMap\n          (fun (b : ℕ) =>\n            if a < b then\n              List.map\n                (fun (t : ℕ) =>\n                  [BurcroffAntipower.Lit.neg (BurcroffAntipower.BurcroffVar.beq s m a b),\n                    BurcroffAntipower.Lit.pos (BurcroffAntipower.BurcroffVar.eq (s + a * m + t) (s + b * m + t))])\n                (List.range m)\n            else [])\n          (List.range r))\n      (List.range r);\n  have disj :=\n    List.flatMap\n      (fun (a : ℕ) =>\n        List.flatMap\n          (fun (b : ℕ) => if a < b then [BurcroffAntipower.Lit.pos (BurcroffAntipower.BurcroffVar.beq s m a b)] else [])\n          (List.range r))\n      (List.range r);\n  tseitin ++ [disj]"
+    },
+    {
+      "equations": [
+        {
+          "name": "BurcroffAntipower.block.eq_1",
+          "statement": "∀ {n : ℕ} {A : Type u_1} (w : Fin n → A) (i m : ℕ) {t : ℕ} (h : i + t * m ≤ n) (j : Fin t) (p : Fin m), BurcroffAntipower.block w i m h j p = w ⟨i + (↑j : ℕ) * m + (↑p : ℕ), ⋯⟩"
+        }
+      ],
+      "kind": "def",
+      "name": "BurcroffAntipower.block",
+      "type": "{n : ℕ} → {A : Type u_1} → (Fin n → A) → (i m : ℕ) → {t : ℕ} → i + t * m ≤ n → Fin t → Fin m → A",
+      "value": "fun {n : ℕ} {A : Type u_1} (w : Fin n → A) (i m : ℕ) {t : ℕ} (h : i + t * m ≤ n) (j : Fin t) (p : Fin m) =>\n  w ⟨i + ↑j * m + ↑p, ⋯⟩",
+      "value_typed": "fun {n : ℕ} {A : Type u_1} (w : Fin n → A) (i m : ℕ) {t : ℕ} (h : i + t * m ≤ n) (j : Fin t) (p : Fin m) =>\n  w ⟨i + (↑j : ℕ) * m + (↑p : ℕ), ⋯⟩"
+    },
+    {
+      "kind": "def",
+      "name": "BurcroffAntipower.burcroffCNF",
+      "type": "ℕ → ℕ → ℕ → BurcroffAntipower.CNF BurcroffAntipower.BurcroffVar",
+      "value": "fun (n k r : ℕ) =>\n  BurcroffAntipower.transClauses n ++ BurcroffAntipower.powerClauses n k ++ BurcroffAntipower.antipowerClauses n r"
+    },
+    {
+      "kind": "def",
+      "name": "BurcroffAntipower.burcroffN",
+      "type": "ℕ → ℕ → ℕ → ℕ",
+      "value": "fun (α k r : ℕ) => sInf {n : ℕ | ¬BurcroffAntipower.ExistsAvoiding α n k r}"
+    },
+    {
+      "kind": "def",
+      "name": "BurcroffAntipower.burcroffNAny",
+      "type": "ℕ → ℕ → ℕ",
+      "value": "fun (k r : ℕ) => sInf {n : ℕ | ¬BurcroffAntipower.ExistsAvoidingAny n k r}"
+    },
+    {
+      "kind": "def",
+      "name": "BurcroffAntipower.evalLit",
+      "type": "{V : Type} → BurcroffAntipower.Eval V → BurcroffAntipower.Lit V → Bool",
+      "value": "fun {V : Type} (σ : BurcroffAntipower.Eval V) (l : BurcroffAntipower.Lit V) =>\n  BurcroffAntipower.Lit.casesOn l (fun (v : V) => σ v) fun (v : V) => !σ v"
+    },
+    {
+      "kind": "def",
+      "name": "BurcroffAntipower.powerClauses",
+      "type": "ℕ → ℕ → BurcroffAntipower.CNF BurcroffAntipower.BurcroffVar",
+      "value": "fun (n k : ℕ) =>\n  List.flatMap\n    (fun (m0 : ℕ) =>\n      have m := m0 + 1;\n      List.map\n        (fun (s : ℕ) =>\n          List.map (fun (t : ℕ) => BurcroffAntipower.Lit.neg (BurcroffAntipower.BurcroffVar.eq (s + t) (s + t + m)))\n            (List.range ((k - 1) * m)))\n        (List.range (n - k * m + 1)))\n    (List.range (n / k))"
+    },
+    {
+      "kind": "def",
+      "name": "BurcroffAntipower.transClauses",
+      "type": "ℕ → BurcroffAntipower.CNF BurcroffAntipower.BurcroffVar",
+      "value": "fun (n : ℕ) =>\n  List.flatMap\n    (fun (p : ℕ) =>\n      List.flatMap\n        (fun (q : ℕ) =>\n          if p < q then\n            List.flatMap\n              (fun (s : ℕ) =>\n                if q < s then\n                  [[BurcroffAntipower.Lit.neg (BurcroffAntipower.BurcroffVar.eq p q),\n                      BurcroffAntipower.Lit.neg (BurcroffAntipower.BurcroffVar.eq q s),\n                      BurcroffAntipower.Lit.pos (BurcroffAntipower.BurcroffVar.eq p s)],\n                    [BurcroffAntipower.Lit.neg (BurcroffAntipower.BurcroffVar.eq p q),\n                      BurcroffAntipower.Lit.neg (BurcroffAntipower.BurcroffVar.eq p s),\n                      BurcroffAntipower.Lit.pos (BurcroffAntipower.BurcroffVar.eq q s)],\n                    [BurcroffAntipower.Lit.neg (BurcroffAntipower.BurcroffVar.eq q s),\n                      BurcroffAntipower.Lit.neg (BurcroffAntipower.BurcroffVar.eq p s),\n                      BurcroffAntipower.Lit.pos (BurcroffAntipower.BurcroffVar.eq p q)]]\n                else [])\n              (List.range n)\n          else [])\n        (List.range n))\n    (List.range n)"
+    },
+    {
+      "kind": "def",
+      "name": "BurcroffAntipower.wit_6_6_bin_91",
+      "type": "List ℕ",
+      "value": "have y :=\n  have y :=\n    have y :=\n      have y := [1, 0, 1, 1, 1, 0];\n      1 :: 1 :: 1 :: 0 :: 1 :: 1 :: y;\n    have y := 1 :: 0 :: 1 :: 1 :: 1 :: 0 :: y;\n    1 :: 1 :: 0 :: 1 :: 1 :: y;\n  have y :=\n    have y := 1 :: 1 :: 0 :: 1 :: 1 :: 0 :: y;\n    0 :: 1 :: 1 :: 1 :: 0 :: 1 :: y;\n  have y := 1 :: 1 :: 0 :: 1 :: 1 :: 1 :: y;\n  0 :: 1 :: 1 :: 0 :: 1 :: y;\nhave y :=\n  have y :=\n    have y := 1 :: 1 :: 1 :: 0 :: 1 :: 1 :: y;\n    1 :: 0 :: 1 :: 1 :: 1 :: 0 :: y;\n  have y := 1 :: 1 :: 1 :: 0 :: 1 :: 1 :: y;\n  1 :: 0 :: 1 :: 1 :: 0 :: y;\nhave y :=\n  have y := 0 :: 1 :: 1 :: 1 :: 0 :: 1 :: y;\n  1 :: 0 :: 1 :: 1 :: 1 :: y;\nhave y := 1 :: 1 :: 1 :: 0 :: 1 :: 1 :: y;\n0 :: 1 :: 1 :: 1 :: 0 :: y"
+    },
+    {
+      "equations": [
+        {
+          "name": "BurcroffAntipower.wordOfList.eq_1",
+          "statement": "∀ (l : List ℕ) (i : Fin l.length), BurcroffAntipower.wordOfList l i = l[(↑i : ℕ)]"
+        }
+      ],
+      "kind": "def",
+      "name": "BurcroffAntipower.wordOfList",
+      "type": "(l : List ℕ) → Fin l.length → ℕ",
+      "value": "fun (l : List ℕ) (i : Fin l.length) => l[↑i]",
+      "value_typed": "fun (l : List ℕ) (i : Fin l.length) => l[(↑i : ℕ)]"
+    }
+  ],
+  "footguns": [
+    {
+      "declaration": "BurcroffAntipower.IsExactThreshold",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "BurcroffAntipower.IsExactThresholdAny",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "BurcroffAntipower.antipowerClauses",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "BurcroffAntipower.antipowerClauses",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "BurcroffAntipower.burcroffN",
+      "details": [
+        "InfSet.sInf"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "BurcroffAntipower.burcroffNAny",
+      "details": [
+        "InfSet.sInf"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "BurcroffAntipower.burcroff_threshold_sandwich_from",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "BurcroffAntipower.powerClauses",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "BurcroffAntipower.powerClauses",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    }
+  ],
+  "kind": "ourotrix-fidelity-packet",
+  "schema_version": 1,
+  "spec_module": "Challenge",
+  "theorems": [
+    {
+      "name": "BurcroffAntipower.burcroff_k5_exact_of_unsat",
+      "statement": "BurcroffAntipower.Unsat (BurcroffAntipower.burcroffCNF 55 5 5) → (∀ (α : ℕ), 2 ≤ α → BurcroffAntipower.IsExactThreshold α 5 5 55) ∧ BurcroffAntipower.IsExactThresholdAny 5 5 55",
+      "statement_sha256": "6cc1cf85e7a8c4522b8cde219cf25220b73d917d8db9a8359775d21f21f67fab"
+    },
+    {
+      "name": "BurcroffAntipower.burcroff_threshold_sandwich_from",
+      "statement": "∀ {α₀ k r M : ℕ}, 1 ≤ M → BurcroffAntipower.ExistsAvoiding α₀ (M - 1) k r → ¬BurcroffAntipower.ExistsAvoidingAny M k r → (∀ (α : ℕ), α₀ ≤ α → BurcroffAntipower.IsExactThreshold α k r M) ∧ BurcroffAntipower.IsExactThresholdAny k r M",
+      "statement_sha256": "1a2918a064bd65f07bec169e21cd5bd9d54fedd4e8937336e9285a79a55b10ee"
+    },
+    {
+      "name": "BurcroffAntipower.cor_lower_unconditional",
+      "statement": "(∀ (α : ℕ), 2 ≤ α → 92 ≤ BurcroffAntipower.burcroffN α 6 6) ∧ 92 ≤ BurcroffAntipower.burcroffNAny 6 6 ∧ (∀ (α : ℕ), 3 ≤ α → 21 ≤ BurcroffAntipower.burcroffN α 3 4) ∧ 21 ≤ BurcroffAntipower.burcroffNAny 3 4",
+      "statement_sha256": "85dd47ec358ec7a7f1f5a07fb7474e8bceb76e462d9a01cdc75ec2453397c479"
+    },
+    {
+      "name": "BurcroffAntipower.exact_2_2",
+      "statement": "(∀ (α : ℕ), 2 ≤ α → BurcroffAntipower.IsExactThreshold α 2 2 2) ∧ BurcroffAntipower.IsExactThresholdAny 2 2 2",
+      "statement_sha256": "b30f8340793cf0fd6f27c584b6d178957ada5fc3db77f62f50e52485ae7fe415"
+    },
+    {
+      "name": "BurcroffAntipower.exact_2_3",
+      "statement": "(∀ (α : ℕ), 2 ≤ α → BurcroffAntipower.IsExactThreshold α 2 3 4) ∧ BurcroffAntipower.IsExactThresholdAny 2 3 4",
+      "statement_sha256": "359d3fbf107f551fdaf2d47d43baed5153ad5924eb6d97c539b42012e706f193"
+    },
+    {
+      "name": "BurcroffAntipower.exact_3_3",
+      "statement": "(∀ (α : ℕ), 2 ≤ α → BurcroffAntipower.IsExactThreshold α 3 3 9) ∧ BurcroffAntipower.IsExactThresholdAny 3 3 9",
+      "statement_sha256": "8b29a973fed6d6bca2cb1846769cdc957b50dc9ab6e04ecbcca26f4e40356eaf"
+    },
+    {
+      "name": "BurcroffAntipower.exact_4_3",
+      "statement": "(∀ (α : ℕ), 2 ≤ α → BurcroffAntipower.IsExactThreshold α 4 3 12) ∧ BurcroffAntipower.IsExactThresholdAny 4 3 12",
+      "statement_sha256": "0241d587f45a0ddca5dc5c7d14cb6776f79f147da4aefe2641dc13ee6191661f"
+    },
+    {
+      "name": "BurcroffAntipower.exact_5_3",
+      "statement": "(∀ (α : ℕ), 2 ≤ α → BurcroffAntipower.IsExactThreshold α 5 3 12) ∧ BurcroffAntipower.IsExactThresholdAny 5 3 12",
+      "statement_sha256": "30cf2e7ebfd4a4ee95bc577c582a054afe4f8fe94964922b7a9e48646e2d9b71"
+    },
+    {
+      "name": "BurcroffAntipower.existsAvoidingAny_iff_rgf",
+      "statement": "∀ {n k r : ℕ}, BurcroffAntipower.ExistsAvoidingAny n k r ↔ ∃ (f : Fin n → ℕ), BurcroffAntipower.IsRGF f ∧ BurcroffAntipower.Avoids k r f",
+      "statement_sha256": "a6c7ccfd582bd3043dcdae41de85c7ed4de8d3be5eba626a32df36f4041f6240"
+    },
+    {
+      "name": "BurcroffAntipower.existsAvoiding_iff_rgf",
+      "statement": "∀ {α n k r : ℕ}, BurcroffAntipower.ExistsAvoiding α n k r ↔ ∃ (f : Fin n → ℕ), BurcroffAntipower.IsRGF f ∧ (∀ (i : Fin n), f i < α) ∧ BurcroffAntipower.Avoids k r f",
+      "statement_sha256": "31b93b3735dca6bece97d5d58e734fd31e360f47d7eab0c5a5bb09ea485fd0b3"
+    },
+    {
+      "name": "BurcroffAntipower.exists_not_existsAvoidingAny",
+      "statement": "∀ {k r : ℕ}, 2 ≤ k → 2 ≤ r → ∃ (N : ℕ), ¬BurcroffAntipower.ExistsAvoidingAny N k r",
+      "statement_sha256": "0c2572f9864f1114c47261e22db6f24915bfe51f69961665470e9d4a3c0e6aa1"
+    },
+    {
+      "name": "BurcroffAntipower.isExactThreshold_one",
+      "statement": "∀ {k r : ℕ}, 1 ≤ k → 2 ≤ r → BurcroffAntipower.IsExactThreshold 1 k r k",
+      "statement_sha256": "83953717ff53e5699485206cdfa9d672f1f84d4f9bca25ba52f987aec6424559"
+    },
+    {
+      "name": "BurcroffAntipower.not_existsAvoidingAny_iff_unsat_burcroffCNF",
+      "statement": "∀ {n k r : ℕ}, 1 ≤ k → 1 ≤ r → (¬BurcroffAntipower.ExistsAvoidingAny n k r ↔ BurcroffAntipower.Unsat (BurcroffAntipower.burcroffCNF n k r))",
+      "statement_sha256": "f0956aad814978feee1abdd5d6f95050d2c738d12579a89bc445c8d31a573c65"
+    },
+    {
+      "name": "BurcroffAntipower.off_diagonal_2_4_refutes_conj",
+      "statement": "BurcroffAntipower.IsExactThreshold 2 2 4 4 ∧ (∀ (α : ℕ), 3 ≤ α → BurcroffAntipower.IsExactThreshold α 2 4 16) ∧ ∀ (α : ℕ), 3 ≤ α → BurcroffAntipower.burcroffN 2 2 4 < BurcroffAntipower.burcroffN α 2 4",
+      "statement_sha256": "b2e1ddb563f060485e5115fb1af0ea978c3f5a767091782296245190f9eebe18"
+    },
+    {
+      "name": "BurcroffAntipower.off_diagonal_3_4_burcroffN_lt",
+      "statement": "BurcroffAntipower.burcroffN 2 3 4 = 19 ∧ (∀ (α : ℕ), 3 ≤ α → 21 ≤ BurcroffAntipower.burcroffN α 3 4) ∧ ∀ (α : ℕ), 3 ≤ α → BurcroffAntipower.burcroffN 2 3 4 < BurcroffAntipower.burcroffN α 3 4",
+      "statement_sha256": "f9f7a3760e100cf765b7d3473b23c34a337c195fc2f7e1bfbff023deeb333e0c"
+    },
+    {
+      "name": "BurcroffAntipower.off_diagonal_3_4_refutes_conj",
+      "statement": "BurcroffAntipower.IsExactThreshold 2 3 4 19 ∧ (∀ (α : ℕ), 3 ≤ α → BurcroffAntipower.ExistsAvoiding α 20 3 4) ∧ ∀ (α : ℕ), 3 ≤ α → ¬BurcroffAntipower.IsExactThreshold α 3 4 19",
+      "statement_sha256": "0b672576743ec7057a8bb6b74de9922d5ec15362816965947e62c160dff94def"
+    },
+    {
+      "name": "BurcroffAntipower.witness_5_5_bin",
+      "statement": "∀ (α : ℕ), 2 ≤ α → BurcroffAntipower.ExistsAvoiding α 54 5 5",
+      "statement_sha256": "7d3a732df79550a1c14f820e2b37762e7c71f575871a60803de80501a8881f8b"
+    },
+    {
+      "name": "BurcroffAntipower.witness_6_5_lower",
+      "statement": "(∃ (w₁ : Fin 55 → ℕ) (w₂ : Fin 55 → ℕ) (w₃ : Fin 55 → ℕ), BurcroffAntipower.IsRGF w₁ ∧ BurcroffAntipower.IsRGF w₂ ∧ BurcroffAntipower.IsRGF w₃ ∧ (∀ (i : Fin 55), w₁ i < 2) ∧ (∀ (i : Fin 55), w₂ i < 2) ∧ (∀ (i : Fin 55), w₃ i < 2) ∧ w₁ ≠ w₂ ∧ w₁ ≠ w₃ ∧ w₂ ≠ w₃ ∧ BurcroffAntipower.Avoids 6 5 w₁ ∧ BurcroffAntipower.Avoids 6 5 w₂ ∧ BurcroffAntipower.Avoids 6 5 w₃) ∧ (∀ (α : ℕ), 2 ≤ α → BurcroffAntipower.ExistsAvoiding α 55 6 5 ∧ 56 ≤ BurcroffAntipower.burcroffN α 6 5) ∧ 56 ≤ BurcroffAntipower.burcroffNAny 6 5",
+      "statement_sha256": "031a17609df059ba92cb2136752b6c3ef45f159ade66ea3767c559ed252addf4"
+    },
+    {
+      "name": "BurcroffAntipower.witness_6_6_P",
+      "statement": "BurcroffAntipower.wit_6_6_bin_91.length = 91 ∧ (∀ x ∈ BurcroffAntipower.wit_6_6_bin_91, x < 2) ∧ BurcroffAntipower.wit_6_6_bin_91.reverse = BurcroffAntipower.wit_6_6_bin_91 ∧ BurcroffAntipower.Avoids 6 6 (BurcroffAntipower.wordOfList BurcroffAntipower.wit_6_6_bin_91) ∧ ∀ (α : ℕ), 2 ≤ α → BurcroffAntipower.ExistsAvoiding α 91 6 6",
+      "statement_sha256": "95140dff7dfb2f7c9a920825c6bcfe40d0b6b623d0cadc0b90ace5bdcc0cfed8"
+    }
+  ]
+}

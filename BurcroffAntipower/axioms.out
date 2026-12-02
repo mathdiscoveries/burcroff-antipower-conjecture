@@ -1,0 +1,195 @@
+'BurcroffAntipower.block_eq_iff' depends on axioms: [Quot.sound]
+'BurcroffAntipower.hasPower_iff_adj' depends on axioms: [propext, Quot.sound]
+'BurcroffAntipower.hasPower_iff_of_eq_iff' depends on axioms: [Quot.sound]
+'BurcroffAntipower.hasAntipower_iff_of_eq_iff' depends on axioms: [Quot.sound]
+'BurcroffAntipower.avoids_iff_of_eq_iff' depends on axioms: [propext, Quot.sound]
+'BurcroffAntipower.avoids_comp_injective' depends on axioms: [propext, Quot.sound]
+'BurcroffAntipower.avoids_subword' depends on axioms: [propext, Quot.sound]
+'BurcroffAntipower.avoids_prefix' depends on axioms: [propext, Quot.sound]
+'BurcroffAntipower.existsAvoiding_of_le' depends on axioms: [propext, Quot.sound]
+'BurcroffAntipower.existsAvoidingAny_of_le' depends on axioms: [propext, Quot.sound]
+'BurcroffAntipower.existsAvoiding_mono_alpha' depends on axioms: [propext, Quot.sound]
+'BurcroffAntipower.existsAvoidingAny_of_existsAvoiding' does not depend on any axioms
+'BurcroffAntipower.isExactThreshold_iff_forall' depends on axioms: [propext, Quot.sound]
+'BurcroffAntipower.isExactThresholdAny_iff_forall' depends on axioms: [propext, Quot.sound]
+'BurcroffAntipower.isExactThreshold_unique' depends on axioms: [propext, Quot.sound]
+'BurcroffAntipower.isExactThresholdAny_unique' depends on axioms: [propext, Quot.sound]
+'BurcroffAntipower.burcroffN_eq_of_isExactThreshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BurcroffAntipower.burcroffNAny_eq_of_isExactThresholdAny' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BurcroffAntipower.le_burcroffN_of_existsAvoiding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BurcroffAntipower.burcroffN_le_of_not_existsAvoiding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BurcroffAntipower.isExactThreshold_one' depends on axioms: [propext, Quot.sound]
+'BurcroffAntipower.exists_word_of_equivRel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BurcroffAntipower.avoidsRel_iff_avoids' depends on axioms: [propext, Quot.sound]
+'BurcroffAntipower.avoids_implies_existsAvoiding_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BurcroffAntipower.existsAvoidingAny_iff_equivRel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BurcroffAntipower.existsAvoidingAny_iff_fin_n' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BurcroffAntipower.exists_rgf_eq_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BurcroffAntipower.rgf_lt_alpha_of_fin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BurcroffAntipower.existsAvoidingAny_iff_rgf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BurcroffAntipower.existsAvoiding_iff_rgf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BurcroffAntipower.burcroff_threshold_sandwich_from' depends on axioms: [propext, Quot.sound]
+'BurcroffAntipower.burcroff_independence_sandwich' depends on axioms: [propext, Quot.sound]
+'BurcroffAntipower.exists_not_existsAvoidingAny' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BurcroffAntipower.exists_not_existsAvoiding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BurcroffAntipower.le_burcroffN_of_existsAvoiding_ge2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BurcroffAntipower.le_burcroffNAny_of_existsAvoidingAny_ge2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BurcroffAntipower.takeEq_eq_true_iff' depends on axioms: [propext, Quot.sound]
+'BurcroffAntipower.takeEq_drop_iff' depends on axioms: [propext, Quot.sound]
+'BurcroffAntipower.hasPowerAt_drop_iff' depends on axioms: [propext, Quot.sound]
+'BurcroffAntipower.blockDistinctFromLater_drop_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BurcroffAntipower.allBlocksDistinct_drop_lt_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BurcroffAntipower.allBlocksDistinct_drop_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BurcroffAntipower.avoidsListGo_eq_true_iff' depends on axioms: [propext, Quot.sound]
+'BurcroffAntipower.avoidsListBool_eq_true_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BurcroffAntipower.existsAvoiding_of_avoidsListBool' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BurcroffAntipower.witness_2_2_bin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BurcroffAntipower.witness_3_3_bin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BurcroffAntipower.witness_4_4_bin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BurcroffAntipower.witness_5_5_bin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BurcroffAntipower.witness_5_5_tern' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BurcroffAntipower.witness_6_6_bin_91' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BurcroffAntipower.witness_6_6_bin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BurcroffAntipower.witness_2_3_bin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BurcroffAntipower.witness_2_4_bin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BurcroffAntipower.witness_2_4_tern' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BurcroffAntipower.witness_4_3_bin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BurcroffAntipower.witness_5_3_bin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BurcroffAntipower.witness_3_4_bin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BurcroffAntipower.witness_3_4_tern' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BurcroffAntipower.witness_3_5_bin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BurcroffAntipower.witness_3_5_tern' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BurcroffAntipower.isRGF_wordOfList_binary' depends on axioms: [propext, Quot.sound]
+'BurcroffAntipower.witness_6_5_bin_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BurcroffAntipower.witness_6_5_bin_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BurcroffAntipower.witness_6_5_bin_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BurcroffAntipower.witness_6_5_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BurcroffAntipower.hasPower_of_matchesRev' depends on axioms: [propext, Quot.sound]
+'BurcroffAntipower.hasAntipower_of_matchesRev' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BurcroffAntipower.not_avoids_of_hasBadSuffixRev' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BurcroffAntipower.checkChoices_eq_true_iff' depends on axioms: [propext, Quot.sound]
+'BurcroffAntipower.lt_branchLim' depends on axioms: [propext, Quot.sound]
+'BurcroffAntipower.refuteFrom_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BurcroffAntipower.refuteAny_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BurcroffAntipower.refuteAlpha_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BurcroffAntipower.not_existsAvoidingAny_2_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BurcroffAntipower.not_existsAvoidingAny_3_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BurcroffAntipower.not_existsAvoidingAny_2_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BurcroffAntipower.not_existsAvoiding_2_4_bin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BurcroffAntipower.not_existsAvoidingAny_2_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BurcroffAntipower.not_existsAvoidingAny_4_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BurcroffAntipower.not_existsAvoidingAny_5_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BurcroffAntipower.not_existsAvoiding_3_4_bin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BurcroffAntipower.exact_2_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BurcroffAntipower.exact_3_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BurcroffAntipower.exact_2_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BurcroffAntipower.exact_2_4_bin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BurcroffAntipower.exact_2_4_ge3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BurcroffAntipower.off_diagonal_2_4_refutes_conj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BurcroffAntipower.exact_4_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BurcroffAntipower.exact_5_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BurcroffAntipower.exact_3_4_bin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BurcroffAntipower.off_diagonal_3_4_refutes_conj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BurcroffAntipower.Lit.negate_negate' does not depend on any axioms
+'BurcroffAntipower.evalLit_negate' depends on axioms: [propext]
+'BurcroffAntipower.evalLit_mapVar' does not depend on any axioms
+'BurcroffAntipower.satisfies_mapCNF_of_comp' depends on axioms: [propext, Quot.sound]
+'BurcroffAntipower.unsat_mapCNF_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BurcroffAntipower.classifyClause_ne_conflict' depends on axioms: [propext]
+'BurcroffAntipower.classifyClause_unit_sound' depends on axioms: [propext]
+'BurcroffAntipower.rupPassGo_sound' depends on axioms: [propext, Quot.sound]
+'BurcroffAntipower.rupLoop_sound' depends on axioms: [propext, Quot.sound]
+'BurcroffAntipower.isRUP_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BurcroffAntipower.checkRUPProof_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BurcroffAntipower.wordEval_eq_true_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BurcroffAntipower.word_satisfies_burcroffCNF' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BurcroffAntipower.not_existsAvoidingAny_of_unsat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BurcroffAntipower.existsAvoidingAny_of_sat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BurcroffAntipower.existsAvoidingAny_iff_sat_burcroffCNF' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BurcroffAntipower.not_existsAvoidingAny_iff_unsat_burcroffCNF' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BurcroffAntipower.rup_check_2_2' depends on axioms: [propext]
+'BurcroffAntipower.not_existsAvoidingAny_2_2_via_rup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BurcroffAntipower.rup_check_4_2_3' depends on axioms: [propext]
+'BurcroffAntipower.not_existsAvoidingAny_2_3_via_rup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BurcroffAntipower.burcroff_k5_exact_of_unsat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BurcroffAntipower.burcroff_k5_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BurcroffAntipower.burcroff_k5_burcroffN' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BurcroffAntipower.burcroff_6_5_exact_of_unsat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BurcroffAntipower.burcroff_k4_exact_of_rup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BurcroffAntipower.burcroff_3_4_ge3_exact_of_rup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BurcroffAntipower.burcroff_3_5_ge3_exact_of_rup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BurcroffAntipower.witness_6_6_P' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BurcroffAntipower.lt_of_isExactThreshold_of_existsAvoiding' depends on axioms: [propext, Quot.sound]
+'BurcroffAntipower.burcroffN_eq_zero_of_forall_existsAvoiding' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BurcroffAntipower.lower_bounds_6_6_3_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BurcroffAntipower.cor_lower_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BurcroffAntipower.off_diagonal_3_4_burcroffN_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BurcroffAntipower.sanity_aababaab_avoids' depends on axioms: [propext]
+'BurcroffAntipower.sanity_aaa_power' depends on axioms: [propext]
+'BurcroffAntipower.sanity_abc_antipower' depends on axioms: [propext]
+'BurcroffAntipower.sanity_aababaaba_fails' depends on axioms: [propext]
+'BurcroffAntipower.witness_5_5_bin_nonvacuous' does not depend on any axioms
+'BurcroffAntipower.exists_not_existsAvoidingAny_nonvacuous' does not depend on any axioms
+'BurcroffAntipower.burcroff_threshold_sandwich_from_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BurcroffAntipower.existsAvoiding_iff_rgf_nonvacuous' does not depend on any axioms
+'BurcroffAntipower.existsAvoidingAny_iff_rgf_nonvacuous' does not depend on any axioms
+'BurcroffAntipower.not_existsAvoidingAny_iff_unsat_burcroffCNF_nonvacuous' depends on axioms: [propext, Quot.sound]
+'BurcroffAntipower.isExactThreshold_one_nonvacuous' depends on axioms: [propext, Quot.sound]
+'BurcroffAntipower.sanity_block_pos' does not depend on any axioms
+'BurcroffAntipower.sanity_block_neg' does not depend on any axioms
+'BurcroffAntipower.sanity_hasPower_pos' depends on axioms: [propext, Quot.sound]
+'BurcroffAntipower.sanity_hasPower_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BurcroffAntipower.sanity_hasAntipower_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BurcroffAntipower.sanity_hasAntipower_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BurcroffAntipower.sanity_avoids_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BurcroffAntipower.sanity_avoids_neg' depends on axioms: [propext, Quot.sound]
+'BurcroffAntipower.sanity_existsAvoiding_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BurcroffAntipower.sanity_existsAvoiding_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BurcroffAntipower.sanity_existsAvoidingAny_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BurcroffAntipower.sanity_existsAvoidingAny_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BurcroffAntipower.sanity_isExactThreshold_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BurcroffAntipower.sanity_isExactThreshold_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BurcroffAntipower.sanity_isExactThresholdAny_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BurcroffAntipower.sanity_isExactThresholdAny_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BurcroffAntipower.sanity_burcroffN_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BurcroffAntipower.sanity_burcroffN_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BurcroffAntipower.sanity_burcroffNAny_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BurcroffAntipower.sanity_burcroffNAny_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BurcroffAntipower.sanity_isRGF_pos' depends on axioms: [propext, Quot.sound]
+'BurcroffAntipower.sanity_isRGF_neg' does not depend on any axioms
+'BurcroffAntipower.sanity_wordOfList_pos' does not depend on any axioms
+'BurcroffAntipower.sanity_wordOfList_neg' does not depend on any axioms
+'BurcroffAntipower.sanity_wit_6_6_bin_91_pos' does not depend on any axioms
+'BurcroffAntipower.sanity_wit_6_6_bin_91_neg' does not depend on any axioms
+'BurcroffAntipower.sanity_lit_pos' does not depend on any axioms
+'BurcroffAntipower.sanity_lit_neg' does not depend on any axioms
+'BurcroffAntipower.sanity_cnf_pos' does not depend on any axioms
+'BurcroffAntipower.sanity_cnf_neg' does not depend on any axioms
+'BurcroffAntipower.sanity_eval_pos' does not depend on any axioms
+'BurcroffAntipower.sanity_eval_neg' does not depend on any axioms
+'BurcroffAntipower.sanity_evalLit_pos' does not depend on any axioms
+'BurcroffAntipower.sanity_evalLit_neg' does not depend on any axioms
+'BurcroffAntipower.sanity_satisfiesClause_pos' depends on axioms: [propext]
+'BurcroffAntipower.sanity_satisfiesClause_neg' does not depend on any axioms
+'BurcroffAntipower.sanity_satisfies_pos' does not depend on any axioms
+'BurcroffAntipower.sanity_satisfies_neg' depends on axioms: [propext]
+'BurcroffAntipower.sanity_unsat_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BurcroffAntipower.sanity_unsat_neg' does not depend on any axioms
+'BurcroffAntipower.sanity_burcroffVar_pos' does not depend on any axioms
+'BurcroffAntipower.sanity_burcroffVar_neg' does not depend on any axioms
+'BurcroffAntipower.sanity_transClauses_pos' does not depend on any axioms
+'BurcroffAntipower.sanity_transClauses_neg' does not depend on any axioms
+'BurcroffAntipower.sanity_powerClauses_pos' does not depend on any axioms
+'BurcroffAntipower.sanity_powerClauses_neg' does not depend on any axioms
+'BurcroffAntipower.sanity_antipowerClausesAt_pos' does not depend on any axioms
+'BurcroffAntipower.sanity_antipowerClausesAt_neg' does not depend on any axioms
+'BurcroffAntipower.sanity_antipowerClauses_pos' does not depend on any axioms
+'BurcroffAntipower.sanity_antipowerClauses_neg' does not depend on any axioms
+'BurcroffAntipower.sanity_burcroffCNF_pos' does not depend on any axioms
+'BurcroffAntipower.sanity_burcroffCNF_neg' does not depend on any axioms
