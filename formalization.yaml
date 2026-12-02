@@ -33,12 +33,12 @@ sources:
   - title: "Burcroff (2018) Antipower Conjecture at k = 5 (N_alpha(5, 5) = 55), Off-Diagonal Alphabet Separation, and Binary Threshold N_2(6, 6) = 92"
     authors:
       - "Tyler B. Hughes"
-    id: "https://mathdiscoveries.org/results/burcroff-antipower-conjecture"
+    id: "https://doi.org/10.5281/zenodo.24735590"
     type: paper
-    location: "https://mathdiscoveries.org/results/burcroff-antipower-conjecture"
+    location: "https://doi.org/10.5281/zenodo.24735590"
     relationship: formalizes
     author_endorsement: participated
-    note: "The companion paper. This Lean 4 + Mathlib package formalizes 3 of 5 main results unconditionally in pure-kernel Lean 4, proves the k = 5 equality (1 of 5) from the externally DRAT/LRAT-certified unsatisfiability of burcroffCNF(55, 5, 5), proves the k = 6 length-91 lower bound unconditionally (the binary exhaustive upper bound and uniqueness remain outside Lean due to compute scale), and upgrades the lower-bound corollary and Fici et al. existence step to unconditional pure-kernel Lean 4. Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+    note: "The companion paper. This Lean 4 + Mathlib package formalizes 3 of 5 main results unconditionally in pure-kernel Lean 4, proves the k = 5 equality (1 of 5) from the externally DRAT/LRAT-certified unsatisfiability of burcroffCNF(55, 5, 5), proves the k = 6 length-91 lower bound unconditionally (the binary exhaustive upper bound and uniqueness remain outside Lean due to compute scale), and upgrades the lower-bound corollary and Fici et al. existence step to unconditional pure-kernel Lean 4. Generated and checked by AI systems. No human mathematician has yet refereed the proof. Companion page: https://mathdiscoveries.org/results/burcroff-antipower-conjecture."
   - title: "(k, lambda)-Anti-Powers and Other Patterns in Words"
     authors:
       - "Amanda Burcroff"
