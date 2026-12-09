@@ -24,11 +24,11 @@ lake build
 
 ## Prior Work and Antecedents
 
-- **Amanda Burcroff**, *"(k, lambda)-Anti-Powers and Other Patterns in Words"* (`doi:10.37236/8032`) — Poses Conjecture 33 (arXiv Conjecture 7.1) that N_alpha(k, k) is independent of alpha >= 2, and establishes the cases k = 3 and k = 4.
-- **Gabriele Fici, Antonio Restivo, Manuel Silva, and Luca Q. Zamboni**, *"Anti-powers in infinite words"* (`doi:10.1016/j.jcta.2018.02.009`) — Introduces antipowers and proves Theorem 14 (finite existence of N(k, r) for k, r >= 2 over any alphabet) and small binary values (2, 2), (2, 3), (3, 3), (4, 3); independently proved in Lean via exists_not_existsAvoidingAny and exact_*.
-- **Lukas Fleischer, Samin Riasat, and Jeffrey Shallit**, *"New Bounds on Antipowers in Words"* (`https://arxiv.org/abs/1912.08147`) — Studies orderly words (restricted growth strings) and records binary thresholds N_2(2, 4) = 4 and N_2(3, 4) = 19.
-- **Samin Riasat**, *"Powers and Anti-Powers in Binary Words"* (`http://hdl.handle.net/10012/14974`) — Records binary values N_2(2, 4) = 4, N_2(3, 4) = 19, N_2(5, 5) = 55, and N_2(6, 5) = 56.
-- **Jeffrey Shallit**, *"Sequence A274543"* (`https://oeis.org/A274543`) — Records binary diagonal values 1, 2, 9, 24, 55 for k <= 5 and the length-8 word aababaab.
+- **Amanda Burcroff**, *"(k, lambda)-Anti-Powers and Other Patterns in Words"* ([arXiv:1807.07945](https://arxiv.org/abs/1807.07945), [doi:10.37236/8032](https://doi.org/10.37236/8032)) — Poses Conjecture 33 (arXiv Conjecture 7.1) that N_alpha(k, k) is independent of alpha >= 2, and establishes the cases k = 3 and k = 4.
+- **Gabriele Fici, Antonio Restivo, Manuel Silva, Luca Q. Zamboni**, *"Anti-powers in infinite words"* ([arXiv:1606.02868](https://arxiv.org/abs/1606.02868), [doi:10.1016/j.jcta.2018.02.009](https://doi.org/10.1016/j.jcta.2018.02.009)) — Introduces antipowers and proves Theorem 14 (finite existence of N(k, r) for k, r >= 2 over any alphabet) and small binary values (2, 2), (2, 3), (3, 3), (4, 3); independently proved in Lean via exists_not_existsAvoidingAny and exact_*.
+- **Lukas Fleischer, Samin Riasat, Jeffrey Shallit**, *"New Bounds on Antipowers in Words"* ([arXiv:1912.08147](https://arxiv.org/abs/1912.08147)) — Studies orderly words (restricted growth strings) and records binary thresholds N_2(2, 4) = 4 and N_2(3, 4) = 19.
+- **Samin Riasat**, *"Powers and Anti-Powers in Binary Words"* ([http://hdl.handle.net/10012/14974](http://hdl.handle.net/10012/14974)) — Records binary values N_2(2, 4) = 4, N_2(3, 4) = 19, N_2(5, 5) = 55, and N_2(6, 5) = 56.
+- **Jeffrey Shallit**, *"Sequence A274543"* ([OEIS A274543](https://oeis.org/A274543)) — Records binary diagonal values 1, 2, 9, 24, 55 for k <= 5 and the length-8 word aababaab.
 
 ## Provenance and Review Status
 

@@ -162,3 +162,5 @@ alignment:
       informal: "N_alpha(5, 3) = 12 for every alpha >= 2, and the alphabet-free threshold is 12."
     - name: "witness_6_5_lower"
       informal: "Proposition 15 lower bound: three distinct binary length-55 restricted growth strings avoid (6, 5), giving ExistsAvoiding alpha 55 6 5 and 56 <= burcroffN alpha 6 5 for all alpha >= 2, and 56 <= burcroffNAny 6 5."
+
+acknowledgements: "Built on Lean 4 and Mathlib; mathematical background and prior work credited to Amanda Burcroff, Gabriele Fici, Lukas Fleischer, and Samin Riasat and cited authors in sources."
