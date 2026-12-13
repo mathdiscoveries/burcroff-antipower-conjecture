@@ -172,14 +172,14 @@
   "spec_file": "Challenge.lean",
   "sanity_file": "BurcroffAntipower/Sanity.lean",
   "source_files": 8,
-  "sources_sha256": "90d830896596572218b4a7ff3e6bcae0c719db1114189a224754f5c4432064d8",
+  "sources_sha256": "85d21ab8a2ab6154bb01928a7900be11110d9bbe83c651d93d47a291714da493",
   "per_file_sha256": {
     "BurcroffAntipower.lean": "cceb9cf8a3c00ae223eb19a6bf2a967e75bdc257f5e1a861e4c162da2270bbec",
     "BurcroffAntipower/Defs.lean": "4b67ce7b01defe4fd0a4fd5c6fb46fb3af93cab31f9da7b207d02fe6af0b4bd6",
     "BurcroffAntipower/ExactSmall.lean": "7d386842594ed61f69ccd00f4506ba629adbb83416d78572ed5330e89986c3f1",
     "BurcroffAntipower/PaperStatements.lean": "72c932c65863166794bf0c0cc59bc5775b477cdd7b4d4df89058b7e89d4b31cb",
     "BurcroffAntipower/SATCert.lean": "ac81f1916de5b3977b62512954e1c9061fbad8be6063b54243f1882ff35be8d2",
-    "BurcroffAntipower/Sanity.lean": "42e1ca56a62349478d782fd28655bfa8b241e6e0cbc25d6cdde8000cabfd4a50",
+    "BurcroffAntipower/Sanity.lean": "0a4323b3969b9372a98122a87b4d309f29484d0278867903e45b1872e392cbca",
     "BurcroffAntipower/Verify.lean": "cafe35c8ad16813e13dee331588b17ce8b07cea3d441649079cc3e3c99b1cd9c",
     "BurcroffAntipower/Witnesses.lean": "b813cebf2b19728fa2c5ea9f2d92090d11b08c12d9d2f5b2a900b6fc5f1f8c6c"
   },
@@ -190,7 +190,7 @@
     "BurcroffAntipower/ExactSmall.lean": "7d386842594ed61f69ccd00f4506ba629adbb83416d78572ed5330e89986c3f1",
     "BurcroffAntipower/PaperStatements.lean": "72c932c65863166794bf0c0cc59bc5775b477cdd7b4d4df89058b7e89d4b31cb",
     "BurcroffAntipower/SATCert.lean": "ac81f1916de5b3977b62512954e1c9061fbad8be6063b54243f1882ff35be8d2",
-    "BurcroffAntipower/Sanity.lean": "42e1ca56a62349478d782fd28655bfa8b241e6e0cbc25d6cdde8000cabfd4a50",
+    "BurcroffAntipower/Sanity.lean": "0a4323b3969b9372a98122a87b4d309f29484d0278867903e45b1872e392cbca",
     "BurcroffAntipower/Witnesses.lean": "b813cebf2b19728fa2c5ea9f2d92090d11b08c12d9d2f5b2a900b6fc5f1f8c6c",
     "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
     "lake-manifest.json": "03177247599974ddf7953b9e0a2bc42a4b792a55bfdee8b49975e2ab4212da54"

@@ -14,10 +14,13 @@ import Mathlib.Tactic
 /-!
 # Hypothesis-Satisfiability Witnesses and Affirmative / Negative Definition Tests
 
-Exercises every public definition and inductive type appearing in `Challenge.lean` with both
-an affirmative and a negative kernel-checked theorem, and supplies exact `∃ …, True`
-hypothesis-satisfiability witnesses (or binder-inhabitation checks where no hypothesis binders
-are present) for every non-cited theorem in `Challenge.lean` carrying leading binders.
+Provides 26 affirmative/negative kernel-checked definition test pairs (52 theorems)
+exercising core definitions and inductive types from `Challenge.lean` (the `Clause` alias
+is exercised through `CNF` and `SatisfiesClause` without a separate pair), together with
+7 exact `∃ …, True` hypothesis-satisfiability or binder-inhabitation witnesses for the
+quantified unconditional compared theorems carrying leading binders (zero-binder theorems
+such as `exact_5_3` and the conditional theorem `burcroff_k5_exact_of_unsat` have no
+separate witness here).
 -/
 
 @[expose] public section

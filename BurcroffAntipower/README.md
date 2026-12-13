@@ -14,8 +14,8 @@ Generated and checked by AI systems. No human mathematician has yet refereed the
 | `BurcroffAntipower/ExactSmall.lean` | Pure-kernel canonical RGF / bounded-alphabet DFS refuter `refuteFrom`, soundness proofs (`refuteAny_sound`, `refuteAlpha_sound`), unconditional exact small thresholds, and unconditional off-diagonal separations at `(2, 4)` and `(3, 4)` |
 | `BurcroffAntipower/SATCert.lean` | Propositional CNF semantics, variable-renaming invariance, verified RUP proof checker (`checkRUPProof`, `checkRUPProof_sound`), exact alphabet-free CNF encoding `burcroffCNF n k r` with both directions of equisatisfiability, kernel-exercised RUP proofs on `(2, 2)` and `(2, 3)`, and the parameterized `k = 5` and `(6, 5)` threshold bridges |
 | `BurcroffAntipower/PaperStatements.lean` | Companion paper statement wrappers (`witness_6_6_P`, `lower_bounds_6_6_3_4`, `cor_lower_unconditional`, `off_diagonal_3_4_burcroffN_lt`) and closed Boolean sanity examples |
-| `BurcroffAntipower/Sanity.lean` | Hypothesis-satisfiability witnesses and affirmative/negative definition tests covering every public symbol in `Challenge.lean` |
-| `BurcroffAntipower/Verify.lean` | `#print axioms` audit over every public theorem and lemma in the library |
+| `BurcroffAntipower/Sanity.lean` | Targeted sanity checks (59 theorems): 7 hypothesis-satisfiability / binder-inhabitation witnesses for the quantified unconditional compared theorems and 26 affirmative/negative definition test pairs (52 theorems) exercising core definitions and inductive types from `Challenge.lean` (`Clause` is exercised through `CNF` and `SatisfiesClause`, and zero-binder or conditional compared theorems such as `exact_5_3` and `burcroff_k5_exact_of_unsat` have no separate tests here) |
+| `BurcroffAntipower/Verify.lean` | `#print axioms` audit over the 189 explicitly listed public theorems and lemmas in `Verify.lean` |
 | `BurcroffAntipower/BARRIERS.md` | Explicit accounting of the three `external_compute_scale` steps outside the pure Lean 4 kernel |
 
 ## Compared Theorem Mapping (`Challenge.lean` / `comparator.json`)

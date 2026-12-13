@@ -2,7 +2,7 @@
   "schema_version": 2,
   "target": "BurcroffAntipower",
   "spec_module": "Challenge",
-  "sources_sha256": "90d830896596572218b4a7ff3e6bcae0c719db1114189a224754f5c4432064d8",
+  "sources_sha256": "85d21ab8a2ab6154bb01928a7900be11110d9bbe83c651d93d47a291714da493",
   "scope": "Challenge.lean compares 19 Lean theorems: 18 unconditional pure-kernel theorems (the k = 5 binary lower-bound witness, the length-91 binary (6, 6) palindrome, the off-diagonal alphabet separations at (2, 4) and (3, 4) including the strict burcroffN separation, the finite existence theorem for k, r >= 2, the unconditional lower bounds at (6, 6) and (3, 4), the threshold sandwich lemma, the bounded and alphabet-free restricted growth string reductions, exact CNF equisatisfiability for k, r >= 1, the unary base case, the exact thresholds (2, 2) = 2, (3, 3) = 9, (2, 3) = 4, (4, 3) = 12, (5, 3) = 12, and the (6, 5) lower bound with three binary length-55 witnesses) plus 1 conditional theorem, burcroff_k5_exact_of_unsat, taking the single cited external_compute_scale hypothesis Unsat (burcroffCNF 55 5 5). Two further claims, thm_k6 (N_2(6, 6) = 92 upper bound and uniqueness of P) and prop_k65_upper (N_alpha(6, 5) = 56 upper bound and uniqueness), are documented external_compute_scale exhaustive-search claims outside Lean whose lower-bound halves are Lean-proved.",
   "external_hypotheses": [
     {
