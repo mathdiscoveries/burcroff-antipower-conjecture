@@ -837,8 +837,10 @@ theorem burcroff_k5_exact_of_unsat
     (not_existsAvoidingAny_of_unsat (by omega) (by omega) h_unsat_55)
 
 /-- **Headline Burcroff Conjecture 7.1 (`k = 5`, RUP-certificate form)**:
-given a RUP proof accepted by `checkRUPProof` for `burcroffCNF 55 5 5` (discharged externally
-by a verified DRAT/LRAT certificate), for EVERY alphabet size `α ≥ 2`, `N_α(5, 5) = 55`. -/
+given a RUP proof accepted by Lean's `checkRUPProof` for `burcroffCNF 55 5 5`, for EVERY
+alphabet size `α ≥ 2`, `N_α(5, 5) = 55`. Note: the companion external CaDiCaL/DRAT-trim/lrat-check
+certificate verifies unsatisfiability of `burcroffCNF 55 5 5` externally rather than executing
+Lean's `checkRUPProof` on the 240,400-lemma LRAT proof (see `BARRIERS.md`). -/
 theorem burcroff_k5_exact
     (h_rup_55 : ∃ proof, checkRUPProof (burcroffCNF 55 5 5) proof = true) :
     (∀ α : ℕ, 2 ≤ α → IsExactThreshold α 5 5 55) ∧ IsExactThresholdAny 5 5 55 := by

@@ -1,10 +1,7 @@
 {
   "status": "PASS",
-  "mode": "full_kernel_build",
-  "pure_init_fast_path": false,
   "verify_file": "BurcroffAntipower/Verify.lean",
-  "declarations_verified": 189,
-  "axioms_stdout_sha256": "d58ed3a751e7603cfcda9a337b8e955082eda6457519a19fb308c74e090916f4",
+  "print_axioms_statements": 189,
   "kernel_bound": true,
   "spec_footguns": [
     {
@@ -155,8 +152,6 @@
       "different": 0,
       "unformalized": 2
     },
-    "g11_summary": "19 of 21 claims exact in Lean",
-    "auditors_count": 1,
     "errors": [],
     "unformalized_claims": [
       {
@@ -173,7 +168,1042 @@
       }
     ]
   },
-  "fidelity_evidence_sha256": "19141cc30e71b894abfe332c0e3235e868de26c6b25cda3d909139be7868cf56",
+  "target": "BurcroffAntipower",
+  "spec_file": "Challenge.lean",
+  "sanity_file": "BurcroffAntipower/Sanity.lean",
+  "source_files": 8,
+  "sources_sha256": "ee59da21b489884e8143cc3f89cac10ec650e55d4c4e60d8f63adea277d4c75d",
+  "per_file_sha256": {
+    "BurcroffAntipower.lean": "cceb9cf8a3c00ae223eb19a6bf2a967e75bdc257f5e1a861e4c162da2270bbec",
+    "BurcroffAntipower/Defs.lean": "4b67ce7b01defe4fd0a4fd5c6fb46fb3af93cab31f9da7b207d02fe6af0b4bd6",
+    "BurcroffAntipower/ExactSmall.lean": "16f622b17a841a6d03cfb5e96327b3e7e7339a2f1fce5c9fcb8384e23ba21c7c",
+    "BurcroffAntipower/PaperStatements.lean": "72c932c65863166794bf0c0cc59bc5775b477cdd7b4d4df89058b7e89d4b31cb",
+    "BurcroffAntipower/SATCert.lean": "2444cfd36e1cbc7c4df3b1dd71c7eff476d72def25e1becf40e6d2f0f033b527",
+    "BurcroffAntipower/Sanity.lean": "b5dd660c088fdb928f8866ddf9404ab0cd19b6fc8325092a3fb29fd9c3523a1c",
+    "BurcroffAntipower/Verify.lean": "cafe35c8ad16813e13dee331588b17ce8b07cea3d441649079cc3e3c99b1cd9c",
+    "BurcroffAntipower/Witnesses.lean": "7c5ca49c9a2074a458ac01c0ef0d84285677aad862d8a6b463114000aef07af2"
+  },
+  "inputs_sha256": {
+    "BurcroffAntipower/Verify.lean": "cafe35c8ad16813e13dee331588b17ce8b07cea3d441649079cc3e3c99b1cd9c",
+    "BurcroffAntipower.lean": "cceb9cf8a3c00ae223eb19a6bf2a967e75bdc257f5e1a861e4c162da2270bbec",
+    "BurcroffAntipower/Defs.lean": "4b67ce7b01defe4fd0a4fd5c6fb46fb3af93cab31f9da7b207d02fe6af0b4bd6",
+    "BurcroffAntipower/ExactSmall.lean": "16f622b17a841a6d03cfb5e96327b3e7e7339a2f1fce5c9fcb8384e23ba21c7c",
+    "BurcroffAntipower/PaperStatements.lean": "72c932c65863166794bf0c0cc59bc5775b477cdd7b4d4df89058b7e89d4b31cb",
+    "BurcroffAntipower/SATCert.lean": "2444cfd36e1cbc7c4df3b1dd71c7eff476d72def25e1becf40e6d2f0f033b527",
+    "BurcroffAntipower/Sanity.lean": "b5dd660c088fdb928f8866ddf9404ab0cd19b6fc8325092a3fb29fd9c3523a1c",
+    "BurcroffAntipower/Witnesses.lean": "7c5ca49c9a2074a458ac01c0ef0d84285677aad862d8a6b463114000aef07af2",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+    "lake-manifest.json": "03177247599974ddf7953b9e0a2bc42a4b792a55bfdee8b49975e2ab4212da54"
+  },
+  "per_file_code_signatures": {
+    "BurcroffAntipower.lean": {
+      "code_sha256": "52363c890d19623d0c3626ae3a6495cedfa62fd1d78cc75ababa17631a2eb8c1",
+      "code_lines": 7,
+      "doc_slots": [],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "BurcroffAntipower/Defs.lean": {
+      "code_sha256": "f741d9da55ef20e3b6c012d7e727a5084985e91f768b6ac32ff21acafaf3d66f",
+      "code_lines": 665,
+      "doc_slots": [
+        [
+          7,
+          false,
+          "mod_doc"
+        ],
+        [
+          10,
+          false,
+          "decl_doc"
+        ],
+        [
+          21,
+          false,
+          "decl_doc"
+        ],
+        [
+          24,
+          false,
+          "decl_doc"
+        ],
+        [
+          27,
+          false,
+          "decl_doc"
+        ],
+        [
+          34,
+          false,
+          "decl_doc"
+        ],
+        [
+          109,
+          false,
+          "decl_doc"
+        ],
+        [
+          116,
+          false,
+          "decl_doc"
+        ],
+        [
+          127,
+          false,
+          "decl_doc"
+        ],
+        [
+          133,
+          false,
+          "decl_doc"
+        ],
+        [
+          137,
+          false,
+          "decl_doc"
+        ],
+        [
+          155,
+          false,
+          "decl_doc"
+        ],
+        [
+          165,
+          false,
+          "decl_doc"
+        ],
+        [
+          167,
+          false,
+          "decl_doc"
+        ],
+        [
+          169,
+          false,
+          "decl_doc"
+        ],
+        [
+          173,
+          false,
+          "decl_doc"
+        ],
+        [
+          177,
+          false,
+          "decl_doc"
+        ],
+        [
+          182,
+          false,
+          "decl_doc"
+        ],
+        [
+          186,
+          false,
+          "decl_doc"
+        ],
+        [
+          188,
+          false,
+          "decl_doc"
+        ],
+        [
+          190,
+          false,
+          "decl_doc"
+        ],
+        [
+          199,
+          false,
+          "decl_doc"
+        ],
+        [
+          208,
+          false,
+          "decl_doc"
+        ],
+        [
+          216,
+          false,
+          "decl_doc"
+        ],
+        [
+          224,
+          false,
+          "decl_doc"
+        ],
+        [
+          226,
+          false,
+          "decl_doc"
+        ],
+        [
+          256,
+          false,
+          "decl_doc"
+        ],
+        [
+          275,
+          false,
+          "decl_doc"
+        ],
+        [
+          288,
+          false,
+          "decl_doc"
+        ],
+        [
+          291,
+          false,
+          "decl_doc"
+        ],
+        [
+          294,
+          false,
+          "decl_doc"
+        ],
+        [
+          296,
+          false,
+          "decl_doc"
+        ],
+        [
+          339,
+          false,
+          "decl_doc"
+        ],
+        [
+          345,
+          false,
+          "decl_doc"
+        ],
+        [
+          356,
+          false,
+          "decl_doc"
+        ],
+        [
+          364,
+          false,
+          "decl_doc"
+        ],
+        [
+          366,
+          false,
+          "decl_doc"
+        ],
+        [
+          455,
+          false,
+          "decl_doc"
+        ],
+        [
+          478,
+          false,
+          "decl_doc"
+        ],
+        [
+          486,
+          false,
+          "decl_doc"
+        ],
+        [
+          500,
+          false,
+          "decl_doc"
+        ],
+        [
+          508,
+          false,
+          "decl_doc"
+        ],
+        [
+          516,
+          false,
+          "decl_doc"
+        ],
+        [
+          650,
+          false,
+          "decl_doc"
+        ],
+        [
+          654,
+          false,
+          "decl_doc"
+        ],
+        [
+          657,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "BurcroffAntipower/ExactSmall.lean": {
+      "code_sha256": "21160fa4c07b5af77e8e5898a2fdb1c701d42ce0421b7d7773f514fcccefc246",
+      "code_lines": 392,
+      "doc_slots": [
+        [
+          3,
+          false,
+          "mod_doc"
+        ],
+        [
+          6,
+          false,
+          "decl_doc"
+        ],
+        [
+          9,
+          false,
+          "decl_doc"
+        ],
+        [
+          11,
+          false,
+          "decl_doc"
+        ],
+        [
+          13,
+          false,
+          "decl_doc"
+        ],
+        [
+          69,
+          false,
+          "decl_doc"
+        ],
+        [
+          121,
+          false,
+          "decl_doc"
+        ],
+        [
+          148,
+          false,
+          "decl_doc"
+        ],
+        [
+          165,
+          false,
+          "decl_doc"
+        ],
+        [
+          169,
+          false,
+          "decl_doc"
+        ],
+        [
+          180,
+          false,
+          "decl_doc"
+        ],
+        [
+          190,
+          false,
+          "decl_doc"
+        ],
+        [
+          288,
+          false,
+          "decl_doc"
+        ],
+        [
+          312,
+          false,
+          "decl_doc"
+        ],
+        [
+          338,
+          false,
+          "mod_doc"
+        ],
+        [
+          354,
+          false,
+          "mod_doc"
+        ],
+        [
+          354,
+          false,
+          "decl_doc"
+        ],
+        [
+          357,
+          false,
+          "decl_doc"
+        ],
+        [
+          360,
+          false,
+          "decl_doc"
+        ],
+        [
+          363,
+          false,
+          "decl_doc"
+        ],
+        [
+          365,
+          false,
+          "decl_doc"
+        ],
+        [
+          368,
+          false,
+          "decl_doc"
+        ],
+        [
+          376,
+          false,
+          "decl_doc"
+        ],
+        [
+          379,
+          false,
+          "decl_doc"
+        ],
+        [
+          382,
+          false,
+          "decl_doc"
+        ],
+        [
+          384,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "BurcroffAntipower/PaperStatements.lean": {
+      "code_sha256": "2085f915240e9af08d1425cf992a025ef0878f1c5e6fbc4795e3783be6f408f0",
+      "code_lines": 64,
+      "doc_slots": [
+        [
+          3,
+          false,
+          "mod_doc"
+        ],
+        [
+          6,
+          false,
+          "decl_doc"
+        ],
+        [
+          14,
+          false,
+          "decl_doc"
+        ],
+        [
+          17,
+          false,
+          "decl_doc"
+        ],
+        [
+          24,
+          false,
+          "decl_doc"
+        ],
+        [
+          41,
+          false,
+          "decl_doc"
+        ],
+        [
+          50,
+          false,
+          "decl_doc"
+        ],
+        [
+          58,
+          false,
+          "mod_doc"
+        ],
+        [
+          58,
+          false,
+          "decl_doc"
+        ],
+        [
+          59,
+          false,
+          "decl_doc"
+        ],
+        [
+          60,
+          false,
+          "decl_doc"
+        ],
+        [
+          61,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "BurcroffAntipower/SATCert.lean": {
+      "code_sha256": "985dc4dd6efdf5aa1435f6cde871d2014ab3c5a7b033229e61c1e5f7b85276f1",
+      "code_lines": 724,
+      "doc_slots": [
+        [
+          3,
+          false,
+          "mod_doc"
+        ],
+        [
+          6,
+          false,
+          "decl_doc"
+        ],
+        [
+          10,
+          false,
+          "decl_doc"
+        ],
+        [
+          15,
+          false,
+          "decl_doc"
+        ],
+        [
+          18,
+          false,
+          "decl_doc"
+        ],
+        [
+          19,
+          false,
+          "decl_doc"
+        ],
+        [
+          20,
+          false,
+          "decl_doc"
+        ],
+        [
+          21,
+          false,
+          "decl_doc"
+        ],
+        [
+          29,
+          false,
+          "decl_doc"
+        ],
+        [
+          31,
+          false,
+          "decl_doc"
+        ],
+        [
+          33,
+          false,
+          "decl_doc"
+        ],
+        [
+          35,
+          false,
+          "decl_doc"
+        ],
+        [
+          49,
+          false,
+          "decl_doc"
+        ],
+        [
+          70,
+          false,
+          "decl_doc"
+        ],
+        [
+          75,
+          false,
+          "decl_doc"
+        ],
+        [
+          136,
+          false,
+          "decl_doc"
+        ],
+        [
+          140,
+          false,
+          "decl_doc"
+        ],
+        [
+          192,
+          false,
+          "decl_doc"
+        ],
+        [
+          218,
+          false,
+          "decl_doc"
+        ],
+        [
+          220,
+          false,
+          "decl_doc"
+        ],
+        [
+          224,
+          false,
+          "decl_doc"
+        ],
+        [
+          252,
+          false,
+          "decl_doc"
+        ],
+        [
+          259,
+          false,
+          "decl_doc"
+        ],
+        [
+          287,
+          false,
+          "decl_doc"
+        ],
+        [
+          291,
+          false,
+          "decl_doc"
+        ],
+        [
+          302,
+          false,
+          "decl_doc"
+        ],
+        [
+          308,
+          false,
+          "decl_doc"
+        ],
+        [
+          321,
+          false,
+          "decl_doc"
+        ],
+        [
+          326,
+          false,
+          "decl_doc"
+        ],
+        [
+          328,
+          false,
+          "decl_doc"
+        ],
+        [
+          346,
+          false,
+          "decl_doc"
+        ],
+        [
+          486,
+          false,
+          "decl_doc"
+        ],
+        [
+          490,
+          false,
+          "decl_doc"
+        ],
+        [
+          655,
+          false,
+          "decl_doc"
+        ],
+        [
+          659,
+          false,
+          "decl_doc"
+        ],
+        [
+          667,
+          false,
+          "decl_doc"
+        ],
+        [
+          669,
+          false,
+          "decl_doc"
+        ],
+        [
+          672,
+          false,
+          "decl_doc"
+        ],
+        [
+          675,
+          false,
+          "decl_doc"
+        ],
+        [
+          680,
+          false,
+          "decl_doc"
+        ],
+        [
+          685,
+          false,
+          "decl_doc"
+        ],
+        [
+          690,
+          false,
+          "decl_doc"
+        ],
+        [
+          696,
+          false,
+          "decl_doc"
+        ],
+        [
+          701,
+          false,
+          "decl_doc"
+        ],
+        [
+          708,
+          false,
+          "decl_doc"
+        ],
+        [
+          715,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "BurcroffAntipower/Sanity.lean": {
+      "code_sha256": "c4b5049fcc021a7f771455551e744f21c78eeafd1919fa91fc0d7d813d778547",
+      "code_lines": 130,
+      "doc_slots": [
+        [
+          4,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "BurcroffAntipower/Verify.lean": {
+      "code_sha256": "74e1035789ed8843195ce2e6922fb17659f1bfda87661739c11ea7717ff57fbe",
+      "code_lines": 191,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "BurcroffAntipower/Witnesses.lean": {
+      "code_sha256": "95cf013d8c416695ae0611b31229281f2a97424b8a2da0b9ddde3337a00dde88",
+      "code_lines": 550,
+      "doc_slots": [
+        [
+          3,
+          false,
+          "mod_doc"
+        ],
+        [
+          6,
+          false,
+          "decl_doc"
+        ],
+        [
+          8,
+          false,
+          "decl_doc"
+        ],
+        [
+          65,
+          false,
+          "decl_doc"
+        ],
+        [
+          138,
+          false,
+          "decl_doc"
+        ],
+        [
+          192,
+          false,
+          "decl_doc"
+        ],
+        [
+          269,
+          false,
+          "decl_doc"
+        ],
+        [
+          271,
+          false,
+          "decl_doc"
+        ],
+        [
+          273,
+          false,
+          "decl_doc"
+        ],
+        [
+          279,
+          false,
+          "decl_doc"
+        ],
+        [
+          305,
+          false,
+          "decl_doc"
+        ],
+        [
+          365,
+          false,
+          "decl_doc"
+        ],
+        [
+          382,
+          false,
+          "mod_doc"
+        ],
+        [
+          382,
+          false,
+          "decl_doc"
+        ],
+        [
+          383,
+          false,
+          "decl_doc"
+        ],
+        [
+          384,
+          false,
+          "decl_doc"
+        ],
+        [
+          386,
+          false,
+          "decl_doc"
+        ],
+        [
+          390,
+          false,
+          "decl_doc"
+        ],
+        [
+          394,
+          false,
+          "decl_doc"
+        ],
+        [
+          400,
+          false,
+          "mod_doc"
+        ],
+        [
+          400,
+          false,
+          "decl_doc"
+        ],
+        [
+          401,
+          false,
+          "decl_doc"
+        ],
+        [
+          402,
+          false,
+          "decl_doc"
+        ],
+        [
+          403,
+          false,
+          "decl_doc"
+        ],
+        [
+          404,
+          false,
+          "decl_doc"
+        ],
+        [
+          405,
+          false,
+          "decl_doc"
+        ],
+        [
+          406,
+          false,
+          "decl_doc"
+        ],
+        [
+          409,
+          false,
+          "decl_doc"
+        ],
+        [
+          412,
+          false,
+          "mod_doc"
+        ],
+        [
+          421,
+          false,
+          "decl_doc"
+        ],
+        [
+          424,
+          false,
+          "decl_doc"
+        ],
+        [
+          429,
+          false,
+          "decl_doc"
+        ],
+        [
+          433,
+          false,
+          "decl_doc"
+        ],
+        [
+          453,
+          false,
+          "decl_doc"
+        ],
+        [
+          462,
+          false,
+          "decl_doc"
+        ],
+        [
+          466,
+          false,
+          "decl_doc"
+        ],
+        [
+          470,
+          false,
+          "decl_doc"
+        ],
+        [
+          474,
+          false,
+          "decl_doc"
+        ],
+        [
+          498,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    }
+  },
+  "config_sha256": {
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+    "lake-manifest.json": "03177247599974ddf7953b9e0a2bc42a4b792a55bfdee8b49975e2ab4212da54",
+    "lakefile.toml": "ac64fbcba7d330939b21575ef83888dcf6663e0d310df5f3e8ab5b100fa84e0d"
+  },
+  "allow_native_decide": false,
+  "audit": {
+    "ok": true
+  },
+  "sanity": {
+    "ok": true,
+    "file": "Sanity.lean",
+    "spec_file": "Challenge.lean",
+    "theorems": [
+      "BurcroffAntipower.witness_5_5_bin_nonvacuous",
+      "BurcroffAntipower.exists_not_existsAvoidingAny_nonvacuous",
+      "BurcroffAntipower.burcroff_threshold_sandwich_from_nonvacuous",
+      "BurcroffAntipower.existsAvoiding_iff_rgf_nonvacuous",
+      "BurcroffAntipower.existsAvoidingAny_iff_rgf_nonvacuous",
+      "BurcroffAntipower.not_existsAvoidingAny_iff_unsat_burcroffCNF_nonvacuous",
+      "BurcroffAntipower.isExactThreshold_one_nonvacuous",
+      "BurcroffAntipower.sanity_block_pos",
+      "BurcroffAntipower.sanity_block_neg",
+      "BurcroffAntipower.sanity_hasPower_pos",
+      "BurcroffAntipower.sanity_hasPower_neg",
+      "BurcroffAntipower.sanity_hasAntipower_pos",
+      "BurcroffAntipower.sanity_hasAntipower_neg",
+      "BurcroffAntipower.sanity_avoids_pos",
+      "BurcroffAntipower.sanity_avoids_neg",
+      "BurcroffAntipower.sanity_existsAvoiding_pos",
+      "BurcroffAntipower.sanity_existsAvoiding_neg",
+      "BurcroffAntipower.sanity_existsAvoidingAny_pos",
+      "BurcroffAntipower.sanity_existsAvoidingAny_neg",
+      "BurcroffAntipower.sanity_isExactThreshold_pos",
+      "BurcroffAntipower.sanity_isExactThreshold_neg",
+      "BurcroffAntipower.sanity_isExactThresholdAny_pos",
+      "BurcroffAntipower.sanity_isExactThresholdAny_neg",
+      "BurcroffAntipower.sanity_burcroffN_pos",
+      "BurcroffAntipower.sanity_burcroffN_neg",
+      "BurcroffAntipower.sanity_burcroffNAny_pos",
+      "BurcroffAntipower.sanity_burcroffNAny_neg",
+      "BurcroffAntipower.sanity_isRGF_pos",
+      "BurcroffAntipower.sanity_isRGF_neg",
+      "BurcroffAntipower.sanity_wordOfList_pos",
+      "BurcroffAntipower.sanity_wordOfList_neg",
+      "BurcroffAntipower.sanity_wit_6_6_bin_91_pos",
+      "BurcroffAntipower.sanity_wit_6_6_bin_91_neg",
+      "BurcroffAntipower.sanity_lit_pos",
+      "BurcroffAntipower.sanity_lit_neg",
+      "BurcroffAntipower.sanity_cnf_pos",
+      "BurcroffAntipower.sanity_cnf_neg",
+      "BurcroffAntipower.sanity_eval_pos",
+      "BurcroffAntipower.sanity_eval_neg",
+      "BurcroffAntipower.sanity_evalLit_pos",
+      "BurcroffAntipower.sanity_evalLit_neg",
+      "BurcroffAntipower.sanity_satisfiesClause_pos",
+      "BurcroffAntipower.sanity_satisfiesClause_neg",
+      "BurcroffAntipower.sanity_satisfies_pos",
+      "BurcroffAntipower.sanity_satisfies_neg",
+      "BurcroffAntipower.sanity_unsat_pos",
+      "BurcroffAntipower.sanity_unsat_neg",
+      "BurcroffAntipower.sanity_burcroffVar_pos",
+      "BurcroffAntipower.sanity_burcroffVar_neg",
+      "BurcroffAntipower.sanity_transClauses_pos",
+      "BurcroffAntipower.sanity_transClauses_neg",
+      "BurcroffAntipower.sanity_powerClauses_pos",
+      "BurcroffAntipower.sanity_powerClauses_neg",
+      "BurcroffAntipower.sanity_antipowerClausesAt_pos",
+      "BurcroffAntipower.sanity_antipowerClausesAt_neg",
+      "BurcroffAntipower.sanity_antipowerClauses_pos",
+      "BurcroffAntipower.sanity_antipowerClauses_neg",
+      "BurcroffAntipower.sanity_burcroffCNF_pos",
+      "BurcroffAntipower.sanity_burcroffCNF_neg"
+    ],
+    "nonvacuous_witnesses": 7,
+    "positive_tests": 26,
+    "negative_tests": 26,
+    "errors": []
+  },
+  "declarations_verified": 189,
+  "axioms_stdout_sha256": "d58ed3a751e7603cfcda9a337b8e955082eda6457519a19fb308c74e090916f4",
   "kernel_audit": {
     "ok": true,
     "theorem_types": {
@@ -518,8 +1548,7 @@
     ],
     "custom_definition_count": 147,
     "spec_comparator_checked": 54,
-    "spec_mismatches": [],
-    "stderr_tail": ""
+    "spec_mismatches": []
   },
   "kernel_fidelity": {
     "ok": true,
@@ -1504,8 +2533,6 @@
         "statement": "¬BurcroffAntipower.IsExactThreshold 2 2 2 3"
       }
     ],
-    "bridges": [],
-    "packet_sha256": "8e4369a409295744f8c44261438a07b94215a2ac61cd5a5c1876185ff2994d81",
     "cited_hypotheses": [
       "BurcroffAntipower.Unsat"
     ],
@@ -1515,1044 +2542,11 @@
       ]
     }
   },
-  "target": "BurcroffAntipower",
-  "spec_file": "Challenge.lean",
-  "blind_spec_file": null,
-  "sanity_file": "BurcroffAntipower/Sanity.lean",
-  "source_doc": "/work/build/burcroff-antipower-conjecture/lean/sources/claims.md",
-  "source_files": 8,
-  "sources_sha256": "cb98c5c72edfe9bc231056cc90ff2321ca3622028eb2ba512470f2b8f1112fff",
-  "per_file_sha256": {
-    "BurcroffAntipower.lean": "cceb9cf8a3c00ae223eb19a6bf2a967e75bdc257f5e1a861e4c162da2270bbec",
-    "BurcroffAntipower/Defs.lean": "4b67ce7b01defe4fd0a4fd5c6fb46fb3af93cab31f9da7b207d02fe6af0b4bd6",
-    "BurcroffAntipower/ExactSmall.lean": "16f622b17a841a6d03cfb5e96327b3e7e7339a2f1fce5c9fcb8384e23ba21c7c",
-    "BurcroffAntipower/PaperStatements.lean": "72c932c65863166794bf0c0cc59bc5775b477cdd7b4d4df89058b7e89d4b31cb",
-    "BurcroffAntipower/SATCert.lean": "da4e9f257d2b74dae89aa9994ebda83045cd19e24bf7c90f53efca81f1224cc0",
-    "BurcroffAntipower/Sanity.lean": "b5dd660c088fdb928f8866ddf9404ab0cd19b6fc8325092a3fb29fd9c3523a1c",
-    "BurcroffAntipower/Verify.lean": "cafe35c8ad16813e13dee331588b17ce8b07cea3d441649079cc3e3c99b1cd9c",
-    "BurcroffAntipower/Witnesses.lean": "7c5ca49c9a2074a458ac01c0ef0d84285677aad862d8a6b463114000aef07af2"
-  },
-  "inputs_sha256": {
-    "BurcroffAntipower/Verify.lean": "cafe35c8ad16813e13dee331588b17ce8b07cea3d441649079cc3e3c99b1cd9c",
-    "BurcroffAntipower.lean": "cceb9cf8a3c00ae223eb19a6bf2a967e75bdc257f5e1a861e4c162da2270bbec",
-    "BurcroffAntipower/Defs.lean": "4b67ce7b01defe4fd0a4fd5c6fb46fb3af93cab31f9da7b207d02fe6af0b4bd6",
-    "BurcroffAntipower/ExactSmall.lean": "16f622b17a841a6d03cfb5e96327b3e7e7339a2f1fce5c9fcb8384e23ba21c7c",
-    "BurcroffAntipower/PaperStatements.lean": "72c932c65863166794bf0c0cc59bc5775b477cdd7b4d4df89058b7e89d4b31cb",
-    "BurcroffAntipower/SATCert.lean": "da4e9f257d2b74dae89aa9994ebda83045cd19e24bf7c90f53efca81f1224cc0",
-    "BurcroffAntipower/Sanity.lean": "b5dd660c088fdb928f8866ddf9404ab0cd19b6fc8325092a3fb29fd9c3523a1c",
-    "BurcroffAntipower/Witnesses.lean": "7c5ca49c9a2074a458ac01c0ef0d84285677aad862d8a6b463114000aef07af2",
-    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
-    "lake-manifest.json": "132aae51f967c878edccc61716c0089a3dbbdf8e573777e57c615f7a9b9b2de8"
-  },
-  "per_file_code_signatures": {
-    "BurcroffAntipower.lean": {
-      "code_sha256": "52363c890d19623d0c3626ae3a6495cedfa62fd1d78cc75ababa17631a2eb8c1",
-      "code_lines": 7,
-      "doc_slots": [],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "BurcroffAntipower/Defs.lean": {
-      "code_sha256": "f741d9da55ef20e3b6c012d7e727a5084985e91f768b6ac32ff21acafaf3d66f",
-      "code_lines": 665,
-      "doc_slots": [
-        [
-          7,
-          false,
-          "mod_doc"
-        ],
-        [
-          10,
-          false,
-          "decl_doc"
-        ],
-        [
-          21,
-          false,
-          "decl_doc"
-        ],
-        [
-          24,
-          false,
-          "decl_doc"
-        ],
-        [
-          27,
-          false,
-          "decl_doc"
-        ],
-        [
-          34,
-          false,
-          "decl_doc"
-        ],
-        [
-          109,
-          false,
-          "decl_doc"
-        ],
-        [
-          116,
-          false,
-          "decl_doc"
-        ],
-        [
-          127,
-          false,
-          "decl_doc"
-        ],
-        [
-          133,
-          false,
-          "decl_doc"
-        ],
-        [
-          137,
-          false,
-          "decl_doc"
-        ],
-        [
-          155,
-          false,
-          "decl_doc"
-        ],
-        [
-          165,
-          false,
-          "decl_doc"
-        ],
-        [
-          167,
-          false,
-          "decl_doc"
-        ],
-        [
-          169,
-          false,
-          "decl_doc"
-        ],
-        [
-          173,
-          false,
-          "decl_doc"
-        ],
-        [
-          177,
-          false,
-          "decl_doc"
-        ],
-        [
-          182,
-          false,
-          "decl_doc"
-        ],
-        [
-          186,
-          false,
-          "decl_doc"
-        ],
-        [
-          188,
-          false,
-          "decl_doc"
-        ],
-        [
-          190,
-          false,
-          "decl_doc"
-        ],
-        [
-          199,
-          false,
-          "decl_doc"
-        ],
-        [
-          208,
-          false,
-          "decl_doc"
-        ],
-        [
-          216,
-          false,
-          "decl_doc"
-        ],
-        [
-          224,
-          false,
-          "decl_doc"
-        ],
-        [
-          226,
-          false,
-          "decl_doc"
-        ],
-        [
-          256,
-          false,
-          "decl_doc"
-        ],
-        [
-          275,
-          false,
-          "decl_doc"
-        ],
-        [
-          288,
-          false,
-          "decl_doc"
-        ],
-        [
-          291,
-          false,
-          "decl_doc"
-        ],
-        [
-          294,
-          false,
-          "decl_doc"
-        ],
-        [
-          296,
-          false,
-          "decl_doc"
-        ],
-        [
-          339,
-          false,
-          "decl_doc"
-        ],
-        [
-          345,
-          false,
-          "decl_doc"
-        ],
-        [
-          356,
-          false,
-          "decl_doc"
-        ],
-        [
-          364,
-          false,
-          "decl_doc"
-        ],
-        [
-          366,
-          false,
-          "decl_doc"
-        ],
-        [
-          455,
-          false,
-          "decl_doc"
-        ],
-        [
-          478,
-          false,
-          "decl_doc"
-        ],
-        [
-          486,
-          false,
-          "decl_doc"
-        ],
-        [
-          500,
-          false,
-          "decl_doc"
-        ],
-        [
-          508,
-          false,
-          "decl_doc"
-        ],
-        [
-          516,
-          false,
-          "decl_doc"
-        ],
-        [
-          650,
-          false,
-          "decl_doc"
-        ],
-        [
-          654,
-          false,
-          "decl_doc"
-        ],
-        [
-          657,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "BurcroffAntipower/ExactSmall.lean": {
-      "code_sha256": "21160fa4c07b5af77e8e5898a2fdb1c701d42ce0421b7d7773f514fcccefc246",
-      "code_lines": 392,
-      "doc_slots": [
-        [
-          3,
-          false,
-          "mod_doc"
-        ],
-        [
-          6,
-          false,
-          "decl_doc"
-        ],
-        [
-          9,
-          false,
-          "decl_doc"
-        ],
-        [
-          11,
-          false,
-          "decl_doc"
-        ],
-        [
-          13,
-          false,
-          "decl_doc"
-        ],
-        [
-          69,
-          false,
-          "decl_doc"
-        ],
-        [
-          121,
-          false,
-          "decl_doc"
-        ],
-        [
-          148,
-          false,
-          "decl_doc"
-        ],
-        [
-          165,
-          false,
-          "decl_doc"
-        ],
-        [
-          169,
-          false,
-          "decl_doc"
-        ],
-        [
-          180,
-          false,
-          "decl_doc"
-        ],
-        [
-          190,
-          false,
-          "decl_doc"
-        ],
-        [
-          288,
-          false,
-          "decl_doc"
-        ],
-        [
-          312,
-          false,
-          "decl_doc"
-        ],
-        [
-          338,
-          false,
-          "mod_doc"
-        ],
-        [
-          354,
-          false,
-          "mod_doc"
-        ],
-        [
-          354,
-          false,
-          "decl_doc"
-        ],
-        [
-          357,
-          false,
-          "decl_doc"
-        ],
-        [
-          360,
-          false,
-          "decl_doc"
-        ],
-        [
-          363,
-          false,
-          "decl_doc"
-        ],
-        [
-          365,
-          false,
-          "decl_doc"
-        ],
-        [
-          368,
-          false,
-          "decl_doc"
-        ],
-        [
-          376,
-          false,
-          "decl_doc"
-        ],
-        [
-          379,
-          false,
-          "decl_doc"
-        ],
-        [
-          382,
-          false,
-          "decl_doc"
-        ],
-        [
-          384,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "BurcroffAntipower/PaperStatements.lean": {
-      "code_sha256": "2085f915240e9af08d1425cf992a025ef0878f1c5e6fbc4795e3783be6f408f0",
-      "code_lines": 64,
-      "doc_slots": [
-        [
-          3,
-          false,
-          "mod_doc"
-        ],
-        [
-          6,
-          false,
-          "decl_doc"
-        ],
-        [
-          14,
-          false,
-          "decl_doc"
-        ],
-        [
-          17,
-          false,
-          "decl_doc"
-        ],
-        [
-          24,
-          false,
-          "decl_doc"
-        ],
-        [
-          41,
-          false,
-          "decl_doc"
-        ],
-        [
-          50,
-          false,
-          "decl_doc"
-        ],
-        [
-          58,
-          false,
-          "mod_doc"
-        ],
-        [
-          58,
-          false,
-          "decl_doc"
-        ],
-        [
-          59,
-          false,
-          "decl_doc"
-        ],
-        [
-          60,
-          false,
-          "decl_doc"
-        ],
-        [
-          61,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "BurcroffAntipower/SATCert.lean": {
-      "code_sha256": "985dc4dd6efdf5aa1435f6cde871d2014ab3c5a7b033229e61c1e5f7b85276f1",
-      "code_lines": 724,
-      "doc_slots": [
-        [
-          3,
-          false,
-          "mod_doc"
-        ],
-        [
-          6,
-          false,
-          "decl_doc"
-        ],
-        [
-          10,
-          false,
-          "decl_doc"
-        ],
-        [
-          15,
-          false,
-          "decl_doc"
-        ],
-        [
-          18,
-          false,
-          "decl_doc"
-        ],
-        [
-          19,
-          false,
-          "decl_doc"
-        ],
-        [
-          20,
-          false,
-          "decl_doc"
-        ],
-        [
-          21,
-          false,
-          "decl_doc"
-        ],
-        [
-          29,
-          false,
-          "decl_doc"
-        ],
-        [
-          31,
-          false,
-          "decl_doc"
-        ],
-        [
-          33,
-          false,
-          "decl_doc"
-        ],
-        [
-          35,
-          false,
-          "decl_doc"
-        ],
-        [
-          49,
-          false,
-          "decl_doc"
-        ],
-        [
-          70,
-          false,
-          "decl_doc"
-        ],
-        [
-          75,
-          false,
-          "decl_doc"
-        ],
-        [
-          136,
-          false,
-          "decl_doc"
-        ],
-        [
-          140,
-          false,
-          "decl_doc"
-        ],
-        [
-          192,
-          false,
-          "decl_doc"
-        ],
-        [
-          218,
-          false,
-          "decl_doc"
-        ],
-        [
-          220,
-          false,
-          "decl_doc"
-        ],
-        [
-          224,
-          false,
-          "decl_doc"
-        ],
-        [
-          252,
-          false,
-          "decl_doc"
-        ],
-        [
-          259,
-          false,
-          "decl_doc"
-        ],
-        [
-          287,
-          false,
-          "decl_doc"
-        ],
-        [
-          291,
-          false,
-          "decl_doc"
-        ],
-        [
-          302,
-          false,
-          "decl_doc"
-        ],
-        [
-          308,
-          false,
-          "decl_doc"
-        ],
-        [
-          321,
-          false,
-          "decl_doc"
-        ],
-        [
-          326,
-          false,
-          "decl_doc"
-        ],
-        [
-          328,
-          false,
-          "decl_doc"
-        ],
-        [
-          346,
-          false,
-          "decl_doc"
-        ],
-        [
-          486,
-          false,
-          "decl_doc"
-        ],
-        [
-          490,
-          false,
-          "decl_doc"
-        ],
-        [
-          655,
-          false,
-          "decl_doc"
-        ],
-        [
-          659,
-          false,
-          "decl_doc"
-        ],
-        [
-          667,
-          false,
-          "decl_doc"
-        ],
-        [
-          669,
-          false,
-          "decl_doc"
-        ],
-        [
-          672,
-          false,
-          "decl_doc"
-        ],
-        [
-          675,
-          false,
-          "decl_doc"
-        ],
-        [
-          680,
-          false,
-          "decl_doc"
-        ],
-        [
-          685,
-          false,
-          "decl_doc"
-        ],
-        [
-          690,
-          false,
-          "decl_doc"
-        ],
-        [
-          696,
-          false,
-          "decl_doc"
-        ],
-        [
-          701,
-          false,
-          "decl_doc"
-        ],
-        [
-          708,
-          false,
-          "decl_doc"
-        ],
-        [
-          715,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "BurcroffAntipower/Sanity.lean": {
-      "code_sha256": "c4b5049fcc021a7f771455551e744f21c78eeafd1919fa91fc0d7d813d778547",
-      "code_lines": 130,
-      "doc_slots": [
-        [
-          4,
-          false,
-          "mod_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "BurcroffAntipower/Verify.lean": {
-      "code_sha256": "74e1035789ed8843195ce2e6922fb17659f1bfda87661739c11ea7717ff57fbe",
-      "code_lines": 191,
-      "doc_slots": [
-        [
-          2,
-          false,
-          "mod_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "BurcroffAntipower/Witnesses.lean": {
-      "code_sha256": "95cf013d8c416695ae0611b31229281f2a97424b8a2da0b9ddde3337a00dde88",
-      "code_lines": 550,
-      "doc_slots": [
-        [
-          3,
-          false,
-          "mod_doc"
-        ],
-        [
-          6,
-          false,
-          "decl_doc"
-        ],
-        [
-          8,
-          false,
-          "decl_doc"
-        ],
-        [
-          65,
-          false,
-          "decl_doc"
-        ],
-        [
-          138,
-          false,
-          "decl_doc"
-        ],
-        [
-          192,
-          false,
-          "decl_doc"
-        ],
-        [
-          269,
-          false,
-          "decl_doc"
-        ],
-        [
-          271,
-          false,
-          "decl_doc"
-        ],
-        [
-          273,
-          false,
-          "decl_doc"
-        ],
-        [
-          279,
-          false,
-          "decl_doc"
-        ],
-        [
-          305,
-          false,
-          "decl_doc"
-        ],
-        [
-          365,
-          false,
-          "decl_doc"
-        ],
-        [
-          382,
-          false,
-          "mod_doc"
-        ],
-        [
-          382,
-          false,
-          "decl_doc"
-        ],
-        [
-          383,
-          false,
-          "decl_doc"
-        ],
-        [
-          384,
-          false,
-          "decl_doc"
-        ],
-        [
-          386,
-          false,
-          "decl_doc"
-        ],
-        [
-          390,
-          false,
-          "decl_doc"
-        ],
-        [
-          394,
-          false,
-          "decl_doc"
-        ],
-        [
-          400,
-          false,
-          "mod_doc"
-        ],
-        [
-          400,
-          false,
-          "decl_doc"
-        ],
-        [
-          401,
-          false,
-          "decl_doc"
-        ],
-        [
-          402,
-          false,
-          "decl_doc"
-        ],
-        [
-          403,
-          false,
-          "decl_doc"
-        ],
-        [
-          404,
-          false,
-          "decl_doc"
-        ],
-        [
-          405,
-          false,
-          "decl_doc"
-        ],
-        [
-          406,
-          false,
-          "decl_doc"
-        ],
-        [
-          409,
-          false,
-          "decl_doc"
-        ],
-        [
-          412,
-          false,
-          "mod_doc"
-        ],
-        [
-          421,
-          false,
-          "decl_doc"
-        ],
-        [
-          424,
-          false,
-          "decl_doc"
-        ],
-        [
-          429,
-          false,
-          "decl_doc"
-        ],
-        [
-          433,
-          false,
-          "decl_doc"
-        ],
-        [
-          453,
-          false,
-          "decl_doc"
-        ],
-        [
-          462,
-          false,
-          "decl_doc"
-        ],
-        [
-          466,
-          false,
-          "decl_doc"
-        ],
-        [
-          470,
-          false,
-          "decl_doc"
-        ],
-        [
-          474,
-          false,
-          "decl_doc"
-        ],
-        [
-          498,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
+  "reader_copy_rewrites": {
+    "lake-manifest.json": {
+      "source_sha256": "132aae51f967c878edccc61716c0089a3dbbdf8e573777e57c615f7a9b9b2de8",
+      "reader_sha256": "03177247599974ddf7953b9e0a2bc42a4b792a55bfdee8b49975e2ab4212da54",
+      "reason": "manifest-name-sync"
     }
-  },
-  "config_sha256": {
-    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
-    "lake-manifest.json": "132aae51f967c878edccc61716c0089a3dbbdf8e573777e57c615f7a9b9b2de8",
-    "lakefile.toml": "ac64fbcba7d330939b21575ef83888dcf6663e0d310df5f3e8ab5b100fa84e0d"
-  },
-  "allow_native_decide": false,
-  "fidelity_mode": true,
-  "fidelity_graded": true,
-  "audit": {
-    "ok": true,
-    "file": "audit.md"
-  },
-  "sanity": {
-    "ok": true,
-    "file": "Sanity.lean",
-    "spec_file": "Challenge.lean",
-    "theorems": [
-      "BurcroffAntipower.witness_5_5_bin_nonvacuous",
-      "BurcroffAntipower.exists_not_existsAvoidingAny_nonvacuous",
-      "BurcroffAntipower.burcroff_threshold_sandwich_from_nonvacuous",
-      "BurcroffAntipower.existsAvoiding_iff_rgf_nonvacuous",
-      "BurcroffAntipower.existsAvoidingAny_iff_rgf_nonvacuous",
-      "BurcroffAntipower.not_existsAvoidingAny_iff_unsat_burcroffCNF_nonvacuous",
-      "BurcroffAntipower.isExactThreshold_one_nonvacuous",
-      "BurcroffAntipower.sanity_block_pos",
-      "BurcroffAntipower.sanity_block_neg",
-      "BurcroffAntipower.sanity_hasPower_pos",
-      "BurcroffAntipower.sanity_hasPower_neg",
-      "BurcroffAntipower.sanity_hasAntipower_pos",
-      "BurcroffAntipower.sanity_hasAntipower_neg",
-      "BurcroffAntipower.sanity_avoids_pos",
-      "BurcroffAntipower.sanity_avoids_neg",
-      "BurcroffAntipower.sanity_existsAvoiding_pos",
-      "BurcroffAntipower.sanity_existsAvoiding_neg",
-      "BurcroffAntipower.sanity_existsAvoidingAny_pos",
-      "BurcroffAntipower.sanity_existsAvoidingAny_neg",
-      "BurcroffAntipower.sanity_isExactThreshold_pos",
-      "BurcroffAntipower.sanity_isExactThreshold_neg",
-      "BurcroffAntipower.sanity_isExactThresholdAny_pos",
-      "BurcroffAntipower.sanity_isExactThresholdAny_neg",
-      "BurcroffAntipower.sanity_burcroffN_pos",
-      "BurcroffAntipower.sanity_burcroffN_neg",
-      "BurcroffAntipower.sanity_burcroffNAny_pos",
-      "BurcroffAntipower.sanity_burcroffNAny_neg",
-      "BurcroffAntipower.sanity_isRGF_pos",
-      "BurcroffAntipower.sanity_isRGF_neg",
-      "BurcroffAntipower.sanity_wordOfList_pos",
-      "BurcroffAntipower.sanity_wordOfList_neg",
-      "BurcroffAntipower.sanity_wit_6_6_bin_91_pos",
-      "BurcroffAntipower.sanity_wit_6_6_bin_91_neg",
-      "BurcroffAntipower.sanity_lit_pos",
-      "BurcroffAntipower.sanity_lit_neg",
-      "BurcroffAntipower.sanity_cnf_pos",
-      "BurcroffAntipower.sanity_cnf_neg",
-      "BurcroffAntipower.sanity_eval_pos",
-      "BurcroffAntipower.sanity_eval_neg",
-      "BurcroffAntipower.sanity_evalLit_pos",
-      "BurcroffAntipower.sanity_evalLit_neg",
-      "BurcroffAntipower.sanity_satisfiesClause_pos",
-      "BurcroffAntipower.sanity_satisfiesClause_neg",
-      "BurcroffAntipower.sanity_satisfies_pos",
-      "BurcroffAntipower.sanity_satisfies_neg",
-      "BurcroffAntipower.sanity_unsat_pos",
-      "BurcroffAntipower.sanity_unsat_neg",
-      "BurcroffAntipower.sanity_burcroffVar_pos",
-      "BurcroffAntipower.sanity_burcroffVar_neg",
-      "BurcroffAntipower.sanity_transClauses_pos",
-      "BurcroffAntipower.sanity_transClauses_neg",
-      "BurcroffAntipower.sanity_powerClauses_pos",
-      "BurcroffAntipower.sanity_powerClauses_neg",
-      "BurcroffAntipower.sanity_antipowerClausesAt_pos",
-      "BurcroffAntipower.sanity_antipowerClausesAt_neg",
-      "BurcroffAntipower.sanity_antipowerClauses_pos",
-      "BurcroffAntipower.sanity_antipowerClauses_neg",
-      "BurcroffAntipower.sanity_burcroffCNF_pos",
-      "BurcroffAntipower.sanity_burcroffCNF_neg"
-    ],
-    "nonvacuous_witnesses": 7,
-    "positive_tests": 26,
-    "negative_tests": 26,
-    "errors": []
-  },
-  "blind_spec": null
+  }
 }

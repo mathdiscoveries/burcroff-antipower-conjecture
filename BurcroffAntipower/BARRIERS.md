@@ -1,10 +1,12 @@
 # Claims Outside the Pure Lean 4 Kernel, with Their Barriers
 
-Every compared theorem in `Challenge.lean` (19 theorems) is proved in Lean 4 + Mathlib with
-zero `sorry`, zero `native_decide`, and standard axioms (`propext`, `Classical.choice`,
-`Quot.sound`) only. Eighteen of the 19 compared theorems are 100% unconditional in the pure
-Lean 4 kernel. One compared theorem (`burcroff_k5_exact_of_unsat`) takes one explicit SAT
-unsatisfiability hypothesis, and two companion exhaustive-search upper bounds/uniqueness
+All 19 compared theorems are proved in `Solution.lean` and its imported `BurcroffAntipower`
+library modules in Lean 4 + Mathlib with zero `sorry`, zero `native_decide`, and standard
+axioms (`propext`, `Classical.choice`, `Quot.sound`) only (`Challenge.lean` intentionally
+contains 19 `sorry` specification placeholders checked against `Solution.lean` under the
+Palomar Comparator interface). Eighteen of the 19 compared theorems are 100% unconditional in
+the pure Lean 4 kernel. One compared theorem (`burcroff_k5_exact_of_unsat`) takes one explicit
+SAT unsatisfiability hypothesis, and two companion exhaustive-search upper bounds/uniqueness
 claims have their lower bounds proved in Lean 4 while their upper bounds remain outside the
 kernel due to compute scale.
 
@@ -25,7 +27,7 @@ kernel due to compute scale.
 - **Irreducible compute scale:** `burcroffCNF 55 5 5` has `4,345` variables and `90,937`
   clauses. CaDiCaL 3.1.0 produces a DRAT proof with `440,961` added clauses; DRAT-trim
   verifies it in `203.9 s` (`s VERIFIED`, `0` RAT lemmas) and emits a core LRAT proof with
-  `240,400` added clauses, independently verified by `lrat-check` in `18.98 s` (`c VERIFIED`).
+`240,400` added clauses, verified by `lrat-check` in `18.98 s` (`c VERIFIED`).
   The equivalent alphabet-free restricted growth string search tree has `146,833,637` nonempty
   nodes (`32.4 s` in parallel C). Replaying `240,400` core LRAT/RUP lemmas over `90,937`
   clauses (or traversing `146.8M` RGF nodes) inside the pure Lean 4 kernel without
