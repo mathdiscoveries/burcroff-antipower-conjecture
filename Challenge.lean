@@ -115,7 +115,9 @@ def Satisfies {V : Type} (σ : Eval V) (F : CNF V) : Prop :=
 def Unsat {V : Type} (F : CNF V) : Prop :=
   ∀ σ : Eval V, ¬ Satisfies σ F
 
-/-- Variables of the alphabet-free CNF encoding `burcroffCNF`. -/
+/-- Variables of the alphabet-free CNF encoding `burcroffCNF`: position-equality variables
+`eq p q` and equal-pair selector flags `beq s m a b` (whose truth forces block `a` to equal
+block `b`). -/
 inductive BurcroffVar : Type
   | eq (p q : ℕ) : BurcroffVar
   | beq (s m a b : ℕ) : BurcroffVar
@@ -142,7 +144,8 @@ def powerClauses (n k : ℕ) : CNF BurcroffVar :=
       (List.range ((k - 1) * m)).map fun t =>
         .neg (.eq (s + t) (s + t + m))
 
-/-- Tseitin block-equality clauses and no-`r`-antipower disjunction at `(s, m)`. -/
+/-- Equal-pair selector implication clauses (`beq s m a b → block a = block b`) and
+no-`r`-antipower disjunction at `(s, m)`. -/
 def antipowerClausesAt (r s m : ℕ) : CNF BurcroffVar :=
   let tseitin : CNF BurcroffVar :=
     (List.range r).flatMap fun a =>
@@ -168,8 +171,8 @@ def antipowerClauses (n r : ℕ) : CNF BurcroffVar :=
 def burcroffCNF (n k r : ℕ) : CNF BurcroffVar :=
   transClauses n ++ powerClauses n k ++ antipowerClauses n r
 
-/-- Burcroff Conjecture at `k = 5`: given `Unsat (burcroffCNF 55 5 5)`, `N_α(5, 5) = 55`
-for every `α ≥ 2` and the alphabet-free threshold is `55`. -/
+/-- Conditional Burcroff Conjecture at `k = 5`: assuming `Unsat (burcroffCNF 55 5 5)`,
+`N_α(5, 5) = 55` for every `α ≥ 2` and the alphabet-free threshold is `55`. -/
 theorem burcroff_k5_exact_of_unsat
     (h_unsat_55 : Unsat (burcroffCNF 55 5 5)) :
     (∀ α : ℕ, 2 ≤ α → IsExactThreshold α 5 5 55) ∧ IsExactThresholdAny 5 5 55 := by sorry
@@ -177,7 +180,7 @@ theorem burcroff_k5_exact_of_unsat
 /-- Unconditional lower bound at `k = 5`: a binary length-54 word avoids `(5, 5)`. -/
 theorem witness_5_5_bin : ∀ α : ℕ, 2 ≤ α → ExistsAvoiding α 54 5 5 := by sorry
 
-/-- Record binary palindrome `P` of length 91 avoids `(6, 6)` and witnesses length-91
+/-- Binary palindrome `P` of length 91 avoids `(6, 6)` and witnesses length-91
 avoidance for every `α ≥ 2`. -/
 theorem witness_6_6_P :
     wit_6_6_bin_91.length = 91 ∧ (∀ x ∈ wit_6_6_bin_91, x < 2) ∧
@@ -262,8 +265,9 @@ theorem exact_4_3 :
 theorem exact_5_3 :
     (∀ α : ℕ, 2 ≤ α → IsExactThreshold α 5 3 12) ∧ IsExactThresholdAny 5 3 12 := by sorry
 
-/-- Unconditional lower bound and three binary canonical RGF extremal witnesses of length 55
-avoiding `(6, 5)`, yielding `56 ≤ burcroffN α 6 5` (`α ≥ 2`) and `56 ≤ burcroffNAny 6 5`. -/
+/-- Unconditional lower bound and three pairwise distinct binary canonical RGF avoiding
+witnesses of length 55 for `(6, 5)`, yielding `56 ≤ burcroffN α 6 5` (`α ≥ 2`) and
+`56 ≤ burcroffNAny 6 5`. -/
 theorem witness_6_5_lower :
     (∃ w₁ w₂ w₃ : Fin 55 → ℕ,
       IsRGF w₁ ∧ IsRGF w₂ ∧ IsRGF w₃ ∧

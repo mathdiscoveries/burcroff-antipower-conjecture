@@ -6,7 +6,7 @@
     }
   ],
   "title": "Burcroff (2018) Antipower Conjecture at k = 5, Off-Diagonal Alphabet Separations, and k = 6 Lower Bound",
-  "description": "Lean 4 + Mathlib formalization for Burcroff's antipower conjecture at k = 5 (given externally DRAT/LRAT-certified Unsat of burcroffCNF(55, 5, 5)), unconditional off-diagonal alphabet separations at (2, 4) and (3, 4), Fici et al. finite existence, and unconditional lower bounds at (6, 6) and (6, 5) (zero sorry, zero native_decide, standard axioms only). Generated and checked by AI systems. No human mathematician has yet refereed the proof.",
+  "description": "Lean 4 + Mathlib formalization for Burcroff's antipower conjecture at k = 5 (conditional on the explicit unproved hypothesis Unsat (burcroffCNF 55 5 5), for which the companion paper separately reports an external DRAT/LRAT refutation), unconditional off-diagonal alphabet separations at (2, 4) and (3, 4) (alpha >= 3), Fici et al. finite existence (k, r >= 2), and unconditional lower bounds at (6, 6) and (6, 5) (alpha >= 2) (zero sorry in Solution.lean and the BurcroffAntipower implementation library, zero native_decide, standard axioms only; Challenge.lean intentionally holds 19 sorry specification placeholders per the Palomar Comparator interface). Generated and checked by AI systems. No human mathematician has yet refereed the proof.",
   "upload_type": "software",
   "access_right": "open",
   "license": "apache-2.0",

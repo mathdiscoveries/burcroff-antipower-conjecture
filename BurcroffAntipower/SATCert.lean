@@ -20,8 +20,10 @@ Formalizes:
    with an unconditional soundness theorem `checkRUPProof_sound : checkRUPProof F proof = true → Unsat F`.
 3. The **exact alphabet-free CNF encoding** `burcroffCNF n k r`
    (equality variables `eq p q` for `0 ≤ p < q < n`, transitivity clauses, no-`k`-power
-   adjacent-equality clauses, block-equality Tseitin variables `beq s m a b`, and
-   no-`r`-antipower disjunction clauses), together with BOTH directions of equisatisfiability:
+   adjacent-equality clauses, equal-pair selector flags `beq s m a b` (one-sided implication:
+   `beq s m a b = true` forces block `a` to equal block `b`), and
+   no-`r`-antipower disjunction clauses), together with BOTH directions of equisatisfiability
+   (for `k ≥ 1, r ≥ 1`):
    - `word_satisfies_burcroffCNF` & `not_existsAvoidingAny_of_unsat`:
      any avoiding word extends to a satisfying assignment (hence UNSAT implies no avoiding word);
    - `existsAvoidingAny_of_sat`: conversely, any satisfying assignment yields an avoiding
@@ -384,7 +386,9 @@ section BurcroffCNFEncoding
 
 /-- Variables of the alphabet-free CNF encoding:
 - `eq p q` (`p < q`): position `p` and position `q` carry the same letter;
-- `beq s m a b` (`a < b`): at start `s` and block length `m`, block `a` equals block `b`. -/
+- `beq s m a b` (`a < b`): selector flag at start `s` and block length `m` whose truth forces
+  block `a` to equal block `b` (the CNF enforces only the one-sided implication
+  `beq s m a b → block a = block b`, selecting an equal pair). -/
 inductive BurcroffVar : Type
   | eq (p q : ℕ) : BurcroffVar
   | beq (s m a b : ℕ) : BurcroffVar
@@ -412,7 +416,8 @@ def powerClauses (n k : ℕ) : CNF BurcroffVar :=
       (List.range ((k - 1) * m)).map fun t =>
         .neg (.eq (s + t) (s + t + m))
 
-/-- Tseitin clauses for block equality at `(s, m)` and the no-`r`-antipower disjunction clause. -/
+/-- One-sided equal-pair selector implication clauses (`beq s m a b → block a = block b`) and
+the no-`r`-antipower disjunction clause at `(s, m)`. -/
 def antipowerClausesAt (r s m : ℕ) : CNF BurcroffVar :=
   let tseitin : CNF BurcroffVar :=
     (List.range r).flatMap fun a =>
@@ -435,7 +440,8 @@ def antipowerClauses (n r : ℕ) : CNF BurcroffVar :=
       antipowerClausesAt r s m
 
 /-- **Exact Alphabet-Free Burcroff CNF** `burcroffCNF n k r`:
-satisfiable iff there exists a `(k, r)`-avoiding word of length `n` over SOME alphabet. -/
+for `k ≥ 1` and `r ≥ 1`, satisfiable iff there exists a `(k, r)`-avoiding word of length `n`
+over SOME alphabet. -/
 def burcroffCNF (n k r : ℕ) : CNF BurcroffVar :=
   transClauses n ++ powerClauses n k ++ antipowerClauses n r
 
@@ -460,8 +466,8 @@ theorem wordEval_eq_true_iff {n : ℕ} {A : Type*} (w : Fin n → A)
   classical
   simp [wordEval, hp, hq]
 
-/-- **Forward Encoding Soundness**: every `(k, r)`-avoiding word `w : Fin n → A` over ANY
-alphabet extends to a satisfying assignment of `burcroffCNF n k r`. -/
+/-- **Forward Encoding Soundness**: for `k ≥ 1` and `r ≥ 1`, every `(k, r)`-avoiding word
+`w : Fin n → A` over ANY alphabet extends to a satisfying assignment of `burcroffCNF n k r`. -/
 theorem word_satisfies_burcroffCNF {n k r : ℕ} {A : Type*} (hk : 1 ≤ k) (hr : 1 ≤ r)
     (w : Fin n → A) (hw : Avoids k r w) :
     Satisfies (wordEval w) (burcroffCNF n k r) := by
@@ -605,15 +611,16 @@ theorem word_satisfies_burcroffCNF {n k r : ℕ} {A : Type*} (hk : 1 ≤ k) (hr 
       · exact hpair b a hgt hblk.symm
 
 /-- **Unsatisfiability Implies Alphabet-Free Non-Existence**:
-if `burcroffCNF n k r` is unsatisfiable, then NO word of length `n` over ANY alphabet
-avoids `(k, r)`. -/
+for `k ≥ 1` and `r ≥ 1`, if `burcroffCNF n k r` is unsatisfiable, then NO word of length `n`
+over ANY alphabet avoids `(k, r)`. -/
 theorem not_existsAvoidingAny_of_unsat {n k r : ℕ} (hk : 1 ≤ k) (hr : 1 ≤ r)
     (hunsat : Unsat (burcroffCNF n k r)) : ¬ ExistsAvoidingAny n k r := by
   rintro ⟨A, w, hw⟩
   exact hunsat (wordEval w) (word_satisfies_burcroffCNF hk hr w hw)
 
-/-- **Converse Encoding Soundness**: any satisfying assignment of `burcroffCNF n k r`
-induces a `(k, r)`-avoiding equivalence relation on `Fin n` and hence an avoiding word. -/
+/-- **Converse Encoding Soundness**: for `k ≥ 1` and `r ≥ 1`, any satisfying assignment of
+`burcroffCNF n k r` induces a `(k, r)`-avoiding equivalence relation on `Fin n` and hence an
+avoiding word. -/
 theorem existsAvoidingAny_of_sat {n k r : ℕ} (hk : 1 ≤ k) (hr : 1 ≤ r)
     (hsat : ∃ σ : Eval BurcroffVar, Satisfies σ (burcroffCNF n k r)) :
     ExistsAvoidingAny n k r := by
@@ -781,15 +788,16 @@ theorem existsAvoidingAny_of_sat {n k r : ℕ} (hk : 1 ≤ k) (hr : 1 ≤ r)
     · cases hlit
 
 /-- **Exact Equisatisfiability Biconditional**:
-a `(k, r)`-avoiding word of length `n` exists over some alphabet iff `burcroffCNF n k r`
-is satisfiable. -/
+for `k ≥ 1` and `r ≥ 1`, a `(k, r)`-avoiding word of length `n` exists over some alphabet iff
+`burcroffCNF n k r` is satisfiable. -/
 theorem existsAvoidingAny_iff_sat_burcroffCNF {n k r : ℕ} (hk : 1 ≤ k) (hr : 1 ≤ r) :
     ExistsAvoidingAny n k r ↔ ∃ σ : Eval BurcroffVar, Satisfies σ (burcroffCNF n k r) :=
   ⟨fun ⟨_, w, hw⟩ => ⟨wordEval w, word_satisfies_burcroffCNF hk hr w hw⟩,
    existsAvoidingAny_of_sat hk hr⟩
 
 /-- **Exact Unsatisfiability Biconditional**:
-NO word of length `n` over ANY alphabet avoids `(k, r)` iff `burcroffCNF n k r` is UNSAT. -/
+for `k ≥ 1` and `r ≥ 1`, NO word of length `n` over ANY alphabet avoids `(k, r)` iff
+`burcroffCNF n k r` is UNSAT. -/
 theorem not_existsAvoidingAny_iff_unsat_burcroffCNF {n k r : ℕ} (hk : 1 ≤ k) (hr : 1 ≤ r) :
     ¬ ExistsAvoidingAny n k r ↔ Unsat (burcroffCNF n k r) := by
   rw [existsAvoidingAny_iff_sat_burcroffCNF hk hr]
@@ -837,10 +845,11 @@ theorem burcroff_k5_exact_of_unsat
     (not_existsAvoidingAny_of_unsat (by omega) (by omega) h_unsat_55)
 
 /-- **Headline Burcroff Conjecture 7.1 (`k = 5`, RUP-certificate form)**:
-given a RUP proof accepted by Lean's `checkRUPProof` for `burcroffCNF 55 5 5`, for EVERY
-alphabet size `α ≥ 2`, `N_α(5, 5) = 55`. Note: the companion external CaDiCaL/DRAT-trim/lrat-check
-certificate verifies unsatisfiability of `burcroffCNF 55 5 5` externally rather than executing
-Lean's `checkRUPProof` on the 240,400-lemma LRAT proof (see `BARRIERS.md`). -/
+conditional on a RUP proof accepted by Lean's `checkRUPProof` for `burcroffCNF 55 5 5`, for EVERY
+alphabet size `α ≥ 2`, `N_α(5, 5) = 55`. Note: this standalone package does not supply such a
+Lean proof; the companion paper separately reports an external CaDiCaL/DRAT-trim/lrat-check
+refutation rather than executing Lean's `checkRUPProof` on the 240,400-lemma LRAT proof (see
+`BARRIERS.md`). -/
 theorem burcroff_k5_exact
     (h_rup_55 : ∃ proof, checkRUPProof (burcroffCNF 55 5 5) proof = true) :
     (∀ α : ℕ, 2 ≤ α → IsExactThreshold α 5 5 55) ∧ IsExactThresholdAny 5 5 55 := by

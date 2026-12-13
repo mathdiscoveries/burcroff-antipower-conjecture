@@ -31,8 +31,9 @@ All upper bounds in this file are proved **100% unconditionally in the Lean 4 ke
 - **Off-diagonal alphabet-dependent separations (refuting off-diagonal independence)**:
   - `N_2(2, 4) = 4 < 16 = N_α(2, 4)` for all `α ≥ 3` (`exact_2_4_bin`, `exact_2_4_ge3`,
     `off_diagonal_2_4_refutes_conj`)
-  - `N_2(3, 4) = 19 < 21 ≤ N_α(3, 4)` for all `α ≥ 3` (`exact_3_4_bin`,
-    `off_diagonal_3_4_refutes_conj`)
+  - `N_2(3, 4) = 19` and `N_α(3, 4) ≠ 19` (with existence of a length-20 avoiding word) for all
+    `α ≥ 3` (`exact_3_4_bin`, `off_diagonal_3_4_refutes_conj`; strict `burcroffN` separation
+    `19 < 21 ≤ burcroffN α 3 4` is proved in `PaperStatements.lean`)
 -/
 
 @[expose] public section
@@ -50,8 +51,8 @@ def MatchesRev {n : ℕ} (f : Fin n → ℕ) (rev : List ℕ) : Prop :=
 def UsedBound {n : ℕ} (f : Fin n → ℕ) (len used : ℕ) : Prop :=
   ∀ j : Fin n, j.val < len → f j < used
 
-/-- Check whether the reversed prefix `rev` (of length `len`) ends in a `k`-power or
-an `r`-antipower (equivalently, whether `rev` starts with one). -/
+/-- Check whether the original prefix (of length `len`, stored in reverse order as `rev`) ends
+in a `k`-power or an `r`-antipower (equivalently, whether `rev` starts with one). -/
 def hasBadSuffixRev (k r : ℕ) (rev : List ℕ) (len : ℕ) : Bool :=
   !(noPowerAtStart k rev len) || !(noAntipowerAtStart r rev len)
 
@@ -493,9 +494,10 @@ theorem exact_3_4_bin : IsExactThreshold 2 3 4 19 :=
   ⟨by omega, witness_3_4_bin 2 le_rfl, not_existsAvoiding_3_4_bin⟩
 
 /-- **HEADLINE UNCONDITIONAL OFF-DIAGONAL SEPARATION AT `(3, 4)`**:
-`N_2(3, 4) = 19` while for every alphabet size `α ≥ 3` there exists an avoiding word of
-length `20` (`abcbabcbababcbababcb`), unconditionally refuting the off-diagonal analogue of
-Burcroff's alphabet-independence conjecture (`N_2(3, 4) = 19 < 21 ≤ N_α(3, 4)`). -/
+`N_2(3, 4) = 19`, while for every alphabet size `α ≥ 3` there exists a `(3, 4)`-avoiding word
+of length `20` and therefore `¬ IsExactThreshold α 3 4 19` (the compared statement is
+existence-only; this proof instantiates the existence conjunct via `witness_3_4_tern`, which
+verifies the concrete length-20 ternary word `abcbabcbababcbababcb`). -/
 theorem off_diagonal_3_4_refutes_conj :
     IsExactThreshold 2 3 4 19 ∧
     (∀ α : ℕ, 3 ≤ α → ExistsAvoiding α 20 3 4) ∧

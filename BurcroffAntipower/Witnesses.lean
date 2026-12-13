@@ -23,7 +23,7 @@ lower-bound witnesses purely in the Lean 4 kernel (`rfl` / `decide`, ZERO `nativ
   - `(3, 3)`: length 8 (`aababaab`, `N_α(3, 3) ≥ 9`)
   - `(4, 4)`: length 23 (`abbabbababbabbababbabba`, `N_α(4, 4) ≥ 24`)
   - `(5, 5)`: length 54 (`aaabababaaababababaaababababaaabababaaababababaaababab`, `N_α(5, 5) ≥ 55`)
-  - `(5, 5)` ternary witness of length 54 (using all 3 letters, demonstrating zero slack at `k = 5`)
+  - `(5, 5)` ternary witness of length 54 (using all 3 letters, giving `ExistsAvoiding α 54 5 5` for `α ≥ 3`)
   - `(6, 6)`: length 91 binary palindrome (`N_α(6, 6) ≥ 92`, and hence `≥ 91`)
 - Off-diagonal witnesses:
   - `(2, 3)`: binary length 3 (`N_α(2, 3) ≥ 4`)
@@ -31,7 +31,7 @@ lower-bound witnesses purely in the Lean 4 kernel (`rfl` / `decide`, ZERO `nativ
   - `(4, 3)` and `(5, 3)`: binary length 11 (`N_α(4, 3) ≥ 12`, `N_α(5, 3) ≥ 12`)
   - `(3, 4)`: binary length 18 (`N_2(3, 4) ≥ 19`) and ternary length 20 (`N_{≥3}(3, 4) ≥ 21`)
   - `(3, 5)`: binary length 40 (`N_2(3, 5) ≥ 41`) and ternary length 43 (`N_{≥3}(3, 5) ≥ 44`)
-  - `(6, 5)`: all three binary canonical RGF extremal words of length 55 (`N_α(6, 5) ≥ 56`)
+  - `(6, 5)`: three pairwise distinct binary canonical RGF avoiding witnesses of length 55 (`N_α(6, 5) ≥ 56`)
 -/
 
 @[expose] public section
@@ -469,7 +469,7 @@ def wit_5_5_bin : List ℕ :=
    0, 0, 0, 1, 0, 1, 0, 1, 0, 1, 0, 0, 0, 1, 0, 1, 0, 1]
 
 /-- Ternary witness `ababababacababababacabababacababababacababababacababab` of length 54
-avoiding `(5, 5)` and using all three letters `{0, 1, 2}` (zero slack at `k = 5`). -/
+avoiding `(5, 5)` and using all three letters `{0, 1, 2}` (giving `ExistsAvoiding α 54 5 5` for `α ≥ 3`). -/
 def wit_5_5_tern : List ℕ :=
   [0, 1, 0, 1, 0, 1, 0, 1, 0, 2, 0, 1, 0, 1, 0, 1, 0, 1,
    0, 2, 0, 1, 0, 1, 0, 1, 0, 2, 0, 1, 0, 1, 0, 1, 0, 1,
@@ -528,13 +528,15 @@ theorem witness_4_4_bin : ∀ α : ℕ, 2 ≤ α → ExistsAvoiding α 23 4 4 :=
   existsAvoiding_of_avoidsListBool (α := 2) (k := 4) (r := 4) (by omega) (by omega)
     wit_4_4_bin rfl rfl
 
-/-- **Unconditional `k = 5` Lower Bound (`N_α(5, 5) ≥ 55` for all `α ≥ 2`)**. -/
+/-- **Unconditional `k = 5` Lower Bound**: for every `α ≥ 2`, there exists a length-54
+`(5, 5)`-avoiding word over `α` letters (existence-only in the theorem statement; proved using
+the binary witness `wit_5_5_bin`). -/
 theorem witness_5_5_bin : ∀ α : ℕ, 2 ≤ α → ExistsAvoiding α 54 5 5 :=
   existsAvoiding_of_avoidsListBool (α := 2) (k := 5) (r := 5) (by omega) (by omega)
     wit_5_5_bin rfl rfl
 
-/-- **Tightness at `k = 5`**: there is also a length-54 `(5, 5)`-avoiding word genuinely
-using 3 distinct letters (`0`, `1`, `2`), tying the binary record with zero slack. -/
+/-- Existence of a length-54 `(5, 5)`-avoiding word for every `α ≥ 3`, proved using the
+concrete length-54 ternary witness `wit_5_5_tern` containing all 3 letters (`0`, `1`, `2`). -/
 theorem witness_5_5_tern :
     (∀ α : ℕ, 3 ≤ α → ExistsAvoiding α 54 5 5) ∧
     (0 ∈ wit_5_5_tern ∧ 1 ∈ wit_5_5_tern ∧ 2 ∈ wit_5_5_tern) :=
@@ -576,7 +578,8 @@ theorem witness_3_4_bin : ∀ α : ℕ, 2 ≤ α → ExistsAvoiding α 18 3 4 :=
   existsAvoiding_of_avoidsListBool (α := 2) (k := 3) (r := 4) (by omega) (by omega)
     wit_3_4_bin rfl rfl
 
-/-- Ternary length-20 witness `abcbabcbababcbababcb` proving `N_α(3, 4) ≥ 21` for all `α ≥ 3`. -/
+/-- Existence of a length-20 `(3, 4)`-avoiding word for every `α ≥ 3`, proved using the
+concrete length-20 ternary witness `wit_3_4_tern` (`abcbabcbababcbababcb`). -/
 theorem witness_3_4_tern : ∀ α : ℕ, 3 ≤ α → ExistsAvoiding α 20 3 4 :=
   existsAvoiding_of_avoidsListBool (α := 3) (k := 3) (r := 4) (by omega) (by omega)
     wit_3_4_tern rfl rfl
@@ -639,10 +642,10 @@ theorem witness_6_5_bin_3 : ∀ α : ℕ, 2 ≤ α → ExistsAvoiding α 55 6 5 
   existsAvoiding_of_avoidsListBool (α := 2) (k := 6) (r := 5) (by omega) (by omega)
     wit_6_5_bin_3 rfl rfl
 
-/-- Unconditional pure-kernel lower bound and three binary extremal witnesses for `(6, 5)`:
-there are three pairwise distinct binary canonical restricted growth strings of length 55
-avoiding `(6, 5)`, yielding `ExistsAvoiding α 55 6 5` and `56 ≤ burcroffN α 6 5` for every
-`α ≥ 2`, together with `56 ≤ burcroffNAny 6 5`. -/
+/-- Unconditional pure-kernel lower bound and three pairwise distinct binary avoiding witnesses
+for `(6, 5)`: there are three pairwise distinct binary canonical restricted growth strings of
+length 55 avoiding `(6, 5)`, yielding `ExistsAvoiding α 55 6 5` and `56 ≤ burcroffN α 6 5` for
+every `α ≥ 2`, together with `56 ≤ burcroffNAny 6 5`. -/
 theorem witness_6_5_lower :
     (∃ w₁ w₂ w₃ : Fin 55 → ℕ,
       IsRGF w₁ ∧ IsRGF w₂ ∧ IsRGF w₃ ∧

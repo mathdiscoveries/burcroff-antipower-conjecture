@@ -12,11 +12,12 @@ public import BurcroffAntipower.SATCert
 import Mathlib.Tactic
 
 /-!
-# Non-Vacuity Witnesses and Affirmative / Negative Definition Tests
+# Hypothesis-Satisfiability Witnesses and Affirmative / Negative Definition Tests
 
 Exercises every public definition and inductive type appearing in `Challenge.lean` with both
 an affirmative and a negative kernel-checked theorem, and supplies exact `∃ …, True`
-non-vacuity witnesses for every non-cited theorem in `Challenge.lean` carrying leading binders.
+hypothesis-satisfiability witnesses (or binder-inhabitation checks where no hypothesis binders
+are present) for every non-cited theorem in `Challenge.lean` carrying leading binders.
 -/
 
 @[expose] public section

@@ -9,12 +9,12 @@ Lean 4 + Mathlib formalization packaged for the Palomar Registry.
 
 ## Scope and Trust Boundary
 
-This package proves 19 compared theorems in Lean 4 + Mathlib (`zero sorry`, `zero native_decide`, standard axioms `propext`, `Classical.choice`, `Quot.sound` only):
+This package proves 19 compared theorems in `Solution.lean` and the imported `BurcroffAntipower` library in Lean 4 + Mathlib (`zero sorry` in `Solution.lean` and library modules, `zero native_decide`, standard axioms `propext`, `Classical.choice`, `Quot.sound` only; `Challenge.lean` intentionally holds 19 `sorry` specification placeholders per the Palomar Comparator interface):
 
 - **3 of 5 main results** proved unconditionally in pure-kernel Lean 4 (`witness_6_6_P`, `off_diagonal_2_4_refutes_conj`, `off_diagonal_3_4_refutes_conj`, plus the strengthened strict numerical separation `off_diagonal_3_4_burcroffN_lt`).
-- **1 of 5 main results** (`burcroff_k5_exact_of_unsat`, settling `N_alpha(5, 5) = 55` for all `alpha >= 2`) proved in Lean 4 given the single explicit hypothesis `Unsat (burcroffCNF 55 5 5)`, discharged externally by a verified DRAT/LRAT SAT certificate (documented in `BurcroffAntipower/BARRIERS.md`).
+- **1 of 5 main results** (`burcroff_k5_exact_of_unsat`, establishing `N_alpha(5, 5) = 55` for all `alpha >= 2`) proved in Lean 4 **conditionally** on the single explicit unproved hypothesis `Unsat (burcroffCNF 55 5 5)`; the companion paper (Section 4.1) and companion verification archive (`https://mathdiscoveries.org/results/burcroff-antipower-conjecture`) separately report an external CaDiCaL / DRAT-trim / `lrat-check` refutation of that CNF, which is not verified or shipped inside this standalone Lean package (see `BurcroffAntipower/BARRIERS.md`).
 - **1 of 5 main results** (`N_2(6, 6) = 92` and uniqueness of `P`) has its length-91 palindrome lower bound proved unconditionally in pure-kernel Lean 4 (`witness_6_6_P`, `cor_lower_unconditional`), while its binary exhaustive upper bound and uniqueness (960,927,037 binary RGF nodes) remain outside Lean due to compute scale.
-- **Unconditional finite existence and lower bounds:** proves Fici, Restivo, Silva, and Zamboni's arbitrary-alphabet existence theorem (`exists_not_existsAvoidingAny`) inside the Lean 4 kernel, yielding unconditional lower bounds `92 <= burcroffN alpha 6 6`, `21 <= burcroffN alpha 3 4`, and `56 <= burcroffN alpha 6 5` (together with three pairwise distinct binary length-55 avoiding words in `witness_6_5_lower`).
+- **Unconditional finite existence and lower bounds:** proves Fici, Restivo, Silva, and Zamboni's arbitrary-alphabet existence theorem (`exists_not_existsAvoidingAny`, for `k, r >= 2`) inside the Lean 4 kernel, yielding unconditional lower bounds `92 <= burcroffN alpha 6 6` (`alpha >= 2`), `21 <= burcroffN alpha 3 4` (`alpha >= 3`), and `56 <= burcroffN alpha 6 5` (`alpha >= 2`), together with the corresponding alphabet-free bounds on `burcroffNAny` and three pairwise distinct binary length-55 avoiding words in `witness_6_5_lower`.
 
 ## Build and Check
 
@@ -29,7 +29,7 @@ lake build
 - **Lukas Fleischer, Samin Riasat, Jeffrey Shallit**, *"New Bounds on Antipowers in Words"* ([arXiv:1912.08147](https://arxiv.org/abs/1912.08147)) — Studies orderly words (restricted growth strings) and records binary thresholds N_2(2, 4) = 4 and N_2(3, 4) = 19.
 - **Samin Riasat**, *"Powers and Anti-Powers in Binary Words"* ([http://hdl.handle.net/10012/14974](http://hdl.handle.net/10012/14974)) — Records binary values N_2(2, 4) = 4, N_2(3, 4) = 19, N_2(5, 5) = 55, and N_2(6, 5) = 56.
 - **Jeffrey Shallit**, *"Sequence A274543"* ([OEIS A274543](https://oeis.org/A274543)) — Records binary diagonal values 1, 2, 9, 24, 55 for k <= 5 and the length-8 word aababaab.
-- **Luís Cruz-Filipe, Marijn J. H. Heule, Warren A. Hunt Jr., Matt Kaufmann, Peter Schneider-Kamp**, *"Efficient Certified RAT Verification"* ([arXiv:1612.02353](https://arxiv.org/abs/1612.02353), [doi:10.1007/978-3-319-63046-5_14](https://doi.org/10.1007/978-3-319-63046-5_14)) — CADE 26, LNCS 10395 (2017), 220–236. Cited for tool provenance: introduces the LRAT proof format and checker used externally to verify the `burcroffCNF(55, 5, 5)` unsatisfiability certificate.
+- **Luís Cruz-Filipe, Marijn J. H. Heule, Warren A. Hunt Jr., Matt Kaufmann, Peter Schneider-Kamp**, *"Efficient Certified RAT Verification"* ([arXiv:1612.02353](https://arxiv.org/abs/1612.02353), [doi:10.1007/978-3-319-63046-5_14](https://doi.org/10.1007/978-3-319-63046-5_14)) — CADE 26, LNCS 10395 (2017), 220–236. Cited for tool provenance: introduces the LRAT proof format and checker used in the external SAT refutation of `burcroffCNF(55, 5, 5)` reported in the companion paper.
 
 ## Provenance and Review Status
 
