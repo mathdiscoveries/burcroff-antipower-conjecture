@@ -242,12 +242,12 @@
     {
       "kind": "division_operator",
       "declaration": "BurcroffAntipower.antipowerClauses",
-      "justification": "n / r is intended floor division: block lengths m = m0 + 1 for m0 < n / r run over exactly 1 <= m <= floor(n / r), i.e. exactly the m with r * m <= n, matching the h : i + r * m <= n window bound of HasAntipower. r = 0 gives n / 0 = 0 and no clauses, but r = 0 is excluded by 1 <= r in not_existsAvoidingAny_iff_unsat_burcroffCNF, and the only concrete instance is r = 5. Python mirror reproduces 11,946 antipower clauses for (55, 5, 5)."
+      "justification": "n / r is intended floor division: block lengths m = m0 + 1 for m0 < n / r run over exactly 1 <= m <= floor(n / r), i.e. exactly the m with r * m <= n, matching the h : i + r * m <= n window bound of HasAntipower. r = 0 gives n / 0 = 0 and no clauses, but r = 0 is excluded by 1 <= r in not_existsAvoidingAny_iff_unsat_burcroffCNF, and the only concrete instance is r = 5."
     },
     {
       "kind": "nat_truncating_sub",
       "declaration": "BurcroffAntipower.antipowerClauses",
-      "justification": "n - r * m is computed only for m in 1..floor(n / r), where r * m <= n, so it never truncates; s then ranges over 0..n - r * m, exactly the starts with s + r * m <= n. Brute-force equisatisfiability on 45 small instances (n <= 4, r in 1..3) shows no spurious or missing windows."
+      "justification": "n - r * m is computed only for m in 1..floor(n / r), where r * m <= n, so it never truncates; s then ranges over 0..n - r * m, exactly the starts with s + r * m <= n."
     },
     {
       "kind": "junk_value_api",
@@ -267,12 +267,12 @@
     {
       "kind": "division_operator",
       "declaration": "BurcroffAntipower.powerClauses",
-      "justification": "n / k is intended floor division: m = m0 + 1 for m0 < n / k ranges over exactly 1 <= m <= floor(n / k), the block lengths with k * m <= n, matching HasPower. k = 0 (n / 0 = 0, no clauses) is excluded by 1 <= k in not_existsAvoidingAny_iff_unsat_burcroffCNF; the only concrete instance is k = 5. Python mirror reproduces 286 power clauses for (55, 5, 5)."
+      "justification": "n / k is intended floor division: m = m0 + 1 for m0 < n / k ranges over exactly 1 <= m <= floor(n / k), the block lengths with k * m <= n, matching HasPower. k = 0 (n / 0 = 0, no clauses) is excluded by 1 <= k in not_existsAvoidingAny_iff_unsat_burcroffCNF; the only concrete instance is k = 5."
     },
     {
       "kind": "nat_truncating_sub",
       "declaration": "BurcroffAntipower.powerClauses",
-      "justification": "n - k * m is evaluated only for m <= floor(n / k), so k * m <= n and it never truncates; starts s run over 0..n - k * m. The other subtraction k - 1 in range ((k - 1) * m) truncates only at k = 0, where no clauses are generated and which the CNF theorem excludes; at k = 1 it is 0 and yields empty clauses, correctly encoding that every non-empty word contains a 1-power (brute-force check with k = 1 confirms equisatisfiability)."
+      "justification": "n - k * m is evaluated only for m <= floor(n / k), so k * m <= n and it never truncates; starts s run over 0..n - k * m. The other subtraction k - 1 in range ((k - 1) * m) truncates only at k = 0, where no clauses are generated and which the CNF theorem excludes; at k = 1 it is 0 and yields empty clauses, correctly encoding that every non-empty word contains a 1-power."
     }
   ],
   "shipped_source_files": 8

@@ -7,17 +7,17 @@ project:
     Let N_alpha(k, r) be the least length forcing a k-power (k consecutive identical nonempty
     blocks) or an r-antipower (r consecutive pairwise distinct equal-length blocks) over an
     alpha-letter alphabet. Burcroff (2018) conjectured N_alpha(k, k) is independent of alpha >= 2.
-    This Lean 4 + Mathlib formalization proves Fici, Restivo, Silva, and Zamboni's existence
+    This Lean 4 + Mathlib formalization proves Fici–Restivo–Silva–Zamboni's existence
     theorem (k, r >= 2), the restricted growth string reduction, the threshold sandwich, and
     equisatisfiability of burcroffCNF(n, k, r) (k, r >= 1). Conditionally on explicit
-    Unsat (burcroffCNF 55 5 5) (whose external DRAT/LRAT refutation is reported separately in
-    the companion paper), it proves N_alpha(5, 5) = 55 (alpha >= 2). Unconditionally, it
+    Unsat (burcroffCNF 55 5 5) (external DRAT/LRAT refutation reported in the companion
+    paper, not pinned in this repository), it proves N_alpha(5, 5) = 55 (alpha >= 2). Unconditionally, it
     verifies the length-91 binary palindrome giving N_alpha(6, 6) >= 92 (alpha >= 2), proves
     off-diagonal separations N_2(2, 4) = 4 < 16 = N_alpha(2, 4) and N_2(3, 4) = 19 < 21 <=
     N_alpha(3, 4) (alpha >= 3), proves exact small thresholds including N_alpha(3, 3) = 9
     (alpha >= 2), and verifies three distinct binary length-55 avoiding words giving
     N_alpha(6, 5) >= 56 (alpha >= 2).
-    Companion paper and verification archive:
+    Companion paper:
     https://mathdiscoveries.org/results/burcroff-antipower-conjecture
   authors:
     - "Tyler B. Hughes"
@@ -38,7 +38,7 @@ sources:
     location: "https://doi.org/10.5281/zenodo.24735590"
     relationship: formalizes
     author_endorsement: participated
-    note: "The companion paper. This Lean 4 + Mathlib package formalizes 3 of 5 main results unconditionally in pure-kernel Lean 4, proves the k = 5 equality (1 of 5) conditionally on the explicit unproved hypothesis Unsat (burcroffCNF 55 5 5) (an external DRAT/LRAT refutation of that CNF is reported separately in the companion paper and is not verified inside this standalone Lean package), proves the k = 6 length-91 lower bound unconditionally (the binary exhaustive upper bound and uniqueness remain outside Lean due to compute scale), and upgrades the lower-bound corollary and Fici et al. existence step to unconditional pure-kernel Lean 4. Generated and checked by AI systems. No human mathematician has yet refereed the proof. Companion page: https://mathdiscoveries.org/results/burcroff-antipower-conjecture."
+    note: "The companion paper. This Lean 4 + Mathlib package formalizes 3 of 5 main results unconditionally in pure-kernel Lean 4, proves the k = 5 equality (1 of 5) conditionally on the explicit unproved hypothesis Unsat (burcroffCNF 55 5 5) (an external DRAT/LRAT refutation of that CNF is reported separately in the companion paper and is not pinned in this repository), proves the k = 6 length-91 lower bound unconditionally (the binary exhaustive upper bound and uniqueness remain outside Lean due to compute scale), and upgrades the lower-bound corollary and Fici et al. existence step to unconditional pure-kernel Lean 4. Generated and checked by AI systems. No human mathematician has yet refereed the proof. Companion page: https://mathdiscoveries.org/results/burcroff-antipower-conjecture."
   - title: "(k, lambda)-Anti-Powers and Other Patterns in Words"
     authors:
       - "Amanda Burcroff"
@@ -106,7 +106,7 @@ sources:
 related_formalizations: []
 
 status:
-  scope: "Lean 4 + Mathlib formalization (zero sorry in Solution.lean and the BurcroffAntipower implementation library, zero native_decide, standard axioms only; Challenge.lean intentionally holds 19 sorry specification placeholders per the Palomar Comparator interface). Covers 3 of 5 main results unconditionally in pure-kernel Lean 4 (prop_k6_witness, thm_sep24, thm_sep34), 1 of 5 conditionally in Lean 4 on the explicit unproved hypothesis Unsat (burcroffCNF 55 5 5) (burcroff_k5_exact_of_unsat; an external DRAT/LRAT refutation is reported separately in the companion paper), and 1 of 5 with its length-91 lower bound in pure-kernel Lean 4 while its 960,927,037-node binary exhaustive upper bound and uniqueness remain outside Lean due to compute scale. Also proves Fici et al.'s finite existence theorem (k, r >= 2) and the resulting unconditional lower bounds N_alpha(6, 6) >= 92 (alpha >= 2), N_alpha(3, 4) >= 21 (alpha >= 3), and N_alpha(6, 5) >= 56 (alpha >= 2) inside the pure Lean 4 kernel."
+  scope: "Lean 4 + Mathlib formalization (zero sorry in Solution.lean and the BurcroffAntipower implementation library, zero native_decide, standard axioms only; Challenge.lean intentionally holds 19 sorry specification placeholders per the Palomar Comparator interface). Covers 3 of 5 main results unconditionally in pure-kernel Lean 4 (prop_k6_witness, thm_sep24, thm_sep34), 1 of 5 conditionally in Lean 4 on the explicit unproved hypothesis Unsat (burcroffCNF 55 5 5) (burcroff_k5_exact_of_unsat; an external DRAT/LRAT refutation is reported separately in the companion paper and is not pinned in this repository), and 1 of 5 with its length-91 lower bound in pure-kernel Lean 4 while its 960,927,037-node binary exhaustive upper bound and uniqueness remain outside Lean due to compute scale. Also proves Fici et al.'s finite existence theorem (k, r >= 2) and the resulting unconditional lower bounds N_alpha(6, 6) >= 92 (alpha >= 2), N_alpha(3, 4) >= 21 (alpha >= 3), and N_alpha(6, 5) >= 56 (alpha >= 2) inside the pure Lean 4 kernel."
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Quot.sound", "Classical.choice"]
@@ -126,7 +126,7 @@ automation:
   notes: "Generated and checked by AI systems. Role split: the human author defined the problem scope, operated the automated workflow, and curated the release without manually authoring or refereeing the proofs; automated AI systems handled mathematical discovery, Lean 4 formalization, and statement-fidelity checks, while the Lean 4 kernel (lake build on Solution.lean and the implementation library, plus Verify.lean axiom checks on the implementation library) performed local mechanical proof checking (Challenge.lean holds Palomar Comparator sorry placeholders; independent Palomar Comparator verification runs in the Palomar submission pipeline after submission). Specific AI model names, versions, and prompt transcripts are unrecorded in this repository (models: []). No human mathematician has yet refereed the proof."
 
 fidelity:
-  divergences: "Three external compute-scale steps lie outside the pure Lean 4 kernel and are documented in BurcroffAntipower/BARRIERS.md: (1) burcroff_k5_exact_of_unsat is conditional on the explicit unproved hypothesis Unsat (burcroffCNF 55 5 5), for which the companion paper separately reports an external CaDiCaL + DRAT-trim + lrat-check refutation (240,400 core LRAT lemmas) not verified within this standalone Lean package; (2) the upper bound N_2(6, 6) <= 92 and uniqueness of P rest on a 960,927,037-node binary RGF search reported in the companion paper outside Lean; (3) the upper bound N_alpha(6, 5) <= 56 (alpha >= 2) and uniqueness of the 3 length-55 binary words rest on a 716,759,060-node RGF search reported in the companion paper outside Lean. All 19 compared theorems match their stated scopes."
+  divergences: "Three external compute-scale steps lie outside the pure Lean 4 kernel and are documented in BurcroffAntipower/BARRIERS.md: (1) burcroff_k5_exact_of_unsat is conditional on the explicit unproved hypothesis Unsat (burcroffCNF 55 5 5), for which the companion paper separately reports an external CaDiCaL + DRAT-trim + lrat-check refutation (240,400 core LRAT lemmas) not pinned in this repository; (2) the upper bound N_2(6, 6) <= 92 and uniqueness of P rest on a 960,927,037-node binary RGF search reported in the companion paper outside Lean; (3) the upper bound N_alpha(6, 5) <= 56 (alpha >= 2) and uniqueness of the 3 length-55 binary words rest on a 716,759,060-node RGF search reported in the companion paper outside Lean. All 19 compared theorems match their stated scopes."
 
 review:
   status: agent-reviewed

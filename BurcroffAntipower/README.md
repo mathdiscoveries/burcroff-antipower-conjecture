@@ -1,6 +1,6 @@
 # `BurcroffAntipower` — Lean 4 Formalization
 
-Lean 4 + Mathlib formalization (`v4.35.0`) of **Burcroff's Conjecture 33 / Conjecture 7.1 at `k = 5`** (`N_α(5, 5) = 55` for every alphabet size `α ≥ 2`, proved conditionally on the explicit unproved hypothesis `Unsat (burcroffCNF 55 5 5)`, for which the companion paper separately reports an external DRAT/LRAT refutation), **unconditional off-diagonal alphabet separations** (`N_2(2, 4) = 4 < 16 = N_α(2, 4)` and `N_2(3, 4) = 19 < 21 ≤ N_α(3, 4)` for all `α ≥ 3`), **Fici–Restivo–Silva–Zamboni's finite existence theorem** (`k, r ≥ 2`), and **unconditional lower bounds at `(6, 6)` and `(6, 5)`** (`α ≥ 2`). Built with **zero `sorry`** in `Solution.lean` and the `BurcroffAntipower` library modules, **zero `native_decide`**, and **standard axioms only** (`propext`, `Classical.choice`, `Quot.sound`); `Challenge.lean` intentionally holds 19 `sorry` specification placeholders per the Palomar Comparator interface.
+Lean 4 + Mathlib formalization (`v4.35.0`) of **Burcroff's Conjecture 33 / Conjecture 7.1 at `k = 5`** (`N_α(5, 5) = 55` for every alphabet size `α ≥ 2`, proved conditionally on the explicit unproved hypothesis `Unsat (burcroffCNF 55 5 5)`, for which the companion paper separately reports an external DRAT/LRAT refutation that is not pinned in this repository), **unconditional off-diagonal alphabet separations** (`N_2(2, 4) = 4 < 16 = N_α(2, 4)` and `N_2(3, 4) = 19 < 21 ≤ N_α(3, 4)` for all `α ≥ 3`), **Fici–Restivo–Silva–Zamboni's finite existence theorem** (`k, r ≥ 2`), and **unconditional lower bounds at `(6, 6)` and `(6, 5)`** (`α ≥ 2`). Built with **zero `sorry`** in `Solution.lean` and the `BurcroffAntipower` library modules, **zero `native_decide`**, and **standard axioms only** (`propext`, `Classical.choice`, `Quot.sound`); `Challenge.lean` intentionally holds 19 `sorry` specification placeholders per the Palomar Comparator interface.
 
 Generated and checked by AI systems. No human mathematician has yet refereed the proof.
 
@@ -22,7 +22,7 @@ Generated and checked by AI systems. No human mathematician has yet refereed the
 
 | Claim / Result | Lean Declaration | Status |
 |---|---|---|
-| Theorem 2 (`k = 5`): `N_α(5, 5) = 55` (`α ≥ 2`) and alphabet-free threshold `55` | `BurcroffAntipower.burcroff_k5_exact_of_unsat` | Conditional Lean 4 theorem on explicit hypothesis `Unsat (burcroffCNF 55 5 5)` (external DRAT/LRAT refutation reported in companion paper) |
+| Theorem 2 (`k = 5`): `N_α(5, 5) = 55` (`α ≥ 2`) and alphabet-free threshold `55` | `BurcroffAntipower.burcroff_k5_exact_of_unsat` | Conditional Lean 4 theorem on explicit hypothesis `Unsat (burcroffCNF 55 5 5)` (external DRAT/LRAT refutation reported in companion paper, not pinned in this repository) |
 | Theorem 2 lower bound: length-54 binary witness avoiding `(5, 5)` | `BurcroffAntipower.witness_5_5_bin` | Unconditional pure-kernel Lean 4 |
 | Proposition 3: length-91 binary palindrome `P` avoids `(6, 6)` | `BurcroffAntipower.witness_6_6_P` | Unconditional pure-kernel Lean 4 |
 | Theorem 5: `N_2(2, 4) = 4 < 16 = N_α(2, 4)` (`α ≥ 3`) | `BurcroffAntipower.off_diagonal_2_4_refutes_conj` | Unconditional pure-kernel Lean 4 |

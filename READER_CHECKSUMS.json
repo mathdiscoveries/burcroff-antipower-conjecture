@@ -626,7 +626,7 @@
       "path": "BurcroffAntipower/fidelity.json",
       "source_sha256": "79c69647d7c4034c08fbe9915814722f307409701578ec4619b6cd9e9e55a84b",
       "source_lines": 317,
-      "reader_sha256": "d46a271f4a904d60f80a16c7a118575e48869d6158bb06b4aea3deeef7f725c7",
+      "reader_sha256": "1fb27b3a927d99d550725fc523c946d3a598d82c9ad0b46515c7ee6bc5a936a6",
       "reader_lines": 279,
       "summary": "standalone reader metadata export; shipped source digests recomputed"
     },
@@ -882,17 +882,17 @@
     },
     {
       "path": "README.md",
-      "source_sha256": "d4da91ca713e80ec28a3dbb1408adf5cefc0f250e13a720a333397d94f8057f8",
+      "source_sha256": "43ca7e6f782f39a30efa66f02a9f132f8753b35fcb626c97165671d8a31cfa94",
       "source_lines": 36,
-      "reader_sha256": "3cec989d0885113cec0f1a652185527b090bbe296ca4280a34a4f094b9e71085",
+      "reader_sha256": "5e919b2994e42308305af9fed720761f8c4320bda0a3a1c8367b3b53e6370f3a",
       "reader_lines": 38,
       "summary": "reader checksum note added"
     },
     {
       "path": "formalization.yaml",
-      "source_sha256": "5b9bcac35805896864578d5ce0c08c25a294acecaf9e8c7aa0fb12f50857412d",
+      "source_sha256": "4105f75031ed11d358b6c79d0892a1e561a15519e93649d055205e286f865041",
       "source_lines": 179,
-      "reader_sha256": "3c7500507abe40e65c128b6f33edbca57d1b6e836a543df7af0c085ea9916568",
+      "reader_sha256": "92af34e4ec2bfa97ac3ec78be571f4ebf86b30f0972677d6a777b7a06d085e7e",
       "reader_lines": 179,
       "summary": "standalone reader metadata export"
     },
