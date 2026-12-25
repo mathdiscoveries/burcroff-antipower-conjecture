@@ -1,0 +1,37 @@
+{
+ "nodes": 45,
+ "counts": [
+  1,
+  2,
+  3,
+  6,
+  12,
+  8,
+  7,
+  6,
+  0
+ ],
+ "letters": [
+  0,
+  4,
+  2,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0
+ ],
+ "words": [],
+ "length": 9,
+ "power": 3,
+ "antipower": 3,
+ "alphabet": 9,
+ "report_length": 8,
+ "longest_avoiding_length": 8,
+ "parts": 1,
+ "depth": 0,
+ "apsearch_c_sha256": "4d2ea6db6ae6d126eb8013547cafc3dbbaab432d8f0fa755d5d2e4465809845e",
+ "binary_sha256": "01fe77145982a2567d7fa4cd85c5021bf3fbc868f3dd5d1f7bffbcc70d9aa216",
+ "wall_seconds": 0.0
+}

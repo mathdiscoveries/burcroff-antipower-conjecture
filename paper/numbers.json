@@ -1,0 +1,639 @@
+{
+  "checks": [
+    {
+      "detail": "",
+      "name": "small_thresholds_exact",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "sep_thresholds_exact",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "k5_witness_and_box",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "p91_palindrome_avoids_6_6",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "w33_check",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "w44_check",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "w24_checks",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "w43_check",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "w34_checks",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "w35_checks",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "w65_three_witnesses",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "cnf_55_5_5_exact",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "cnf_24_4_4_exact",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "cnf_21_3_4_exact",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "cnf_44_3_5_exact",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "sat_55_verified",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "sat_log_timings",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "large_search_consistency",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "record_values_match",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "val_search_k2_r2_any_n2",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "val_search_k2_r3_any_n4",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "val_search_k2_r4_a2_n4",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "val_search_k2_r4_any_n16",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "val_search_k3_r3_any_n9",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "val_search_k3_r4_a2_n19",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "val_search_k3_r4_any_n21",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "val_search_k3_r5_a2_n41",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "val_search_k3_r5_any_n44",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "val_search_k4_r3_any_n12",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "val_search_k4_r4_any_n24",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "val_search_k5_r3_any_n12",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "burcroff_bounds_and_divisibility",
+      "ok": true
+    }
+  ],
+  "input_params": [],
+  "schema": "paper-numbers-v1",
+  "tables": {
+    "values_table": "(3,3) & $9$ & $9$ & $9$ & L, S \\\\\n(4,4) & $24$ & $24$ & $24$ & L-lb, C, S \\\\\n(5,5) & $55$ & $55$ & $55$ & L+C, C, S \\\\\n(6,6) & $92$ & $\\geq 92$ & $\\geq 92$ & S; L for $\\geq 92$ \\\\\n(2,4) & $4$ & $16$ & $16$ & L, S \\\\\n(3,4) & $19$ & $21$ & $21$ & C, S; L for $N_2, \\geq 21$ \\\\\n(3,5) & $41$ & $44$ & $44$ & C, S; L-lb \\\\\n(6,5) & $56$ & $56$ & $56$ & S; L-lb (3 wts) \\\\"
+  },
+  "values": {
+    "b5_hi": {
+      "auxiliary": false,
+      "key": "b5_hi",
+      "note": "Burcroff Theorem 27 upper bound at k=5",
+      "ratio": null,
+      "raw": "1050",
+      "tex": "1050",
+      "word": "one thousand fifty"
+    },
+    "b5_lo": {
+      "auxiliary": false,
+      "key": "b5_lo",
+      "note": "Burcroff Theorem 27 lower bound at k=5",
+      "ratio": null,
+      "raw": "40",
+      "tex": "40",
+      "word": "forty"
+    },
+    "b6_hi": {
+      "auxiliary": false,
+      "key": "b6_hi",
+      "note": "Burcroff Theorem 27 upper bound at k=6",
+      "ratio": null,
+      "raw": "2790",
+      "tex": "2790",
+      "word": "two thousand seven hundred ninety"
+    },
+    "b6_lo": {
+      "auxiliary": false,
+      "key": "b6_lo",
+      "note": "Burcroff Theorem 27 lower bound at k=6",
+      "ratio": null,
+      "raw": "60",
+      "tex": "60",
+      "word": "sixty"
+    },
+    "cnf55_beq_vars": {
+      "auxiliary": false,
+      "key": "cnf55_beq_vars",
+      "note": "Block-equality variables",
+      "ratio": null,
+      "raw": "2860",
+      "tex": "2860",
+      "word": "two thousand eight hundred sixty"
+    },
+    "cnf55_clauses": {
+      "auxiliary": false,
+      "key": "cnf55_clauses",
+      "note": "Total clauses in burcroffCNF(55,5,5)",
+      "ratio": null,
+      "raw": "90937",
+      "tex": "90{,}937",
+      "word": "ninety thousand nine hundred thirty-seven"
+    },
+    "cnf55_disj": {
+      "auxiliary": false,
+      "key": "cnf55_disj",
+      "note": "Antipower disjunction clauses",
+      "ratio": null,
+      "raw": "286",
+      "tex": "286",
+      "word": "two hundred eighty-six"
+    },
+    "cnf55_eq_vars": {
+      "auxiliary": false,
+      "key": "cnf55_eq_vars",
+      "note": "Position-equality variables",
+      "ratio": null,
+      "raw": "1485",
+      "tex": "1485",
+      "word": "one thousand four hundred eighty-five"
+    },
+    "cnf55_link": {
+      "auxiliary": false,
+      "key": "cnf55_link",
+      "note": "Block-to-position link clauses",
+      "ratio": null,
+      "raw": "11660",
+      "tex": "11{,}660",
+      "word": "eleven thousand six hundred sixty"
+    },
+    "cnf55_power": {
+      "auxiliary": false,
+      "key": "cnf55_power",
+      "note": "Power clauses",
+      "ratio": null,
+      "raw": "286",
+      "tex": "286",
+      "word": "two hundred eighty-six"
+    },
+    "cnf55_trans": {
+      "auxiliary": false,
+      "key": "cnf55_trans",
+      "note": "Transitivity clauses",
+      "ratio": null,
+      "raw": "78705",
+      "tex": "78{,}705",
+      "word": "seventy-eight thousand seven hundred five"
+    },
+    "cnf55_vars": {
+      "auxiliary": false,
+      "key": "cnf55_vars",
+      "note": "Variables in burcroffCNF(55,5,5)",
+      "ratio": null,
+      "raw": "4345",
+      "tex": "4345",
+      "word": "four thousand three hundred forty-five"
+    },
+    "div5_q": {
+      "auxiliary": false,
+      "key": "div5_q",
+      "note": "Quotient in 55 = 5 * 11",
+      "ratio": null,
+      "raw": "11",
+      "tex": "11",
+      "word": "eleven"
+    },
+    "div6_q": {
+      "auxiliary": false,
+      "key": "div6_q",
+      "note": "Quotient in 92 = 6 * 15 + 2",
+      "ratio": null,
+      "raw": "15",
+      "tex": "15",
+      "word": "fifteen"
+    },
+    "k35_any": {
+      "auxiliary": false,
+      "key": "k35_any",
+      "note": "Exact threshold N_alpha(3,5) = 44 for alpha >= 3",
+      "ratio": null,
+      "raw": "44",
+      "tex": "44",
+      "word": "forty-four"
+    },
+    "k35_bin": {
+      "auxiliary": true,
+      "key": "k35_bin",
+      "note": "Exact threshold N_2(3,5) = 41 (used in values_table)",
+      "ratio": null,
+      "raw": "41",
+      "tex": "41",
+      "word": "forty-one"
+    },
+    "k4_thresh": {
+      "auxiliary": false,
+      "key": "k4_thresh",
+      "note": "Exact threshold N_alpha(4,4) = 24",
+      "ratio": null,
+      "raw": "24",
+      "tex": "24",
+      "word": "twenty-four"
+    },
+    "k5_thresh": {
+      "auxiliary": false,
+      "key": "k5_thresh",
+      "note": "Exact threshold N_alpha(5,5) = 55",
+      "ratio": null,
+      "raw": "55",
+      "tex": "55",
+      "word": "fifty-five"
+    },
+    "k65_len": {
+      "auxiliary": false,
+      "key": "k65_len",
+      "note": "Length of binary (6,5)-avoiding witnesses",
+      "ratio": null,
+      "raw": "55",
+      "tex": "55",
+      "word": "fifty-five"
+    },
+    "k65_thresh": {
+      "auxiliary": false,
+      "key": "k65_thresh",
+      "note": "Threshold N_alpha(6,5) = 56",
+      "ratio": null,
+      "raw": "56",
+      "tex": "56",
+      "word": "fifty-six"
+    },
+    "k6_thresh": {
+      "auxiliary": false,
+      "key": "k6_thresh",
+      "note": "Binary threshold N_2(6,6) = 92",
+      "ratio": null,
+      "raw": "92",
+      "tex": "92",
+      "word": "ninety-two"
+    },
+    "p_len": {
+      "auxiliary": false,
+      "key": "p_len",
+      "note": "Length of binary palindrome P avoiding (6,6)",
+      "ratio": null,
+      "raw": "91",
+      "tex": "91",
+      "word": "ninety-one"
+    },
+    "s55_bin": {
+      "auxiliary": false,
+      "key": "s55_bin",
+      "note": "Binary length-54 (5,5)-avoiding RGF words",
+      "ratio": null,
+      "raw": "28",
+      "tex": "28",
+      "word": "twenty-eight"
+    },
+    "s55_len54": {
+      "auxiliary": false,
+      "key": "s55_len54",
+      "note": "RGF avoiders of length 54 for (5,5)",
+      "ratio": null,
+      "raw": "56",
+      "tex": "56",
+      "word": "fifty-six"
+    },
+    "s55_nodes": {
+      "auxiliary": false,
+      "key": "s55_nodes",
+      "note": "Nonempty RGF nodes for (5,5)",
+      "ratio": null,
+      "raw": "146833637",
+      "tex": "146{,}833{,}637",
+      "word": null
+    },
+    "s55_tern": {
+      "auxiliary": false,
+      "key": "s55_tern",
+      "note": "Ternary length-54 (5,5)-avoiding RGF words",
+      "ratio": null,
+      "raw": "28",
+      "tex": "28",
+      "word": "twenty-eight"
+    },
+    "s65_nodes": {
+      "auxiliary": false,
+      "key": "s65_nodes",
+      "note": "Nonempty RGF nodes for (6,5)",
+      "ratio": null,
+      "raw": "716759060",
+      "tex": "716{,}759{,}060",
+      "word": null
+    },
+    "s66_nodes": {
+      "auxiliary": false,
+      "key": "s66_nodes",
+      "note": "Binary nonempty RGF nodes for (6,6)",
+      "ratio": null,
+      "raw": "960927037",
+      "tex": "960{,}927{,}037",
+      "word": null
+    },
+    "sat55_drat_add": {
+      "auxiliary": false,
+      "key": "sat55_drat_add",
+      "note": "DRAT proof added clauses",
+      "ratio": null,
+      "raw": "440961",
+      "tex": "440{,}961",
+      "word": "four hundred forty thousand nine hundred sixty-one"
+    },
+    "sat55_drat_del": {
+      "auxiliary": false,
+      "key": "sat55_drat_del",
+      "note": "DRAT proof deletions",
+      "ratio": null,
+      "raw": "393959",
+      "tex": "393{,}959",
+      "word": "three hundred ninety-three thousand nine hundred fifty-nine"
+    },
+    "sat55_drat_time": {
+      "auxiliary": false,
+      "key": "sat55_drat_time",
+      "note": "drat-trim verification time (s)",
+      "ratio": null,
+      "raw": "203.898",
+      "tex": "203.898",
+      "word": null
+    },
+    "sat55_lrat_add": {
+      "auxiliary": false,
+      "key": "sat55_lrat_add",
+      "note": "Core LRAT lemmas verified",
+      "ratio": null,
+      "raw": "240400",
+      "tex": "240{,}400",
+      "word": "two hundred forty thousand four hundred"
+    },
+    "sat55_lrat_time": {
+      "auxiliary": false,
+      "key": "sat55_lrat_time",
+      "note": "lrat-check verification time (s)",
+      "ratio": null,
+      "raw": "18.98",
+      "tex": "18.98",
+      "word": null
+    },
+    "t_2_2": {
+      "auxiliary": false,
+      "key": "t_2_2",
+      "note": "Exact threshold N_alpha(2,2)",
+      "ratio": null,
+      "raw": "2",
+      "tex": "2",
+      "word": "two"
+    },
+    "t_2_3": {
+      "auxiliary": false,
+      "key": "t_2_3",
+      "note": "Exact threshold N_alpha(2,3)",
+      "ratio": null,
+      "raw": "4",
+      "tex": "4",
+      "word": "four"
+    },
+    "t_2_4_any": {
+      "auxiliary": false,
+      "key": "t_2_4_any",
+      "note": "Exact threshold N_alpha(2,4) for alpha >= 3",
+      "ratio": null,
+      "raw": "16",
+      "tex": "16",
+      "word": "sixteen"
+    },
+    "t_2_4_bin": {
+      "auxiliary": false,
+      "key": "t_2_4_bin",
+      "note": "Exact threshold N_2(2,4)",
+      "ratio": null,
+      "raw": "4",
+      "tex": "4",
+      "word": "four"
+    },
+    "t_3_3": {
+      "auxiliary": false,
+      "key": "t_3_3",
+      "note": "Exact threshold N_alpha(3,3)",
+      "ratio": null,
+      "raw": "9",
+      "tex": "9",
+      "word": "nine"
+    },
+    "t_3_4_any_lb": {
+      "auxiliary": false,
+      "key": "t_3_4_any_lb",
+      "note": "Lower bound / exact threshold N_alpha(3,4) = 21",
+      "ratio": null,
+      "raw": "21",
+      "tex": "21",
+      "word": "twenty-one"
+    },
+    "t_3_4_bin": {
+      "auxiliary": false,
+      "key": "t_3_4_bin",
+      "note": "Exact threshold N_2(3,4)",
+      "ratio": null,
+      "raw": "19",
+      "tex": "19",
+      "word": "nineteen"
+    },
+    "t_4_3": {
+      "auxiliary": false,
+      "key": "t_4_3",
+      "note": "Exact threshold N_alpha(4,3)",
+      "ratio": null,
+      "raw": "12",
+      "tex": "12",
+      "word": "twelve"
+    },
+    "t_5_3": {
+      "auxiliary": false,
+      "key": "t_5_3",
+      "note": "Exact threshold N_alpha(5,3)",
+      "ratio": null,
+      "raw": "12",
+      "tex": "12",
+      "word": "twelve"
+    },
+    "val_bench_count": {
+      "auxiliary": false,
+      "key": "val_bench_count",
+      "note": "Number of cross-validated small benchmark search records",
+      "ratio": null,
+      "raw": "12",
+      "tex": "12",
+      "word": "twelve"
+    },
+    "w24_tern_len": {
+      "auxiliary": false,
+      "key": "w24_tern_len",
+      "note": "Length of ternary (2,4)-avoiding witness",
+      "ratio": null,
+      "raw": "15",
+      "tex": "15",
+      "word": "fifteen"
+    },
+    "w34_bin_len": {
+      "auxiliary": false,
+      "key": "w34_bin_len",
+      "note": "Length of binary (3,4)-avoiding witness",
+      "ratio": null,
+      "raw": "18",
+      "tex": "18",
+      "word": "eighteen"
+    },
+    "w34_tern_len": {
+      "auxiliary": false,
+      "key": "w34_tern_len",
+      "note": "Length of ternary (3,4)-avoiding witness",
+      "ratio": null,
+      "raw": "20",
+      "tex": "20",
+      "word": "twenty"
+    },
+    "w35_bin_len": {
+      "auxiliary": false,
+      "key": "w35_bin_len",
+      "note": "Length of binary (3,5)-avoiding witness",
+      "ratio": null,
+      "raw": "40",
+      "tex": "40",
+      "word": "forty"
+    },
+    "w35_tern_len": {
+      "auxiliary": false,
+      "key": "w35_tern_len",
+      "note": "Length of ternary (3,5)-avoiding witness",
+      "ratio": null,
+      "raw": "43",
+      "tex": "43",
+      "word": "forty-three"
+    },
+    "w43_len": {
+      "auxiliary": false,
+      "key": "w43_len",
+      "note": "Length of binary (4,3)/(5,3)-avoiding witness",
+      "ratio": null,
+      "raw": "11",
+      "tex": "11",
+      "word": "eleven"
+    },
+    "w44_len": {
+      "auxiliary": false,
+      "key": "w44_len",
+      "note": "Length of binary (4,4)-avoiding witness",
+      "ratio": null,
+      "raw": "23",
+      "tex": "23",
+      "word": "twenty-three"
+    },
+    "w5_ext": {
+      "auxiliary": false,
+      "key": "w5_ext",
+      "note": "Number of 1-letter extensions tested in Box",
+      "ratio": null,
+      "raw": "6",
+      "tex": "6",
+      "word": "six"
+    },
+    "w5_len": {
+      "auxiliary": false,
+      "key": "w5_len",
+      "note": "Length of binary (5,5)-avoiding witness w",
+      "ratio": null,
+      "raw": "54",
+      "tex": "54",
+      "word": "fifty-four"
+    }
+  }
+}

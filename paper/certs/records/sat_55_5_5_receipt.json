@@ -1,0 +1,28 @@
+{
+ "instance": [
+  55,
+  5,
+  5
+ ],
+ "verdict": "ACCEPT",
+ "run_folder": "sat_55_5_5-20261127T225917Z-2m1tP5",
+ "lean_dump_sha256": "32141a443cdb78a48a6233cf45e84e2d972c65062be29182f52224eec264022a",
+ "input_sha256": "aa8ad815cb51301153689504a77dc0ce4c6caea436bee806ef63a2315ac62c16",
+ "drat_sha256": "631e29df70c9712ccc5e807dcc7106dfbb0abb4cb10ef5e28f50b13858134e41",
+ "drat_bytes": 93145694,
+ "drat_additions": 440961,
+ "drat_deletions": 393959,
+ "lrat_sha256": "9156deab108c228c9bbddb62094b9e2558b11113e393051894d0052fee48f2b0",
+ "lrat_bytes": 120614358,
+ "lrat_additions": 240400,
+ "lrat_deletions": 122216,
+ "checks": [
+  "tools pinned",
+  "Lean dump pinned (raw bytes)",
+  "input rebuilt from the Lean dump and pinned",
+  "cadical exit 20, s UNSATISFIABLE",
+  "drat-trim exit 0, s VERIFIED",
+  "lrat-check exit 0, c VERIFIED",
+  "proof files of this folder measured again"
+ ]
+}

@@ -1,0 +1,29 @@
+instance burcroffCNF 21 3 4
+cadical 3.1.0
+start 2026-11-27T12:15:54Z
+s UNSATISFIABLE
+cadical_exit 20
+drat_trim_start 2026-11-27T12:15:54Z
+c parsing input formula with 510 variables and 4770 clauses
+c finished parsing
+c detected empty clause; start verification via backward checking
+c 1726 of 4770 clauses in core                            
+c 946 of 1501 lemmas in core using 35299 resolution steps
+c 0 RAT lemmas in core; 0 redundant literals in core lemmas
+s VERIFIED
+c verification time: 0.076 seconds
+drat_trim_exit 0
+lrat_check_start 2026-11-27T12:15:54Z
+c parsed a formula with 510 variables and 4770 clauses
+c VERIFIED
+c allocated 1024 32197 5100
+c Added clauses = 5716.  Deleted clauses = 5654.  Max live clauses = 4770
+c verification time = 0.01 secs
+lrat_check_exit 0
+end 2026-11-27T12:15:55Z
+1648de1a5cb77b944d3b5267048408c87166ee2adc82ef7a1b6d4b3dbb7ebe69  certs/cnf/any_21_3_4.cnf
+3b08a3d2dabb1387de9cc78208197221aac83cc0d051a4ab9f46b2f855a06734  certs/cnf/any_21_3_4.drat
+5e868bbf385ef82f0ab7e6780a5f695362827204fa575cc399da5492eaf8ae98  certs/cnf/any_21_3_4.lrat
+   56245 certs/cnf/any_21_3_4.drat
+  242013 certs/cnf/any_21_3_4.lrat
+  298258 total

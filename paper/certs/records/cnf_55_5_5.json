@@ -1,0 +1,17 @@
+{
+ "instance": [
+  55,
+  5,
+  5
+ ],
+ "variables": 4345,
+ "eq_variables": 1485,
+ "beq_variables": 2860,
+ "clauses": 90937,
+ "trans_clauses": 78705,
+ "power_clauses": 286,
+ "antipower_clauses": 11946,
+ "symbolic_sha256": "32141a443cdb78a48a6233cf45e84e2d972c65062be29182f52224eec264022a",
+ "lean_symbolic_sha256": "32141a443cdb78a48a6233cf45e84e2d972c65062be29182f52224eec264022a",
+ "dimacs_sha256": "aa8ad815cb51301153689504a77dc0ce4c6caea436bee806ef63a2315ac62c16"
+}
