@@ -7,8 +7,6 @@ These are the programs of the paper, with the files they read and write. The Lea
 | `paper/certs/check_search.py` | Check a search record of apsearch.c and, with -x, rerun the search. | not named in the text | not run for this page |
 | `paper/certs/run_sat.sh` | Copyright (c) 2026 Tyler B. | not named in the text | not run for this page |
 | `paper/compute.py` | Hermetic exact verification and computation script for Burcroff antipowers (Draft 4). | Sections 1, 3, 4, 6 | 2 s |
-| `paper/figures/k6_records.py` | What the run records establish at k = r = 6, for the figure scripts. | not named in the text | 1 s |
-| `paper/figures/make_profile.py` | Section 4 figure: how many avoiding words there are at each length. | not named in the text | 18 s |
 
 ## What rests on a program
 
@@ -20,8 +18,8 @@ These are the programs of the paper, with the files they read and write. The Lea
 
 ## How to run
 
-Go to the folder of a program and start it there with `python3`. The programs with a time were run so, in a fresh copy without their recorded output. They ended without an error and gave the recorded text files here again byte for byte. Pictures were not compared: they, their file sizes and their checksums depend on the drawing library.
-They need Python 3 and matplotlib.
+Go to the folder of a program and start it there with `python3`. The programs with a time were run so, in a fresh copy without their recorded output. They ended without an error and gave the recorded text files here again byte for byte.
+They need Python 3 and no other package.
 The programs in C need a C compiler.
 
 ## Copies with changes
