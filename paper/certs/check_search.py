@@ -133,7 +133,7 @@ def has_antipower(word, r):
 
 
 def is_rgf(word):
-    """True when each letter is at most one more than every earlier one."""
+    """True when the letters first occur in the order a, b, c, ..."""
     seen = []
     for c in word:
         if c not in seen:

@@ -132,6 +132,16 @@
     },
     {
       "detail": "",
+      "name": "val_search_k4_r3_any_n12",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "val_search_k5_r3_any_n12",
+      "ok": true
+    },
+    {
+      "detail": "",
       "name": "val_search_k3_r5_a2_n41",
       "ok": true
     },
@@ -142,17 +152,7 @@
     },
     {
       "detail": "",
-      "name": "val_search_k4_r3_any_n12",
-      "ok": true
-    },
-    {
-      "detail": "",
       "name": "val_search_k4_r4_any_n24",
-      "ok": true
-    },
-    {
-      "detail": "",
-      "name": "val_search_k5_r3_any_n12",
       "ok": true
     },
     {
@@ -545,14 +545,14 @@
       "tex": "12",
       "word": "twelve"
     },
-    "val_bench_count": {
+    "val_dfs_count": {
       "auxiliary": false,
-      "key": "val_bench_count",
-      "note": "Number of cross-validated small benchmark search records",
+      "key": "val_dfs_count",
+      "note": "Small thresholds found by the Python DFS and compared with the C search records",
       "ratio": null,
-      "raw": "12",
-      "tex": "12",
-      "word": "twelve"
+      "raw": "9",
+      "tex": "9",
+      "word": "nine"
     },
     "w24_tern_len": {
       "auxiliary": false,

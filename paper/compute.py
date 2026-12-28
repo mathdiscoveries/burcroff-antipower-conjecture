@@ -1,4 +1,4 @@
-"""Hermetic exact verification and computation script for Burcroff antipowers (Draft 4)."""
+"""Hermetic exact verification and computation script for Burcroff antipowers."""
 
 from __future__ import annotations
 
@@ -328,8 +328,8 @@ def main() -> None:
     e.emit("s65_nodes", s65["nodes"], note="Nonempty RGF nodes for (6,5)")
     e.emit("s66_nodes", s66["nodes"], note="Binary nonempty RGF nodes for (6,6)")
 
-    # Cross-check all 12 small validation records against Python DFS / CNF records
-    small_checks = [
+    # Nine small records against the thresholds that the Python DFS above found
+    dfs_checks = [
         ("certs/records/search_k2_r2_any_n2.json", t22),
         ("certs/records/search_k2_r3_any_n4.json", t23),
         ("certs/records/search_k2_r4_a2_n4.json", t24_bin),
@@ -337,16 +337,20 @@ def main() -> None:
         ("certs/records/search_k3_r3_any_n9.json", t33),
         ("certs/records/search_k3_r4_a2_n19.json", t34_bin),
         ("certs/records/search_k3_r4_any_n21.json", t34_any),
-        ("certs/records/search_k3_r5_a2_n41.json", k35_2_val),
-        ("certs/records/search_k3_r5_any_n44.json", k35_any_val),
         ("certs/records/search_k4_r3_any_n12.json", t43),
-        ("certs/records/search_k4_r4_any_n24.json", k4_val),
         ("certs/records/search_k5_r3_any_n12.json", t53),
     ]
-    for rec_path, expected in small_checks:
+    # Three thresholds are read from the records themselves, no DFS here: only
+    # their last count is tested
+    record_checks = [
+        ("certs/records/search_k3_r5_a2_n41.json", k35_2_val),
+        ("certs/records/search_k3_r5_any_n44.json", k35_any_val),
+        ("certs/records/search_k4_r4_any_n24.json", k4_val),
+    ]
+    for rec_path, expected in dfs_checks + record_checks:
         r = load_json(rec_path)
         e.check(f"val_{Path(rec_path).stem}", r["longest_avoiding_length"] + 1 == expected and r["counts"][-1] == 0)
-    e.emit("val_bench_count", len(small_checks), note="Number of cross-validated small benchmark search records")
+    e.emit("val_dfs_count", len(dfs_checks), note="Small thresholds found by the Python DFS and compared with the C search records")
 
     # 5. Burcroff Theorem 27 general bounds and divisibility arithmetic
     b5_lo, b5_hi = burcroff_bounds(5)
